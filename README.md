@@ -5,6 +5,7 @@ Statische Website der Crails Lane Capital UG (haftungsbeschränkt). Kein Framewo
 - Inhalt liegt in `docs/` und wird über GitHub Pages ausgeliefert (Branch `main`, Ordner `/docs`).
 - Domain: `docs/CNAME` = `crailslane.de`; `www` leitet GitHub automatisch auf die Apex-Domain um.
 - Keine Cookies, kein Tracking, Schriften selbst gehostet (`docs/assets/fonts`, SIL OFL 1.1).
+- Hintergrundanimation: `docs/assets/lanes.js` (Canvas, ohne Abhängigkeiten; pausiert in Hintergrund-Tabs, statisch bei „Bewegung reduzieren“, ohne JavaScript greift ein CSS-Fallback).
 
 ## Seiten
 
