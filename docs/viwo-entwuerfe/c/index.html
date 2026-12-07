@@ -211,6 +211,7 @@ footer a{color:#fff;text-decoration:none}
 .tl-status{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 16px;border-radius:999px;background:#E8F4EE;color:#1C6B45;font-weight:600;transition:background-color .4s,color .4s}
 .tl-status i{width:9px;height:9px;border-radius:50%;background:currentColor}
 .tl-status.warn{background:#FBF0DF;color:#8A5300}
+.tl-status.info{background:#E6EEFA;color:#0A4C9E}
 .tl{position:relative;height:340px;margin-top:40px}
 .tl-axis{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#E3E9F1;border-radius:2px}
 .tl-fill{position:absolute;inset:0;background:var(--blue);border-radius:2px;transform-origin:left;transform:scaleX(0)}
@@ -219,7 +220,7 @@ footer a{color:#fff;text-decoration:none}
 .ev{position:absolute;top:50%;width:200px;transform:translateX(-12px)}
 .ev::before{content:"";position:absolute;left:5px;top:-8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #C9D3E0;transition:border-color .3s,background-color .3s,transform .3s}
 .ev time{display:block;font:700 30px/1 var(--head);font-variant-numeric:tabular-nums;color:var(--blue)}
-.ev span{display:block;margin-top:8px;font-size:16px;line-height:1.45}
+.ev span{hyphens:manual;display:block;margin-top:8px;font-size:16px;line-height:1.45}
 .ev.down time{margin-top:28px}
 .ev.up time,.ev.up span{position:relative}
 .ev.up{transform:translate(-12px,-100%)}
@@ -228,7 +229,9 @@ footer a{color:#fff;text-decoration:none}
 .ev.on time,.ev.on span{opacity:1;transform:none}
 .ev.on::before{border-color:var(--blue);background:var(--blue);transform:scale(1.15)}
 .ev.up::before{top:auto;bottom:-8px}
-.ev.end{width:180px;transform:translateX(calc(-100% + 26px));text-align:right}
+.ev.end{width:180px;text-align:right}
+.ev.up.end{transform:translate(calc(-100% + 26px),-100%)}
+.ev.down.end{transform:translateX(calc(-100% + 26px))}
 .ev.end::before{left:auto;right:5px}
 @media (max-width:900px){
   .vcards{grid-template-columns:1fr 1fr}
@@ -241,7 +244,7 @@ footer a{color:#fff;text-decoration:none}
   .ev,.ev.up{position:relative;left:auto!important;top:auto;width:auto;transform:none;padding:0 0 24px 36px}
   .ev::before,.ev.up::before{left:0;top:4px;bottom:auto}
   .ev.down time{margin-top:0}.ev.up span{margin-bottom:0}
-  .ev.end{transform:none;text-align:left;width:auto}.ev.end::before{left:0;right:auto}
+  .ev.end,.ev.up.end,.ev.down.end{transform:none;text-align:left;width:auto}.ev.end::before{left:0;right:auto}
   .ev time,.ev span{opacity:1;transform:none}
 }
 @media (max-width:640px){.vcards{grid-template-columns:1fr}.vcard{min-height:0}}
@@ -406,7 +409,7 @@ footer a{color:#fff;text-decoration:none}
         </div>
         <div class="tl">
           <div class="tl-axis"><i class="tl-fill" id="tl-fill"></i><span class="tl-now" id="tl-now">02:00</span></div>
-          <ol class="tl-ev"><li class="ev down" style="left:8%" data-p="0.08"><time>02:41</time><span>Die Sicherung in Potsdam bricht ab. Die Vortagssicherung ist da, deshalb kein Nachtalarm.</span></li><li class="ev up" style="left:50%" data-p="0.5"><time>08:04</time><span>Thomas Stephan übernimmt das Ticket.</span></li><li class="ev down" style="left:63%" data-p="0.63"><time>08:31</time><span>Ursache gefunden: Das Sicherungsziel ist voll.</span></li><li class="ev up" style="left:80%" data-p="0.8"><time>09:10</time><span>Sicherung nachgeholt und geprüft.</span></li><li class="ev down end" style="left:95%" data-p="0.95"><time>09:14</time><span>Die Standortleitung bekommt eine kurze E-Mail.</span></li></ol>
+          <ol class="tl-ev"><li class="ev down" style="left:6%" data-p="0.06"><time>02:41</time><span>Die Sicherung in Potsdam bricht ab.</span></li><li class="ev up" style="left:17%" data-p="0.17"><time>02:43</time><span>Automatisch: Die Sicherung läuft auf einem Ausweichziel weiter. Die Daten der Nacht sind gesichert.</span></li><li class="ev down" style="left:50%" data-p="0.5"><time>08:04</time><span>Thomas Stephan übernimmt das Ticket.</span></li><li class="ev up" style="left:63%" data-p="0.63"><time>08:31</time><span>Ursache gefunden: Das Sicherungsziel ist voll.</span></li><li class="ev down" style="left:80%" data-p="0.8"><time>09:10</time><span>Sicherungsziel aufgeräumt, die Sicherung läuft wieder normal.</span></li><li class="ev up end" style="left:95%" data-p="0.95"><time>09:14</time><span>Die Standortleitung bekommt eine kurze E-Mail.</span></li></ol>
         </div>
       </div>
     </div>
@@ -502,8 +505,8 @@ footer a{color:#fff;text-decoration:none}
   <a class="btn line" href="#kontakt">Rückruf anfordern</a>
 </div>
 
-<script src="../globe-mask.js"></script>
-<script src="../globe.js"></script>
+<script src="../globe-mask.js?v=3"></script>
+<script src="../globe.js?v=3"></script>
 <script>
 (function(){
   var ov=document.getElementById('overlay'),mb=document.querySelector('.menu-btn');
@@ -522,10 +525,10 @@ footer a{color:#fff;text-decoration:none}
 
   // Zeitstrahl: wächst beim Scrollen nach rechts
   var tl=document.getElementById('tl'),fill=document.getElementById('tl-fill'),nowEl=document.getElementById('tl-now'),st=document.getElementById('tl-status'),
-      evs=[].slice.call(document.querySelectorAll('.ev')),anchors=[[0,120],[.08,161],[.5,484],[.63,511],[.8,550],[.95,554],[1,570]];
+      evs=[].slice.call(document.querySelectorAll('.ev')),anchors=[[0,120],[.06,161],[.17,163],[.5,484],[.63,511],[.8,550],[.95,554],[1,570]];
   function hm(m){m=Math.round(m);return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
   function tAt(p){for(var k=1;k<anchors.length;k++){if(p<=anchors[k][0]){var a=anchors[k-1],b=anchors[k];return a[1]+(b[1]-a[1])*(p-a[0])/(b[0]-a[0]);}}return 570;}
-  function status(p){var sp=st.querySelector('span');if(p>=.8){st.className='tl-status';sp.textContent='Potsdam: Sicherung nachgeholt';}else if(p>=.08){st.className='tl-status warn';sp.textContent='Potsdam: Sicherung abgebrochen';}else{st.className='tl-status';sp.textContent='Potsdam: alles in Ordnung';}}
+  function status(p){var sp=st.querySelector('span');if(p>=.8){st.className='tl-status';sp.textContent='Potsdam: Sicherung läuft wieder normal';}else if(p>=.17){st.className='tl-status info';sp.textContent='Potsdam: Ausweichsicherung aktiv';}else if(p>=.06){st.className='tl-status warn';sp.textContent='Potsdam: Sicherung abgebrochen';}else{st.className='tl-status';sp.textContent='Potsdam: alles in Ordnung';}}
   var mq=window.matchMedia('(max-width:900px)'),rm=window.matchMedia('(prefers-reduced-motion: reduce)');
   function upd(){
     if(mq.matches||rm.matches){evs.forEach(function(e){e.classList.add('on');});status(1);return;}
