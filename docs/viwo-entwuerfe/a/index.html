@@ -46,6 +46,11 @@ nav.main a:hover{color:var(--ink)}
 .btn-quiet{border-color:var(--line-strong);color:var(--ink);background:#fff}
 .btn-quiet:hover{border-color:var(--ink)}
 .menu-btn{display:none}
+.overlay{position:fixed;inset:0;z-index:50;background:#fff;overflow:auto}
+.overlay[hidden]{display:none}
+.ov-head{display:flex;justify-content:space-between;align-items:center;height:62px;border-bottom:1px solid var(--line)}
+.overlay nav{display:flex;flex-direction:column;padding-top:8px}
+.overlay nav a{font-family:var(--head);font-weight:600;font-size:24px;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
 
 /* Hero */
 .hero{padding:72px 0 64px}
@@ -76,11 +81,10 @@ h1{font-size:clamp(36px,3.9vw,52px);line-height:1.08;letter-spacing:-.018em;font
 /* Nachweise */
 .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
 .proof ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.proof li{padding:22px 24px 22px 0;display:flex;gap:14px;align-items:flex-start}
+.proof li{padding:22px 24px 22px 0}
 .proof li+li{padding-left:24px;border-left:1px solid var(--line)}
-.proof b{display:block;font-family:var(--head);font-weight:600;font-size:18px;line-height:1.3}
+.proof b{display:block;font-family:var(--head);font-weight:600;font-size:22px;line-height:1.25;letter-spacing:-.01em}
 .proof span{font-size:15px;color:var(--ink-2)}
-.proof svg{flex:none;margin-top:3px}
 
 section{padding:96px 0}
 h2{font-size:clamp(28px,2.6vw,36px);line-height:1.15;letter-spacing:-.012em;font-weight:600;margin:0 0 14px;max-width:26ch}
@@ -92,6 +96,7 @@ h2{font-size:clamp(28px,2.6vw,36px);line-height:1.15;letter-spacing:-.012em;font
 .tab{font:inherit;font-family:var(--head);font-weight:500;font-size:17px;color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;padding:14px 18px 12px;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blue)}
 .tab:hover{color:var(--ink)}
+.tab .short{display:none}
 .tabpanel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.8fr);gap:48px;padding:40px 0 0}
 .tabpanel[hidden]{display:none}
 .tabpanel h3{font-size:24px;letter-spacing:-.01em;margin:0 0 12px;font-weight:600}
@@ -107,10 +112,8 @@ h2{font-size:clamp(28px,2.6vw,36px);line-height:1.15;letter-spacing:-.012em;font
 /* Ablauf */
 .flow{background:var(--field);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.steps li{counter-increment:s;padding:0 28px 0 0;position:relative}
-.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--head);font-weight:600;font-size:15px;margin-bottom:18px;position:relative;z-index:1}
-.steps li::after{content:"";position:absolute;left:34px;right:0;top:17px;height:1px;background:var(--line-strong)}
-.steps li:last-child::after{display:none}
+.steps li{counter-increment:s;padding:0 28px 0 0}
+.steps li::before{content:counter(s);display:block;font-family:var(--head);font-weight:600;font-size:44px;line-height:1;color:var(--blue);padding-bottom:14px;margin-bottom:16px;border-bottom:2px solid var(--blue)}
 .steps b{display:block;font-family:var(--head);font-weight:600;font-size:19px;margin-bottom:6px}
 .steps span{color:var(--ink-2);font-size:16px;display:block}
 
@@ -120,7 +123,7 @@ h2{font-size:clamp(28px,2.6vw,36px);line-height:1.15;letter-spacing:-.012em;font
 .signed{color:var(--ink-2);font-size:15px;margin:0}
 .st-photo{aspect-ratio:4/5;border-radius:var(--r-l);background:#DCE2EA;display:flex;align-items:flex-end;padding:14px;font-size:13px;color:#3B4556}
 .spec{width:100%;border-collapse:collapse;font-size:16px}
-.spec caption{text-align:left;font-size:14px;color:var(--ink-2);padding-bottom:10px}
+.spec-intro{font-size:15px;color:var(--ink-2);margin:0 0 12px}
 .spec th,.spec td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
 .spec thead th{font-size:14px;font-weight:500;color:var(--ink-2);border-bottom:1px solid var(--ink);padding-top:0;padding-bottom:12px}
 .spec tbody th{font-family:var(--head);font-weight:600;font-size:17px;width:18%}
@@ -190,9 +193,8 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   .proof li,.proof li+li{padding:16px 0;border-left:0}
   .proof li+li{border-top:1px solid var(--line)}
   .steps{grid-template-columns:1fr 1fr;gap:32px 0}
-  .steps li:nth-child(2)::after{display:none}
   .st-head{grid-template-columns:1fr;gap:28px}
-  .st-photo{max-width:240px}
+  .st-photo{max-width:none;aspect-ratio:16/7}
   .plans,.refs{grid-template-columns:1fr}
   .plan .for-whom{min-height:0}
   .spec thead{display:none}
@@ -216,13 +218,13 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   section{padding:60px 0}
   .checks{grid-template-columns:repeat(2,1fr)}
   .tabpanel{grid-template-columns:1fr;gap:28px;padding-top:28px}
-  .tab{font-size:16px;padding:12px 12px 10px}
+  .tablist{display:grid;grid-template-columns:1fr .8fr 1.3fr;gap:0}
+  .tab{font-size:15px;padding:12px 4px 10px;white-space:normal;line-height:1.25}
+  .tab .long{display:none}.tab .short{display:inline}
   .steps{grid-template-columns:1fr;gap:0}
-  .steps li{padding:0 0 26px 52px}
-  .steps li::before{position:absolute;left:0;top:0;margin:0}
-  .steps li::after{left:17px;right:auto;top:34px;bottom:0;width:1px;height:auto;display:block}
-  .steps li:last-child::after{display:none}
-  .steps li:nth-child(2)::after{display:block}
+  .steps{gap:28px}
+  .steps li{padding:0}
+  .steps li::before{font-size:36px;padding-bottom:10px;margin-bottom:12px}
   .cta-row .btn{width:100%}
   .grid2{grid-template-columns:1fr}
   form,.plan{padding:22px}
@@ -239,16 +241,20 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Virtual World Startseite"><b>VIRTUAL</b><b>WORLD</b></a>
     <nav class="main" aria-label="Hauptnavigation">
-      <a href="#branchen">Branchen</a><a href="#ablauf">Ablauf</a><a href="#vertraulichkeit">Vertraulichkeit</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a>
+      <a href="#branchen">Branchen</a><a href="#ablauf">Ablauf</a><a href="#vertraulichkeit">Vertraulichkeit</a><a href="#preise">Einstieg</a><a href="#fragen">Fragen</a>
     </nav>
     <div class="hdr-right">
       <a class="tel-text" href="tel:+4930374475070">030 37 44 75 070</a>
       <a class="tel-icon" href="tel:+4930374475070" aria-label="Anrufen: 030 37 44 75 070"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z" fill="#0E1726"/></svg></a>
       <a class="btn btn-primary" href="#gespraech">Gespräch vereinbaren</a>
-      <button class="btn btn-quiet menu-btn" aria-label="Menü öffnen">Menü</button>
+      <button class="btn btn-quiet menu-btn" type="button" aria-expanded="false" aria-controls="overlay">Menü</button>
     </div>
   </div>
 </header>
+<div class="overlay" id="overlay" hidden>
+  <div class="wrap ov-head"><span class="logo" aria-hidden="true"><b>VIRTUAL</b><b>WORLD</b></span><button class="btn btn-quiet close" type="button">Schließen</button></div>
+  <nav class="wrap" aria-label="Menü"><a href="#branchen">Branchen</a><a href="#ablauf">Ablauf</a><a href="#vertraulichkeit">Vertraulichkeit</a><a href="#preise">Einstieg</a><a href="#fragen">Fragen</a><a href="#gespraech">Kontakt</a></nav>
+</div>
 
 <main id="top">
 <section class="hero" aria-labelledby="h1">
@@ -259,7 +265,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <p class="lead">Wir überwachen und betreuen Netzwerk, Telefonie, TI-Anbindung und Arbeitsplätze an allen Ihren Standorten, mit einem festen Team und <strong>zertifiziert nach ISO/IEC 27001</strong>. Der Einstieg ist ein Gespräch oder der CyberRisikoCheck für <strong>599 €</strong>.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#gespraech">Gespräch vereinbaren</a>
-        <a class="btn btn-quiet" href="#preise">Preise und Einstieg</a>
+        <a class="btn btn-quiet" href="#preise">Einstieg und Preise</a>
       </div>
     </div>
 
@@ -282,9 +288,9 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 <div class="proof" aria-label="Nachweise">
   <div class="wrap">
     <ul>
-      <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="#0A4C9E" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#0A4C9E" stroke-width="2"/></svg><div><b>ISO/IEC 27001:2022</b><span>Zertifiziertes Informationssicherheits-Management</span></div></li>
-      <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#0A4C9E" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="#0A4C9E" stroke-width="2"/></svg><div><b>Seit 1995 in Berlin</b><span>Eigenes Team in Weißensee</span></div></li>
-      <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="#0A4C9E" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" fill="none" stroke="#0A4C9E" stroke-width="2"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.8 3.1 2.6 3.5 5.2" fill="none" stroke="#0A4C9E" stroke-width="2"/></svg><div><b>Festes Team mit Vertretung</b><span>Ein Ansprechpartner, eine Vertretung aus dem eigenen Haus</span></div></li>
+      <li><div><b>ISO/IEC 27001:2022</b><span>Zertifikat [Nr.], [Zertifizierer], Geltungsbereich [eintragen]</span></div></li>
+      <li><div><b>Seit 1995</b><span>Eigenes Team in Berlin-Weißensee</span></div></li>
+      <li><div><b>[x] Standorte</b><span>in unserer Überwachung [nur nennen, wenn belegbar]</span></div></li>
     </ul>
   </div>
 </div>
@@ -294,14 +300,14 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
     <h2 id="h-branchen">Was wir in Ihrer Branche betreiben</h2>
     <p class="sec-intro">Wer Patientenakten oder Mandantenpost verwaltet, braucht IT, die einer Prüfung standhält. Wählen Sie Ihre Branche.</p>
     <div class="tablist" role="tablist" aria-label="Branchen">
-      <button class="tab" role="tab" id="t-reha" aria-controls="p-reha" aria-selected="true">Reha- und Therapieketten</button>
+      <button class="tab" role="tab" id="t-reha" aria-controls="p-reha" aria-selected="true"><span class="long">Reha- und Therapieketten</span><span class="short">Reha-Ketten</span></button>
       <button class="tab" role="tab" id="t-praxis" aria-controls="p-praxis" aria-selected="false" tabindex="-1">Praxen</button>
-      <button class="tab" role="tab" id="t-kanzlei" aria-controls="p-kanzlei" aria-selected="false" tabindex="-1">Kanzleien und Notariate</button>
+      <button class="tab" role="tab" id="t-kanzlei" aria-controls="p-kanzlei" aria-selected="false" tabindex="-1"><span class="long">Kanzleien und Notariate</span><span class="short">Kanzleien, Notariate</span></button>
     </div>
 
     <div class="tabpanel" role="tabpanel" id="p-reha" aria-labelledby="t-reha">
       <div><h3>Viele Standorte, ein Stand</h3>
-        <p>Ambulante Reha, Physio- und Ergotherapie mit mehreren Standorten. Alle Standorte laufen auf derselben Konfiguration und werden zentral überwacht. Neue Standorte gehen mit Netzwerk, Telefonie und TI an den Start, sofern Anschluss und SMC-B rechtzeitig vorliegen.</p>
+        <p>Ambulante Reha, Physio- und Ergotherapie mit mehreren Standorten. Nach der Übernahme laufen alle Standorte auf derselben Konfiguration und werden zentral überwacht. Neue Standorte gehen mit Netzwerk, Telefonie und TI an den Start, sofern Anschluss und SMC-B rechtzeitig vorliegen.</p>
         <p>Standorte außerhalb von Berlin und Brandenburg betreuen wir per Fernwartung, vor Ort nach Absprache [prüfen].</p></div>
       <div><h4>Was wir betreiben</h4>
         <ul class="ticks"><li>Standorteröffnung mit Elektro und Provider</li><li>Netzwerk und Überwachung aller Standorte</li><li>TI-Anbindung und Kartenterminals</li><li>Telefonie, Cloud oder DECT</li><li>Arbeitsplätze und Therapiesoftware [Liste prüfen]</li></ul></div>
@@ -310,7 +316,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 
     <div class="tabpanel" role="tabpanel" id="p-praxis" aria-labelledby="t-praxis" hidden>
       <div><h3>Eine Praxis, ein Ansprechpartner</h3>
-        <p>Für Praxen ohne eigene IT-Abteilung. Wir halten TI, Praxissoftware, Datensicherung und Telefonie am Laufen und sprechen bei Fehlern direkt mit dem Support Ihres Softwareherstellers.</p>
+        <p>Für Praxen ohne eigene IT-Abteilung. Wir betreuen TI-Anbindung, Praxissoftware, Datensicherung und Telefonie und klären Störungen in Ihrem Auftrag mit Hersteller und TI-Anbieter.</p>
         <p>Wer zuerst wissen möchte, wo die Praxis steht, beginnt mit dem CyberRisikoCheck.</p></div>
       <div><h4>Was wir betreiben</h4>
         <ul class="ticks"><li>TI-Anbindung, Kartenterminals, KIM</li><li>Praxissoftware gängiger Hersteller [Liste prüfen]</li><li>Verschlüsselte Datensicherung</li><li>Arbeitsplätze und Microsoft 365</li><li>Telefonie</li></ul></div>
@@ -323,7 +329,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
         <p>Die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO schließen wir vor Beginn in Textform [bestätigen].</p></div>
       <div><h4>Was wir betreiben</h4>
         <ul class="ticks"><li>Arbeitsplätze und Ablage</li><li>Verschlüsselte Datensicherung</li><li>Signaturkarten und Kartenleser</li><li>Telefonie</li><li>Sicherheit: Endpunktschutz und Schwachstellenscans</li></ul></div>
-      <div class="tab-aside"><h4>Typische Systeme</h4><p class="systems">beA, beN und Notarnetz, XNotar, Elektronisches Urkundenarchiv [nur aufführen, was betreut wird]</p><a class="btn btn-primary" href="#gespraech" data-branche="kanzlei" data-anliegen="betreuung">Gespräch für Kanzleien</a></div>
+      <div class="tab-aside"><h4>Typische Systeme</h4><p class="systems">beA, beN und Notarnetz, XNotar, Elektronisches Urkundenarchiv [nur aufführen, was betreut wird]</p><a class="btn btn-primary" href="#gespraech" data-branche="kanzlei" data-anliegen="betreuung">Gespräch für Kanzleien und Notariate</a></div>
     </div>
   </div>
 </section>
@@ -351,13 +357,14 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       </div>
       <div class="st-photo" role="img" aria-label="Platzhalter für ein Foto">[Foto: Geschäftsführung im Büro in Weißensee, Tageslicht]</div>
     </div>
+    <p class="spec-intro">Was wir zusichern, wie wir es umsetzen und was Sie schriftlich bekommen</p>
     <table class="spec">
-      <caption>Was wir zusichern, wie wir es umsetzen und was Sie schwarz auf weiß bekommen</caption>
+      
       <thead><tr><th scope="col">Regel</th><th scope="col">So setzen wir es um</th><th scope="col">Nachweis für Sie</th></tr></thead>
       <tbody>
         <tr><th scope="row">Verschwiegenheit</th><td>Jede eingesetzte Person ist zur Verschwiegenheit verpflichtet und über § 203 StGB belehrt. Mit Kanzleien und Notariaten schließen wir zusätzlich die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO.</td><td>Vereinbarung in Textform [bestätigen]</td></tr>
         <tr><th scope="row">Auftragsverarbeitung</th><td>Vertrag nach Art. 28 DSGVO vor Beginn. Externe Fachleute für Spezialthemen benennen wir vorher und holen Ihre Zustimmung ein. Sie unterliegen denselben Pflichten.</td><td>AV-Vertrag</td></tr>
-        <tr><th scope="row">Zugriff</th><td>Interaktive Zugriffe auf Arbeitsplätze nur nach Ihrer Freigabe. Updates und Sicherung laufen nach vereinbartem Plan.</td><td>Jeder Zugriff protokolliert [Verfahren prüfen]</td></tr>
+        <tr><th scope="row">Zugriff</th><td>Interaktive Zugriffe auf Arbeitsplätze nur nach Ihrer Freigabe. Updates und Sicherung laufen nach vereinbartem Plan.</td><td>Zugriffsprotokoll auf Anfrage [Verfahren prüfen]</td></tr>
         <tr><th scope="row">Speicherort</th><td>Datensicherungen und von uns betriebene Dienste in Rechenzentren in Deutschland, verschlüsselt. Microsoft 365 nach den Bedingungen von Microsoft innerhalb der EU-Datengrenze [prüfen].</td><td>Standorte der Rechenzentren im AV-Vertrag [prüfen]</td></tr>
         <tr><th scope="row">Vertretung</th><td>Ihre Vertretung kommt aus unserem Team in Weißensee. Alles Wichtige ist dokumentiert.</td><td>Die Dokumentation gehört Ihnen</td></tr>
         <tr><th scope="row">Zertifizierung</th><td>Informationssicherheits-Management nach ISO/IEC 27001:2022.</td><td>Zertifikat, Zertifizierer und Geltungsbereich [eintragen]</td></tr>
@@ -373,8 +380,8 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 
 <section id="preise" class="entry" aria-labelledby="h-preise">
   <div class="wrap">
-    <h2 id="h-preise">Preise und Einstieg</h2>
-    <p class="sec-intro">Drei Wege, mit uns anzufangen. Der Bericht aus jeder Bestandsaufnahme gehört Ihnen, auch ohne weiteren Auftrag.</p>
+    <h2 id="h-preise">Drei Wege zum Einstieg</h2>
+    <p class="sec-intro">Nur der CyberRisikoCheck hat einen Festpreis, alles andere richtet sich nach Ihren Standorten. Der Bericht aus jeder Bestandsaufnahme gehört Ihnen, auch ohne weiteren Auftrag.</p>
     <div class="plans">
       <article class="plan">
         <h3>CyberRisikoCheck</h3>
@@ -409,9 +416,8 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
     </div>
     <div>
       <details open><summary>Betreuen Sie auch Standorte außerhalb von Berlin?</summary><p>Ja. Standorte außerhalb von Berlin und Brandenburg betreuen wir per Fernwartung, Einsätze vor Ort nach Absprache [prüfen].</p></details>
-      <details><summary>Wer kann auf unsere Arbeitsplätze zugreifen?</summary><p>Nur Ihr festes Team und seine Vertretung, und interaktiv nur nach Ihrer Freigabe. Updates und Sicherung laufen nach vereinbartem Plan, jeder Zugriff wird protokolliert [Verfahren prüfen].</p></details>
-      <details><summary>Wo liegen unsere Daten?</summary><p>Datensicherungen und von uns betriebene Dienste liegen verschlüsselt in Rechenzentren in Deutschland. Microsoft 365 nach den Bedingungen von Microsoft innerhalb der EU-Datengrenze [prüfen].</p></details>
-      <details><summary>Arbeiten Sie mit unserem Softwarehersteller zusammen?</summary><p>Ja. Wir binden Praxis- und Therapiesoftware gängiger Hersteller an [Liste prüfen] und lösen Fehler gemeinsam mit deren Support. Mit Providern und dem TI-Anbieter sprechen wir für Sie.</p></details>
+      <details><summary>Wer kann auf unsere Arbeitsplätze zugreifen?</summary><p>Mitarbeitende von Virtual World, die zur Verschwiegenheit verpflichtet sind: Ihr festes Team, seine Vertretung und im Notfall unser Bereitschaftsdienst [prüfen]. Externe Fachleute und den Support Ihres Softwareherstellers schalten wir nur nach Ihrer Freigabe dazu. Interaktive Zugriffe gibt es nur nach Ihrer Freigabe, jeder Zugriff wird protokolliert [Verfahren prüfen].</p></details>
+      <details><summary>Was passiert, wenn morgens um 7 der Konnektor ausfällt?</summary><p>Vertragskunden erreichen uns über die Notfall-Hotline [Zeiten eintragen]. Wir grenzen den Fehler ein und klären ihn in Ihrem Auftrag mit dem TI-Anbieter oder dem Hersteller Ihrer Praxissoftware [Liste prüfen].</p></details>
       <details><summary>Wie schnell reagieren Sie?</summary><p>Wir überwachen rund um die Uhr und bearbeiten werktags von 8 bis 18 Uhr. Kritische Ausfälle bei Vertragskunden auch außerhalb, über die Notfall-Hotline. Die Reaktionszeiten stehen im Vertrag [Werte].</p></details>
       <details><summary>Was passiert, wenn wir den Vertrag beenden?</summary><p>Die Dokumentation Ihrer IT gehört Ihnen. Wir übergeben sie an Sie oder Ihren neuen Dienstleister [Übergabe prüfen].</p></details>
     </div>
@@ -480,6 +486,12 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       if(e.key==='ArrowLeft'){select(tabs[(i-1+tabs.length)%tabs.length],true);e.preventDefault();}
     });
   });
+  var ov=document.getElementById('overlay'),mb=document.querySelector('header .menu-btn');
+  function set(open){ov.hidden=!open;mb.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';if(open)ov.querySelector('.close').focus();else mb.focus();}
+  mb.addEventListener('click',function(){set(true)});
+  ov.querySelector('.close').addEventListener('click',function(){set(false)});
+  ov.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){ov.hidden=true;mb.setAttribute('aria-expanded',false);document.body.style.overflow='';})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)set(false)});
   document.querySelectorAll('[data-anliegen],[data-branche]').forEach(function(a){a.addEventListener('click',function(){
     if(a.dataset.anliegen){document.getElementById('f-anliegen').value=a.dataset.anliegen;}
     if(a.dataset.branche){document.getElementById('f-branche').value=a.dataset.branche;}
