@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mobilansicht – Virtual World Entwürfe</title>
+<style>
+body{margin:0;background:#E7E9ED;font-family:system-ui,sans-serif;color:#161B24;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px 48px;box-sizing:border-box}
+nav{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
+nav a{padding:10px 16px;border-radius:8px;border:1px solid #161B24;color:#161B24;text-decoration:none;font-weight:600;font-size:15px}
+nav a[aria-current]{background:#161B24;color:#fff}
+.phone{width:414px;max-width:100%;background:#161B24;border-radius:44px;padding:12px;box-shadow:0 0 0 1px #0002}
+iframe{display:block;width:390px;max-width:100%;height:844px;border:0;border-radius:32px;background:#fff}
+@media (max-width:440px){.phone{background:none;padding:0}iframe{width:100%;height:80vh;border-radius:12px}}
+</style>
+</head>
+<body>
+<nav><a href="./">Übersicht</a><a id="la" href="?d=a">A Präzise</a><a id="lb" href="?d=b">B Diskret</a><a id="lc" href="?d=c">C Klartext</a></nav>
+<div class="phone"><iframe id="f" title="Mobilansicht des Entwurfs"></iframe></div>
+<script>
+var d=(new URLSearchParams(location.search).get('d')||'a').replace(/[^abc]/g,'')||'a';
+document.getElementById('f').src=d+'/';
+document.getElementById('l'+d).setAttribute('aria-current','page');
+</script>
+</body>
+</html>
