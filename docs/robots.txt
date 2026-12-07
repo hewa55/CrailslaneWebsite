@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /viwo-tinder/
 
 Sitemap: https://crailslane.de/sitemap.xml
