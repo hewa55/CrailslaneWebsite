@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /viwo-entwuerfe/
 
 Sitemap: https://crailslane.de/sitemap.xml
