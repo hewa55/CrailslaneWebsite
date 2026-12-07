@@ -14,7 +14,7 @@
 @font-face{font-family:"Public Sans";font-weight:700;font-display:swap;src:url("../fonts/public-sans-latin-700-normal.woff2") format("woff2")}
 :root{
   --blue:#0A4C9E; --blue-deep:#073A7A; --sky:#DCE8F7; --white:#FFFFFF; --ink:#0F1B2D; --ink-2:#4B5668; --line:#D3DBE6;
-  --on-blue:#FFFFFF; --on-blue-2:#C9DAF2;
+  --on-blue:#FFFFFF; --on-blue-2:#C9DAF2; --dsky:#F3F8FD; --ink-3:#7A869A; --blue-soft:#E8F1FB; --ok:#1E8E5A; --ok-soft:#E3F4EB; --warn:#C26A12; --warn-soft:#FCEFE0; --maint:#3D6FD1; --maint-soft:#E6EEFC; --soft-shadow:0 14px 34px -20px rgba(7,40,85,.28);
   --head:"Familjen Grotesk",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif; --r:20px;
 }
 *{box-sizing:border-box}
@@ -51,7 +51,17 @@ nav.main a:hover{color:var(--blue)}
 .overlay nav a{font-family:var(--head);font-weight:700;font-size:40px;letter-spacing:-.03em;line-height:1.1;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.3)}
 
 /* Hero */
-.hero{background:var(--blue);color:var(--on-blue);padding:44px 0 0;overflow:hidden}
+.hero{background:var(--blue);color:var(--on-blue);padding:44px 0 0;overflow:hidden;position:relative}
+.hero .wrap{position:relative;z-index:1}
+.net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.net .ln{stroke:rgba(255,255,255,.16);stroke-width:1.2;fill:none}
+.net .fl{stroke:rgba(255,255,255,.55);stroke-width:1.6;fill:none;stroke-dasharray:3 22;animation:flow 3.2s linear infinite}
+.net .fl.r{animation-direction:reverse;animation-duration:4.4s}
+.net .fl.s{animation-duration:2.4s}
+.net .nd{fill:#fff;opacity:.75}
+.net .ring{fill:none;stroke:#fff;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 3.6s ease-out infinite}
+@keyframes flow{to{stroke-dashoffset:-25}}
+@keyframes ring{0%{opacity:.55;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:56px;align-items:end}
 .hero .for{font-weight:600;font-size:17px;color:#fff;margin:0 0 22px}
 h1{font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.035em;margin:0 0 28px;max-width:13ch}
@@ -78,7 +88,7 @@ h2{font-size:clamp(36px,4.2vw,60px);line-height:1.02;letter-spacing:-.03em;margi
 
 /* Zusagen */
 .promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.promise{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:34px 34px 30px}
+.promise{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 34px 30px;box-shadow:var(--soft-shadow)}
 .promise h3{font-size:clamp(28px,2.6vw,38px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px;color:var(--blue)}
 .promise p{margin:0;font-size:16px;color:var(--ink)}
 .promise p+p{margin-top:10px;color:var(--ink-2);font-size:15px}
@@ -86,14 +96,14 @@ h2{font-size:clamp(36px,4.2vw,60px);line-height:1.02;letter-spacing:-.03em;margi
 
 /* Ansprechpartner je Branche */
 .people{background:var(--white);padding-top:0}
-.band{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px;align-items:center;padding:44px 0;border-top:2px solid var(--ink)}
+.band{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
 .band:nth-of-type(even){grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 .band:nth-of-type(even) .ph{order:2}
 .ph{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:visible}
 .ph .stock{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
 .ph .mini{position:absolute;width:132px;height:132px;border-radius:50%;object-fit:cover;border:5px solid #fff;right:-18px;bottom:-26px;box-shadow:0 8px 24px rgba(7,40,85,.18)}
 .blog .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.blog .post{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;text-decoration:none;background:#fff;transition:transform .2s}
+.blog .post{display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:var(--soft-shadow);border-radius:var(--r);overflow:hidden;text-decoration:none;background:#fff;transition:transform .2s}
 .blog .post:hover{transform:translateY(-4px)}
 .blog .post img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .blog .meta{font-size:14px;font-weight:600;color:var(--blue);padding:18px 22px 4px}
@@ -109,7 +119,7 @@ h2{font-size:clamp(36px,4.2vw,60px);line-height:1.02;letter-spacing:-.03em;margi
 .rv.in{opacity:1;transform:none}
 .ph .mini{transition:transform .5s cubic-bezier(.2,.8,.2,1) .25s}
 .band.rv:not(.in) .ph .mini{transform:scale(.6)}
-@media (prefers-reduced-motion:reduce){.hero .for,.hero h1,.hero .lead,.hero .tiles,.portrait .img,.namecard{opacity:1;animation:none}.rv{opacity:1;transform:none;transition:none}.ph .mini{transition:none}.blog .post{transition:none}}
+@media (prefers-reduced-motion:reduce){.net .fl,.net .ring{animation:none}.net .ring{opacity:0}.live i,.pill.warn i,.pill.maint i{animation:none}.ticket{transition:none}.hero .for,.hero h1,.hero .lead,.hero .tiles,.portrait .img,.namecard{opacity:1;animation:none}.rv{opacity:1;transform:none;transition:none}.ph .mini{transition:none}.blog .post{transition:none}}
 .band .who{font-weight:600;color:var(--blue);margin:0 0 8px;font-size:16px}
 .band h3{font-size:clamp(28px,2.8vw,40px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px}
 .band p{margin:0 0 12px;color:var(--ink-2);max-width:58ch}
@@ -121,9 +131,63 @@ h2{font-size:clamp(36px,4.2vw,60px);line-height:1.02;letter-spacing:-.03em;margi
 .services h2{color:#fff}
 .services .intro{color:var(--on-blue-2)}
 .svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
-.svc li{padding:26px 0;border-top:1px solid rgba(255,255,255,.35)}
+.svc li{padding:26px 0;border-top:1px solid rgba(255,255,255,.18)}
 .svc b{display:block;font-family:var(--head);font-size:28px;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
 .svc span{color:var(--on-blue-2);font-size:16px}
+
+/* Einblick */
+.insight{background:var(--dsky)}
+.insight .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
+.insight-copy p{color:var(--ink-2);font-size:18px;margin:0 0 14px;max-width:46ch}
+/* Dashboard */
+.dash-wrap{position:relative}
+.dash-wrap::before{content:"";position:absolute;inset:28px -40px -28px 36px;background:var(--blue-soft);border-radius:28px;z-index:0}
+.dash{position:relative;z-index:1;margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 48px -20px rgba(19,35,59,.22),0 2px 6px rgba(19,35,59,.05);overflow:hidden}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dash-top h2{font-size:16px;font-weight:600;margin:0}
+.dash-top .tag{font-size:12px;color:var(--ink-2);background:var(--dsky);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(30,142,90,.5);animation:livePulse 2s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(30,142,90,.45)}70%{box-shadow:0 0 0 8px rgba(30,142,90,0)}100%{box-shadow:0 0 0 0 rgba(30,142,90,0)}}
+.dash-body{padding:16px 20px 20px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:var(--dsky);border-radius:12px;padding:10px 12px}
+.kpi span{display:block;font-size:12px;color:var(--ink-2)}
+.kpi b{font-family:var(--head);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;transition:color .3s}
+.kpi.alert b{color:var(--warn)}
+.spark{border:1px solid var(--line);border-radius:12px;padding:10px 12px 6px}
+.spark-head{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)}
+.spark-head b{font-family:var(--head);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.spark svg{display:block;width:100%;height:46px}
+.sites{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;transition:border-color .4s,background .4s}
+.srow h3{margin:0;font-size:14px;font-weight:600}
+.srow.is-warn{border-color:#F0C89B;background:#FFFBF6}
+.srow.is-maint{border-color:#C3D3F4;background:#F8FAFF}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px 3px 7px;border-radius:999px;background:var(--ok-soft);color:#16603F;transition:background .4s,color .4s}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);transition:background .4s}
+.pill.warn{background:var(--warn-soft);color:#8A4A0B}
+.pill.warn i{background:var(--warn);animation:ping 1.4s ease-out infinite}
+.pill.maint{background:var(--maint-soft);color:#24489A}
+.pill.maint i{background:var(--maint);animation:spin 1.2s linear infinite;border-radius:2px}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(194,106,18,.6)}80%,100%{box-shadow:0 0 0 7px rgba(194,106,18,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ticket{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--warn);max-height:0;opacity:0;overflow:hidden;padding-top:0;padding-bottom:0;margin-top:-14px;transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .4s,padding .4s,margin .4s,border-color .4s}
+.ticket.show{max-height:140px;opacity:1;padding-top:12px;padding-bottom:12px;margin-top:0}
+.ticket.done{border-left-color:var(--ok)}
+.ticket img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.ticket b{display:block;font-size:14px}
+.ticket span{display:block;font-size:13px;color:var(--ink-2);line-height:1.4}
+.bar{height:5px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--warn);border-radius:5px}
+.ticket.done .bar i{background:var(--ok)}
+.log{list-style:none;margin:0;padding:0;font-size:12.5px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px;min-height:64px}
+.log li{display:flex;gap:10px;padding:2px 0;animation:logIn .4s ease}
+.log time{font-variant-numeric:tabular-nums;color:var(--ink-3);flex:none}
+@keyframes logIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dash-foot{font-size:12px;color:var(--ink-3);padding:0 20px 14px}
+
 
 /* Preis */
 .price-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
@@ -132,7 +196,7 @@ h2{font-size:clamp(36px,4.2vw,60px);line-height:1.02;letter-spacing:-.03em;margi
 .price-sec h2{font-size:clamp(30px,3vw,40px);max-width:none}
 .price-sec .desc{font-size:18px;color:var(--ink-2);margin:0 0 28px}
 .more-entries{margin:0;padding:0;list-style:none}
-.more-entries li{padding:20px 0;border-top:2px solid var(--ink)}
+.more-entries li{padding:20px 0;border-top:1px solid var(--line)}
 .more-entries li+li{border-top:1px solid var(--line)}
 .more-entries b{display:block;font-family:var(--head);font-size:24px;letter-spacing:-.01em}
 .more-entries span{color:var(--ink-2)}
@@ -140,7 +204,7 @@ h2{font-size:clamp(36px,4.2vw,60px);line-height:1.02;letter-spacing:-.03em;margi
 /* Belege */
 .proofs{padding:0 0 104px}
 .proofs .wrap>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.proof{border:2px solid var(--ink);border-radius:var(--r);padding:22px}
+.proof{border:1px solid var(--line);background:var(--dsky);border-radius:var(--r);padding:22px}
 .proof b{display:block;font-family:var(--head);font-size:22px;line-height:1.15;margin-bottom:6px}
 .proof span{font-size:15px;color:var(--ink-2)}
 .proofs p{margin:18px 0 0;font-size:15px;color:var(--ink-2)}
@@ -159,7 +223,7 @@ form{background:#fff;color:var(--ink);border-radius:var(--r);padding:32px;displa
 form h3{margin:0;font-size:30px;letter-spacing:-.02em}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,select{font:inherit;font-size:16px;padding:13px 14px;border:2px solid #7D889A;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+input,select{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #7D889A;border-radius:12px;background:#fff;color:var(--ink);width:100%}
 input:focus,select:focus{border-color:var(--blue)}
 .form-note{font-size:13px;color:var(--ink-2);margin:0}
 
@@ -188,7 +252,8 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   .band:nth-of-type(even) .ph{order:0}
   .ph{max-width:420px}
   .blog .posts{grid-template-columns:1fr}
-  .price-sec .wrap,.contact .wrap{grid-template-columns:1fr;gap:48px}
+  .price-sec .wrap,.contact .wrap,.insight .wrap{grid-template-columns:1fr;gap:48px}
+  .dash-wrap::before{inset:20px -12px -16px 20px}
   .promise-grid{grid-template-columns:1fr}
 }
 @media (max-width:600px){
@@ -210,6 +275,9 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   .promise{padding:26px 24px}
   .svc{grid-template-columns:1fr}
   .svc b{font-size:24px}
+  .dash-top{padding:14px 16px}.dash-body{padding:14px 16px 16px}.dash-foot{padding:0 16px 12px}
+  .kpi b{font-size:19px}
+  .srow{grid-template-columns:1fr;gap:6px}
   .proofs{padding-bottom:64px}
   .proofs .wrap>div{grid-template-columns:1fr}
   .ph .mini{width:96px;height:96px;right:10px;bottom:-20px}
@@ -223,7 +291,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="note"><div class="wrap"><span>Entwurf C „Klartext“ – Mockup. Texte enthalten Annahmen und werden vor Veröffentlichung geprüft.</span><a href="../">Alle drei Entwürfe</a></div></div>
+<div class="note"><div class="wrap"><span>Entwurf C „Klartext“, Mockup. Die Texte enthalten Annahmen und werden vor der Veröffentlichung geprüft.</span><a href="../">Alle drei Entwürfe</a></div></div>
 
 <header class="site">
   <div class="wrap">
@@ -242,13 +310,36 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 
 <main id="top">
 <section class="hero" aria-labelledby="h1" style="padding-bottom:0">
+  <svg class="net" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g>
+      <path class="ln" d="M760 90 L940 60 L1120 120 L1300 70 L1440 140"/>
+      <path class="ln" d="M940 60 L1010 210 L1120 120"/>
+      <path class="ln" d="M1010 210 L1220 250 L1300 70"/>
+      <path class="ln" d="M1220 250 L1400 330 L1440 140"/>
+      <path class="ln" d="M760 90 L840 230 L1010 210"/>
+      <path class="ln" d="M840 230 L700 330"/>
+      <path class="ln" d="M1400 330 L1440 520"/>
+      <path class="fl" d="M760 90 L940 60 L1120 120 L1300 70"/>
+      <path class="fl r" d="M840 230 L1010 210 L1220 250 L1400 330"/>
+      <path class="fl s" d="M940 60 L1010 210"/>
+      <path class="fl r s" d="M1120 120 L1010 210"/>
+      <path class="fl" d="M1220 250 L1300 70"/>
+      <path class="fl r" d="M700 330 L840 230 L760 90"/>
+    </g>
+    <g>
+      <circle class="nd" cx="760" cy="90" r="3.5"/><circle class="nd" cx="940" cy="60" r="4"/><circle class="nd" cx="1120" cy="120" r="3.5"/>
+      <circle class="nd" cx="1300" cy="70" r="4"/><circle class="nd" cx="1010" cy="210" r="5"/><circle class="nd" cx="1220" cy="250" r="3.5"/>
+      <circle class="nd" cx="840" cy="230" r="3.5"/><circle class="nd" cx="1400" cy="330" r="4"/><circle class="nd" cx="700" cy="330" r="3"/>
+      <circle class="ring" cx="1010" cy="210" r="8"/><circle class="ring" cx="1300" cy="70" r="8" style="animation-delay:1.2s"/><circle class="ring" cx="840" cy="230" r="8" style="animation-delay:2.4s"/><circle class="ring" cx="1400" cy="330" r="8" style="animation-delay:.6s"/>
+    </g>
+  </svg>
   <div class="wrap">
     <div>
       <p class="for">Für Praxen, Reha- und Therapieketten, Kanzleien und Notariate</p>
       <h1 id="h1">Ein festes <span style="white-space:nowrap">IT-Team,</span> das über Ihre Daten schweigt.</h1>
-      <p class="lead">Netzwerk, Telefonie, TI und Arbeitsplätze an allen Ihren Standorten. Mit Verschwiegenheit im Vertrag, zertifiziert nach ISO/IEC 27001 und seit 1995 in Berlin.</p>
+      <p class="lead">Wir betreuen Netzwerk, Telefonie, TI und Arbeitsplätze an allen Ihren Standorten. Die Verschwiegenheit steht in Ihrem Vertrag, wir sind nach ISO/IEC 27001 zertifiziert und seit 1995 in Berlin.</p>
       <div class="tiles">
-        <a class="tile" href="#kontakt" data-anliegen="betreuung"><b>Gespräch vereinbaren</b><span>Wir hören zu und sagen offen, ob wir passen.</span></a>
+        <a class="tile" href="#kontakt" data-anliegen="betreuung"><b>Gespräch vereinbaren</b><span>Wir hören zu und sagen Ihnen ehrlich, ob wir passen.</span></a>
         <a class="tile alt" href="#preis" data-anliegen="check"><b>CyberRisikoCheck für 599&nbsp;€</b><span>Bestandsaufnahme nach DIN SPEC 27076</span></a>
       </div>
     </div>
@@ -262,12 +353,12 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 <section id="zusagen" aria-labelledby="h-zusagen">
   <div class="wrap">
     <h2 id="h-zusagen">Was Sie von uns verlangen können</h2>
-    <p class="intro">Vier Zusagen, die in Ihrem Vertrag stehen.</p>
+    <p class="intro">Diese vier Punkte stehen in Ihrem Vertrag.</p>
     <div class="promise-grid">
       <article class="promise"><h3>Verschwiegenheit, schriftlich</h3><p>Jede eingesetzte Person ist zur Verschwiegenheit verpflichtet und über § 203 StGB belehrt. Mit Kanzleien und Notariaten schließen wir zusätzlich die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO in Textform.</p></article>
-      <article class="promise"><h3>Interaktiv nur mit Ihrer Freigabe</h3><p>Interaktive Zugriffe auf Arbeitsplätze nur nach Ihrer Freigabe, Updates und Sicherung nach vereinbartem Plan, jeder Zugriff protokolliert. Datensicherungen in Deutschland, Microsoft 365 nach den Bedingungen von Microsoft innerhalb der EU-Datengrenze, alle Speicherorte im AV-Vertrag.</p></article>
-      <article class="promise"><h3>Feste Leute, eine Vertretung</h3><p>Sie sprechen mit festen Leuten: Ihrem Ansprechpartner und seiner Vertretung aus unserem Team, im Notfall mit unserem Bereitschaftsdienst. Externe Fachleute nur nach Benennung und Ihrer Zustimmung.</p></article>
-      <article class="promise"><h3>Wir sprechen mit Ihren Herstellern</h3><p>Praxis- und Therapiesoftware gängiger Hersteller, Provider, TI-Anbieter: Bei Störungen klären wir das in Ihrem Auftrag mit deren Support, nicht Sie.</p></article>
+      <article class="promise"><h3>Interaktiv nur mit Ihrer Freigabe</h3><p>Auf Ihre Arbeitsplätze schalten wir uns nur auf, wenn Sie es freigeben. Updates und Sicherungen laufen nach einem vereinbarten Plan, jeder Zugriff wird protokolliert. Ihre Datensicherungen liegen in Deutschland, Microsoft 365 nutzen wir nach den Bedingungen von Microsoft innerhalb der EU-Datengrenze. Alle Speicherorte stehen im AV-Vertrag.</p></article>
+      <article class="promise"><h3>Feste Leute, eine Vertretung</h3><p>Sie haben einen festen Ansprechpartner und eine feste Vertretung aus unserem Team. Im Notfall erreicht Sie unser Bereitschaftsdienst. Fachleute von außen holen wir nur dazu, wenn wir sie Ihnen vorher genannt haben und Sie zustimmen.</p></article>
+      <article class="promise"><h3>Wir sprechen mit Ihren Herstellern</h3><p>Hakt es bei der Praxis- oder Therapiesoftware, beim Provider oder beim TI-Anbieter, rufen wir dort in Ihrem Auftrag an. Sie müssen sich nicht selbst durch fremde Hotlines telefonieren.</p></article>
     </div>
   </div>
 </section>
@@ -280,15 +371,15 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <div class="ph"><img class="stock" src="../img/reha.jpg" alt="Physiotherapeutin bei der Behandlung"><img class="mini" src="../img/martin-schleer.jpg" alt="Martin Schleer"></div>
       <div><p class="who">Martin Schleer, Projektleiter für Reha- und Therapieketten</p>
         <h3>Viele Standorte, ein Ansprechpartner</h3>
-        <p>Ambulante Reha, Physio- und Ergotherapie mit mehreren Standorten. Wir eröffnen neue Standorte mit, betreuen die TI-Anbindung und überwachen alle Standorte zentral. Nach der Übernahme laufen alle auf derselben Konfiguration. Außerhalb von Berlin und Brandenburg per Fernwartung, vor Ort nach Absprache.</p>
+        <p>Für ambulante Reha, Physio- und Ergotherapie mit mehreren Standorten. Wir helfen bei neuen Standorten, betreuen die TI-Anbindung und überwachen alle Standorte zentral. Nach der Übernahme laufen alle auf derselben Konfiguration. Standorte außerhalb von Berlin und Brandenburg betreuen wir per Fernwartung und kommen nach Absprache vorbei.</p>
         <p class="sys">TI-Konnektor oder TI-Gateway, SMC-B, Kartenterminals, KIM, NIS-2</p>
         <a class="btn btn-blue" href="#kontakt" data-branche="reha">Gespräch für Ketten</a></div>
     </article>
     <article class="band">
       <div class="ph"><img class="stock" src="../img/praxis.jpg" alt="Gespräch in einer Arztpraxis"><img class="mini" src="../img/thomas-stephan.jpg" alt="Thomas Stephan"></div>
       <div><p class="who">Thomas Stephan, IT-Systemelektroniker für Praxen</p>
-        <h3>Die Praxis läuft, Sie behandeln</h3>
-        <p>Für Praxen ohne eigene IT-Abteilung: Wir betreuen TI-Anbindung, Praxissoftware, Datensicherung und Telefonie und klären Störungen in Ihrem Auftrag mit Hersteller und TI-Anbieter. Wer zuerst wissen möchte, wo die Praxis steht, beginnt mit dem CyberRisikoCheck.</p>
+        <h3>Sie kümmern sich um Patienten, wir um die Technik</h3>
+        <p>Für Praxen ohne eigene IT-Abteilung. Wir betreuen TI-Anbindung, Praxissoftware, Datensicherung und Telefonie und klären Störungen in Ihrem Auftrag mit Hersteller und TI-Anbieter. Wenn Sie erst wissen möchten, wo Ihre Praxis steht, fangen Sie mit dem CyberRisikoCheck an.</p>
         <p class="sys">Praxisverwaltungssystem, eHBA und SMC-B, verschlüsselte Datensicherung</p>
         <a class="btn btn-blue" href="#kontakt" data-branche="reha">Gespräch für Praxen</a></div>
     </article>
@@ -296,7 +387,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <div class="ph"><img class="stock" src="../img/kanzlei.jpg" alt="Notarin prüft Unterlagen"><img class="mini" src="../img/marcus-schilling.jpg" alt="Marcus Schilling"></div>
       <div><p class="who">Marcus Schilling, Gründer, IT-Sachverständiger und externer Datenschutzbeauftragter</p>
         <h3>Mandanten- und Urkundendaten bleiben, wo Sie es festlegen</h3>
-        <p>Arbeitsplätze, Ablage und Datensicherung für Kanzleien und Notariate. Interaktive Zugriffe auf Ihre Arbeitsplätze nur nach Ihrer Freigabe.</p>
+        <p>Wir betreuen Arbeitsplätze, Ablage und Datensicherung für Kanzleien und Notariate. Auf Ihre Arbeitsplätze schalten wir uns nur mit Ihrer Freigabe auf.</p>
         <p class="sys">beA, beN und Notarnetz, XNotar, Elektronisches Urkundenarchiv</p>
         <a class="btn btn-blue" href="#kontakt" data-branche="kanzlei">Gespräch für Kanzleien und Notariate</a></div>
     </article>
@@ -308,13 +399,58 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
     <h2 id="h-leistungen">Was wir für Sie erledigen</h2>
     <p class="intro">Ein Ansprechpartner für Netzwerk, Arbeitsplätze, Telefonie und TI an allen Ihren Standorten.</p>
     <ul class="svc">
-      <li><b>Netzwerk und Überwachung</b><span>Rund um die Uhr überwacht, Reaktionszeiten verbindlich im Vertrag.</span></li>
-      <li><b>Standorteröffnung</b><span>Planung, Abstimmung mit Elektro und Provider, Inbetriebnahme.</span></li>
+      <li><b>Netzwerk und Überwachung</b><span>Wir überwachen rund um die Uhr. Die Reaktionszeiten stehen verbindlich im Vertrag.</span></li>
+      <li><b>Standorteröffnung</b><span>Wir planen das Netz, stimmen uns mit Elektriker und Provider ab und nehmen alles in Betrieb.</span></li>
       <li><b>Telematikinfrastruktur</b><span>Konnektor oder TI-Gateway, Kartenterminals, KIM.</span></li>
       <li><b>Arbeitsplätze</b><span>Geräte, Microsoft 365 oder Nextcloud, Updates und Support.</span></li>
-      <li><b>Telefonie</b><span>Cloud- und DECT-Anlagen, eingerichtet und betreut.</span></li>
+      <li><b>Telefonie</b><span>Wir richten Cloud- und DECT-Anlagen ein und betreuen sie.</span></li>
       <li><b>Sicherheit und Backup</b><span>Endpunktschutz, Schwachstellenscans, verschlüsselte Sicherung mit getesteter Wiederherstellung.</span></li>
     </ul>
+  </div>
+</section>
+
+<section id="einblick" class="insight" aria-labelledby="h-insight">
+  <div class="wrap">
+    <div class="insight-copy">
+      <h2 id="h-insight">So behalten wir Ihre Standorte im Blick</h2>
+      <p>Unsere Überwachung prüft rund um die Uhr Internet, Firewall, Datensicherung und TI an jedem Standort. Fällt etwas aus, entsteht ein Ticket, und Ihr Ansprechpartner meldet sich bei Ihrer Praxis- oder Büroleitung, sobald er den Fehler eingegrenzt hat.</p>
+      <p>Was genau wir überwachen, legen wir mit Ihnen fest. Die Ansicht daneben ist ein Beispiel.</p>
+    </div>
+    <div class="dash-wrap">
+      <figure class="dash" id="dash" aria-label="Beispielansicht unserer Standort-Überwachung">
+        <div class="dash-top">
+          <h2>Ihre Standorte im Blick</h2>
+          <span class="live"><i></i><time id="clock">07:42:10</time></span>
+          <span class="tag">Beispielansicht</span>
+        </div>
+        <div class="dash-body">
+          <div class="kpis">
+            <div class="kpi"><span>Standorte</span><b>3</b></div>
+            <div class="kpi"><span>Geräte im Blick</span><b>58</b></div>
+            <div class="kpi" id="kpi-tickets"><span>Offene Tickets</span><b>0</b></div>
+          </div>
+          <div class="spark">
+            <div class="spark-head"><span>Antwortzeit Internet, Berlin-Mitte</span><b id="ms">14 ms</b></div>
+            <svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0A4C9E" stop-opacity=".18"/><stop offset="1" stop-color="#0A4C9E" stop-opacity="0"/></linearGradient></defs>
+              <path id="spark-area" fill="url(#sg)" d=""/>
+              <path id="spark-line" fill="none" stroke="#0A4C9E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d=""/>
+            </svg>
+          </div>
+          <div class="sites">
+            <div class="srow" data-site="mitte"><h3>Berlin-Mitte</h3><div class="pills"><span class="pill"><i></i>Internet</span><span class="pill"><i></i>Firewall</span><span class="pill"><i></i>Backup</span><span class="pill"><i></i>TI</span></div></div>
+            <div class="srow" data-site="potsdam"><h3>Potsdam</h3><div class="pills"><span class="pill"><i></i>Internet</span><span class="pill"><i></i>Firewall</span><span class="pill" data-k="backup"><i></i>Backup</span><span class="pill"><i></i>TI</span></div></div>
+            <div class="srow" data-site="spandau"><h3>Spandau</h3><div class="pills"><span class="pill"><i></i>Internet</span><span class="pill" data-k="firewall"><i></i>Firewall</span><span class="pill"><i></i>Backup</span><span class="pill"><i></i>TI</span></div></div>
+          </div>
+          <div class="ticket" id="ticket" aria-live="polite">
+            <img src="../img/thomas-stephan.jpg" alt="" width="44" height="44">
+            <div><b id="t-title">Backup in Potsdam verzögert</b><span id="t-text">Thomas Stephan kümmert sich darum und meldet sich bei Ihrer Praxisleitung.</span><div class="bar"><i id="t-bar"></i></div></div>
+          </div>
+          <ul class="log" id="log" aria-label="Protokoll"></ul>
+        </div>
+        <figcaption class="dash-foot">Was wir überwachen, legen wir mit Ihnen fest.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -323,13 +459,13 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
     <div>
       <p class="big-price">599 €<small>zzgl. MwSt., Festpreis. Das Erstgespräch davor ist kostenfrei.</small></p>
       <h2 id="h-preis">Der CyberRisikoCheck nach DIN SPEC 27076</h2>
-      <p class="desc">Ein Gespräch mit Ihrer Geschäftsführung, Auswertung nach Dringlichkeit, Bericht mit Empfehlungen. Gemacht für einzelne Praxen, Kanzleien und kleinere Organisationen. Der Bericht gehört Ihnen, auch ohne weiteren Auftrag.</p>
+      <p class="desc">Wir sprechen mit Ihrer Geschäftsführung, werten die Antworten nach Dringlichkeit aus und schreiben Ihnen einen Bericht mit Empfehlungen. Der Check ist für einzelne Praxen, Kanzleien und kleinere Organisationen gedacht. Den Bericht behalten Sie, auch wenn Sie danach nicht mit uns weitermachen.</p>
       <a class="btn btn-blue" href="#kontakt" data-anliegen="check">Check anfragen</a>
     </div>
     <ul class="more-entries">
-      <li><b>Bestandsaufnahme für Ketten</b><span>Zentrale und ein typischer Standort, Fahrplan für alle Standorte. Preis nach dem Erstgespräch.</span></li>
-      <li><b>Laufende Betreuung</b><span>Feste Monatspauschale pro Arbeitsplatz. Überwachung rund um die Uhr, Bearbeitung werktags 8 bis 18 Uhr, Notfall-Hotline für Vertragskunden.</span></li>
-      <li><b>Erstgespräch</b><span>Wir hören zu und sagen offen, ob wir passen. Kostenfrei.</span></li>
+      <li><b>Bestandsaufnahme für Ketten</b><span>Wir sehen uns die Zentrale und einen typischen Standort an und legen einen Fahrplan für alle Standorte vor. Den Preis nennen wir nach dem Erstgespräch.</span></li>
+      <li><b>Laufende Betreuung</b><span>Sie zahlen eine feste Monatspauschale pro Arbeitsplatz. Wir überwachen rund um die Uhr und bearbeiten werktags von 8 bis 18 Uhr. Außerhalb dieser Zeiten erreichen Vertragskunden uns über die Notfall-Hotline.</span></li>
+      <li><b>Erstgespräch</b><span>Wir hören zu und sagen Ihnen ehrlich, ob wir passen. Das Gespräch kostet nichts.</span></li>
     </ul>
   </div>
 </section>
@@ -342,7 +478,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <div class="proof"><b>Ambulante Reha-Kette, Berlin und Brandenburg</b><span>Standorteröffnungen, TI-Betrieb und zentrale Überwachung</span></div>
       <div class="proof"><b>Notariat in Berlin-Charlottenburg</b><span>Verschlüsselte Datensicherung und Signaturkarten</span></div>
     </div>
-    <p>Kundennamen veröffentlichen wir nicht. Referenzen nennen wir Ihnen im Gespräch, mit Zustimmung der Kunden.</p>
+    <p>Namen unserer Kunden veröffentlichen wir nicht. Im Gespräch nennen wir Ihnen gern Referenzen, wenn die Kunden zustimmen.</p>
   </div>
 </section>
 
@@ -350,9 +486,9 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <h2 id="h-blog">Klartext im Blog</h2>
     <div class="posts">
-      <a class="post" href="#blog"><img src="../img/blog-ti.jpg" alt=""><span class="meta">NIS-2, 24. November 2026</span><b>Wer in Reha- und Therapieketten jetzt unter NIS-2 fällt</b></a>
-      <a class="post" href="#blog"><img src="../img/blog-nis2.jpg" alt=""><span class="meta">Telematik, 10. November 2026</span><b>TI-Gateway statt Konnektor: Was Praxen planen sollten</b></a>
-      <a class="post" href="#blog"><img src="../img/blog-203.jpg" alt=""><span class="meta">Berufsrecht, 27. Oktober 2026</span><b>§ 203 StGB: Was Kanzleien mit ihrem IT-Dienstleister regeln müssen</b></a>
+      <a class="post" href="#blog"><img src="../img/blog-ti.jpg" alt=""><span class="meta">NIS-2 am 24. November 2026</span><b>Wer in Reha- und Therapieketten jetzt unter NIS-2 fällt</b></a>
+      <a class="post" href="#blog"><img src="../img/blog-nis2.jpg" alt=""><span class="meta">Telematik am 10. November 2026</span><b>TI-Gateway statt Konnektor: Was Praxen planen sollten</b></a>
+      <a class="post" href="#blog"><img src="../img/blog-203.jpg" alt=""><span class="meta">Berufsrecht am 27. Oktober 2026</span><b>§ 203 StGB: Was Kanzleien mit ihrem IT-Dienstleister regeln müssen</b></a>
     </div>
   </div>
 </section>
@@ -360,8 +496,8 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 <section id="kontakt" class="contact" aria-labelledby="h-kontakt">
   <div class="wrap">
     <div>
-      <h2 id="h-kontakt">Rufen Sie an. Oder wir rufen Sie an.</h2>
-      <p class="intro">Im ersten Gespräch hören wir zu und sagen offen, ob wir passen. Danach erhalten Sie ein Angebot als feste Monatspauschale.</p>
+      <h2 id="h-kontakt">Rufen Sie an, oder wir rufen Sie zurück</h2>
+      <p class="intro">Im ersten Gespräch hören wir zu und sagen Ihnen ehrlich, ob wir passen. Danach bekommen Sie ein Angebot mit fester Monatspauschale.</p>
       <a class="bigtel" href="tel:+4930374475070">030 37 44 75 070</a>
       <p class="hours">Montag bis Freitag, 8 bis 18 Uhr</p>
       <ul>
@@ -378,18 +514,18 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <label>Organisation<input type="text" autocomplete="organization"></label>
       <div class="grid2">
         <label>Branche<select id="f-branche" required><option value="" selected disabled>Bitte wählen</option><option value="reha">Reha, Therapie oder Praxis</option><option value="kanzlei">Kanzlei oder Notariat</option><option value="andere">Andere Organisation</option></select></label>
-        <label>Anzahl Standorte<select required><option value="" selected disabled>Bitte wählen</option><option>1</option><option>2–5</option><option>6–20</option><option>mehr als 20</option></select></label>
+        <label>Anzahl Standorte<select required><option value="" selected disabled>Bitte wählen</option><option>1</option><option>2 bis 5</option><option>6 bis 20</option><option>mehr als 20</option></select></label>
       </div>
       <label>Worum geht es?<select id="f-anliegen" required><option value="" selected disabled>Bitte wählen</option><option value="betreuung">Laufende IT-Betreuung</option><option value="standort">Neuer Standort</option><option value="check">CyberRisikoCheck</option><option value="anderes">Etwas anderes</option></select></label>
       <button class="btn btn-blue" type="submit">Rückruf anfordern</button>
-      <p class="form-note">Wir melden uns innerhalb eines Werktags. Ihre Angaben verwenden wir nur dafür, mehr in der <a href="#">Datenschutzerklärung</a>. Mockup: Das Formular sendet nichts.</p>
+      <p class="form-note">Wir melden uns innerhalb eines Werktags. Ihre Angaben nutzen wir nur dafür, mehr dazu in der <a href="#">Datenschutzerklärung</a>. Mockup: Das Formular sendet nichts.</p>
     </form>
   </div>
 </section>
 
 <section class="jobs" id="karriere" aria-label="Karriere">
   <div class="wrap">
-    <p><b>Wir suchen Verstärkung in Weißensee</b>Administrator:innen und Fachinformatiker:innen für Systemintegration. Feste Arbeitszeiten werktags, Einsätze überwiegend in Berlin und Brandenburg, Weiterbildungen und Zertifizierungen zahlen wir.</p>
+    <p><b>Wir suchen Verstärkung in Weißensee</b>Administratorinnen und Administratoren sowie Fachinformatiker:innen für Systemintegration. Sie arbeiten werktags zu festen Zeiten, meist in Berlin und Brandenburg, und Ihre Weiterbildungen und Zertifizierungen bezahlen wir.</p>
     <a class="btn btn-line" style="color:var(--blue)" href="#">Offene Stellen</a>
   </div>
 </section>
@@ -423,10 +559,91 @@ document.querySelectorAll('[data-anliegen],[data-branche]').forEach(function(a){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
       if(e.target.classList.contains('big-price')){var n=e.target.firstChild,t0=null;function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/900,1);k=1-Math.pow(1-k,3);n.nodeValue=Math.round(599*k)+' €';if(k<1)requestAnimationFrame(step);}n.nodeValue='0 €';requestAnimationFrame(step);}
     }})},{rootMargin:'0px 0px -10% 0px'});
-    document.querySelectorAll('main section:not(.hero) h2, .promise, .band, .svc li, .big-price, .more-entries li, .proof, .blog .post').forEach(function(el){var idx=[].indexOf.call(el.parentElement.children,el);el.classList.add('rv');el.style.transitionDelay=Math.min(idx,5)*80+'ms';io.observe(el);});
+    document.querySelectorAll('main section:not(.hero) h2, .promise, .band, .svc li, .big-price, .more-entries li, .proof, .blog .post, .insight-copy p').forEach(function(el){var idx=[].indexOf.call(el.parentElement.children,el);el.classList.add('rv');el.style.transitionDelay=Math.min(idx,5)*80+'ms';io.observe(el);});
   }
   var bar=document.querySelector('.callbar'),tiles=document.querySelector('.tiles');
   if('IntersectionObserver' in window&&bar&&tiles){bar.classList.add('off');new IntersectionObserver(function(es){bar.classList.toggle('off',es[0].isIntersecting||es[0].boundingClientRect.top>0)}).observe(tiles);}
+})();
+(function(){
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Dashboard */
+  var dash=document.getElementById('dash');
+  var clock=document.getElementById('clock'),ms=document.getElementById('ms');
+  var line=document.getElementById('spark-line'),area=document.getElementById('spark-area');
+  var kpiT=document.getElementById('kpi-tickets'),kpiTb=kpiT.querySelector('b');
+  var ticket=document.getElementById('ticket'),tTitle=document.getElementById('t-title'),tText=document.getElementById('t-text'),tBar=document.getElementById('t-bar'),tImg=ticket.querySelector('img');
+  var log=document.getElementById('log');
+  function hhmm(d){return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+  function tick(){var d=new Date();clock.textContent=hhmm(d)+':'+('0'+d.getSeconds()).slice(-2);}
+  tick();setInterval(tick,1000);
+
+  var pts=[];for(var i=0;i<30;i++){pts.push(13+Math.sin(i/3)*2+Math.random()*2);}
+  function draw(){
+    var w=300,h=46,max=40,min=0,step=w/(pts.length-1);
+    var d=pts.map(function(v,i){return (i?'L':'M')+(i*step).toFixed(1)+' '+(h-((v-min)/(max-min))*h).toFixed(1);}).join(' ');
+    line.setAttribute('d',d);area.setAttribute('d',d+' L'+w+' '+h+' L0 '+h+' Z');
+    ms.textContent=Math.round(pts[pts.length-1])+' ms';
+  }
+  draw();
+
+  function addLog(text){
+    var li=document.createElement('li');li.innerHTML='<time>'+hhmm(new Date())+'</time><span></span>';li.lastChild.textContent=text;
+    log.insertBefore(li,log.firstChild);while(log.children.length>3){log.removeChild(log.lastChild);}
+  }
+  function pill(site,k){return dash.querySelector('[data-site="'+site+'"] [data-k="'+k+'"]');}
+  function siteEl(site){return dash.querySelector('[data-site="'+site+'"]');}
+  function setTickets(n){kpiTb.textContent=n;kpiT.classList.toggle('alert',n>0);}
+
+  var scenarios=[
+    {site:'potsdam',k:'backup',state:'warn',person:'thomas-stephan',name:'Thomas Stephan',
+     detect:'Backup in Potsdam verzögert',title:'Backup in Potsdam verzögert',text:'Thomas Stephan kümmert sich darum und meldet sich bei Ihrer Praxisleitung.',
+     doneTitle:'Erledigt: Backup nachgeholt',doneText:'Die Praxisleitung in Potsdam ist informiert.',doneLog:'Backup Potsdam nachgeholt, Praxisleitung informiert'},
+    {site:'spandau',k:'firewall',state:'maint',person:'martin-schleer',name:'Martin Schleer',
+     detect:'Geplante Wartung: Firewall-Update in Spandau',title:'Firewall-Update in Spandau',text:'Martin Schleer spielt das Update im vereinbarten Wartungsfenster ein.',
+     doneTitle:'Erledigt: Update eingespielt',doneText:'Alle Dienste in Spandau laufen wieder.',doneLog:'Firewall Spandau aktualisiert, alle Dienste laufen'}
+  ];
+
+  if(still){
+    var s0=scenarios[0];var p0=pill(s0.site,s0.k);p0.classList.add(s0.state);siteEl(s0.site).classList.add('is-warn');
+    setTickets(1);ticket.classList.add('show');tBar.style.width='60%';addLog('Ticket angelegt, Thomas Stephan übernimmt');addLog(s0.detect);
+    return;
+  }
+
+  setInterval(function(){
+    var last=pts[pts.length-1];var next=Math.max(9,Math.min(24,last+(Math.random()-.5)*4));
+    if(Math.random()<.06)next=26+Math.random()*6;
+    pts.shift();pts.push(next);draw();
+  },700);
+
+  var running=false,visible=true,timer=null,n=0;
+  function wait(t){return new Promise(function(r){timer=setTimeout(r,t);});}
+  function barTo(pct,dur){tBar.style.transition='width '+dur+'ms linear';tBar.style.width=pct+'%';}
+  async function run(){
+    if(running)return;running=true;
+    addLog('Alle Standorte erreichbar');
+    while(true){
+      if(!visible){await wait(600);continue;}
+      var s=scenarios[n%scenarios.length];n++;
+      await wait(2600);
+      var p=pill(s.site,s.k),se=siteEl(s.site);
+      p.classList.add(s.state);se.classList.add(s.state==='warn'?'is-warn':'is-maint');
+      setTickets(1);addLog(s.detect);
+      await wait(1300);
+      tImg.src='../img/'+s.person+'.jpg';tTitle.textContent=s.title;tText.textContent=s.text;
+      ticket.classList.remove('done');tBar.style.transition='none';tBar.style.width='0';
+      ticket.style.borderLeftColor=s.state==='warn'?'':'var(--maint)';
+      ticket.classList.add('show');addLog('Ticket angelegt, '+s.name+' übernimmt');
+      await wait(300);barTo(100,3600);
+      await wait(3800);
+      p.classList.remove(s.state);se.classList.remove('is-warn','is-maint');
+      ticket.style.borderLeftColor='';ticket.classList.add('done');tTitle.textContent=s.doneTitle;tText.textContent=s.doneText;
+      setTickets(0);addLog(s.doneLog);
+      await wait(3200);
+      ticket.classList.remove('show');
+    }
+  }
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(dash);}
+  setTimeout(run,900);
 })();
 </script>
 </body>
