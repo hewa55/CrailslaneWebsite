@@ -207,8 +207,9 @@ footer a{color:#fff;text-decoration:none}
 .tl-outer{height:260vh;position:relative}
 .tl-sticky{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;align-items:center;overflow:hidden}
 .tl-sticky .wrap{width:100%;display:block}
-.tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
-.tl-status{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 16px;border-radius:999px;background:#E8F4EE;color:#1C6B45;font-weight:600;transition:background-color .4s,color .4s}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.tl-head>div{min-width:0}
+.tl-status{flex:none;min-width:370px;justify-content:flex-start;display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 16px;border-radius:999px;background:#E8F4EE;color:#1C6B45;font-weight:600;transition:background-color .4s,color .4s}
 .tl-status i{width:9px;height:9px;border-radius:50%;background:currentColor}
 .tl-status.warn{background:#FBF0DF;color:#8A5300}
 .tl-status.info{background:#E6EEFA;color:#0A4C9E}
@@ -235,6 +236,7 @@ footer a{color:#fff;text-decoration:none}
 .ev.end::before{left:auto;right:5px}
 @media (max-width:900px){
   .vcards{grid-template-columns:1fr 1fr}
+  .tl-head{flex-wrap:wrap}.tl-status{min-width:0}
   .tl-outer{height:auto}
   .tl-sticky{position:static;height:auto;padding:72px 0}
   .tl{height:auto;margin-top:28px}
@@ -409,7 +411,7 @@ footer a{color:#fff;text-decoration:none}
         </div>
         <div class="tl">
           <div class="tl-axis"><i class="tl-fill" id="tl-fill"></i><span class="tl-now" id="tl-now">02:00</span></div>
-          <ol class="tl-ev"><li class="ev down" style="left:6%" data-p="0.06"><time>02:41</time><span>Die Sicherung in Potsdam bricht ab.</span></li><li class="ev up" style="left:17%" data-p="0.17"><time>02:43</time><span>Automatisch: Die Sicherung läuft auf einem Ausweichziel weiter. Die Daten der Nacht sind gesichert.</span></li><li class="ev down" style="left:50%" data-p="0.5"><time>08:04</time><span>Thomas Stephan übernimmt das Ticket.</span></li><li class="ev up" style="left:63%" data-p="0.63"><time>08:31</time><span>Ursache gefunden: Das Sicherungsziel ist voll.</span></li><li class="ev down" style="left:80%" data-p="0.8"><time>09:10</time><span>Sicherungsziel aufgeräumt, die Sicherung läuft wieder normal.</span></li><li class="ev up end" style="left:95%" data-p="0.95"><time>09:14</time><span>Die Standortleitung bekommt eine kurze E-Mail.</span></li></ol>
+          <ol class="tl-ev"><li class="ev down" style="left:6%" data-p="0.06"><time>02:41</time><span>Die Sicherung in Potsdam bricht ab.</span></li><li class="ev up" style="left:17%" data-p="0.17"><time>02:43</time><span>Automatisch: Die Sicherung läuft auf einem Ausweichziel weiter. Die Daten der Nacht sind gesichert.</span></li><li class="ev down" style="left:50%" data-p="0.5"><time>08:04</time><span>Thomas Stephan übernimmt das Ticket.</span></li><li class="ev up" style="left:63%" data-p="0.63"><time>08:31</time><span>Ursache gefunden: Das Sicherungsziel ist voll.</span></li><li class="ev down" style="left:80%" data-p="0.8"><time>09:10</time><span>Sicherungsziel aufgeräumt, die Sicherung läuft wieder normal.</span></li><li class="ev up end" style="left:95%" data-p="0.95"><time>09:14</time><span>Die Standortleitung bekommt eine kurze <span style="white-space:nowrap;display:inline">E-Mail.</span></span></li></ol>
         </div>
       </div>
     </div>

@@ -477,3 +477,12 @@ p.who{margin-top:32px;padding:14px 18px 14px 14px;background:#fff;border:1px sol
 
 .cat .s-label .cat-no{color:var(--blue);display:block;margin:0}
 .more a::after{margin-left:6px}
+
+/* Laufband der Hersteller */
+.vendors .marquee{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.vendors .track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.vendors .marquee:hover .track{animation-play-state:paused}
+.vendors .track ul{flex:none;flex-wrap:nowrap;gap:0;padding-right:0}
+.vendors .track li{padding:0 28px;border-left:1px solid var(--line)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.vendors .track{animation:none}.vendors .track ul[aria-hidden]{display:none}.vendors .track ul{flex-wrap:wrap}}
