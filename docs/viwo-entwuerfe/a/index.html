@@ -7,168 +7,171 @@
 <title>Entwurf A „Präzise“ – Virtual World</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:500;font-display:swap;src:url("../fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:600;font-display:swap;src:url("../fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2")}
 @font-face{font-family:"Geist";font-weight:400;font-display:swap;src:url("../fonts/geist-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Geist";font-weight:500;font-display:swap;src:url("../fonts/geist-latin-500-normal.woff2") format("woff2")}
-@font-face{font-family:"Geist";font-weight:600;font-display:swap;src:url("../fonts/geist-latin-600-normal.woff2") format("woff2")}
 :root{
-  --white:#FFFFFF; --ink:#0E1726; --ink-2:#465061; --blue:#0A4C9E; --blue-deep:#073670;
-  --signal:#C85A14; --field:#F3F5F8; --line:#DCE1E8; --ok:#1E7A4C;
-  --r-s:6px; --r-m:10px; --wrap:1240px;
+  --white:#FFFFFF; --ink:#0E1726; --ink-2:#4A5466; --blue:#0A4C9E;
+  --signal:#B04E0F; --signal-hover:#8F3F0C; --field:#F4F6F8; --line:#D9DEE5; --line-strong:#8A94A6;
+  --r:6px; --r-l:10px; --head:"Schibsted Grotesk",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--white);color:var(--ink);font-family:"Geist",system-ui,sans-serif;font-size:17px;line-height:1.55;font-feature-settings:"tnum" 1}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
-.note{background:var(--ink);color:#E6EAF0;font-size:13px;padding:8px 0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.note{background:var(--field);color:var(--ink-2);font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
 .note .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.note a{color:#fff}
+h1,h2,h3{font-family:var(--head)}
 
-/* Header */
 header.site{border-bottom:1px solid var(--line);background:var(--white);position:sticky;top:0;z-index:10}
 header.site .wrap{display:flex;align-items:center;gap:40px;height:72px}
-.logo{display:inline-flex;text-decoration:none;border:2px solid var(--blue);font-weight:600;font-size:14px;letter-spacing:.14em;line-height:1}
+.logo{display:inline-flex;text-decoration:none;border:2px solid var(--blue);font-family:var(--head);font-weight:600;font-size:14px;letter-spacing:.14em;line-height:1;flex:none}
 .logo b{padding:7px 8px 6px;font-weight:600;color:var(--blue)}
 .logo b+b{background:var(--blue);color:#fff}
 nav.main{display:flex;gap:28px;font-size:15px;color:var(--ink-2)}
 nav.main a{text-decoration:none}
 nav.main a:hover{color:var(--ink)}
 .hdr-right{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:15px}
-.hdr-right .tel{text-decoration:none;color:var(--ink-2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:var(--r-s);font:inherit;font-weight:500;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.tel-text{text-decoration:none;color:var(--ink);white-space:nowrap;font-weight:500}
+.tel-icon{display:none;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:var(--r);align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:var(--r);font:inherit;font-weight:500;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
 .btn-primary{background:var(--signal);color:#fff}
-.btn-primary:hover{background:#A94A0F}
-.btn-quiet{border-color:var(--line);color:var(--ink);background:#fff}
-.btn-quiet:hover{border-color:var(--ink-2)}
+.btn-primary:hover{background:var(--signal-hover)}
+.btn-quiet{border-color:var(--line-strong);color:var(--ink);background:#fff}
+.btn-quiet:hover{border-color:var(--ink)}
 .menu-btn{display:none}
 
-/* Hero */
-.hero{padding:88px 0 96px;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center}
-h1{font-size:clamp(36px,4.4vw,58px);line-height:1.06;letter-spacing:-.022em;font-weight:600;margin:0 0 28px;max-width:19ch}
-.lead{font-size:19px;color:var(--ink-2);max-width:54ch;margin:0 0 36px}
+.hero{padding:80px 0 88px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.for{font-size:16px;color:var(--ink-2);margin:0 0 18px}
+h1{font-size:clamp(36px,3.9vw,52px);line-height:1.08;letter-spacing:-.018em;font-weight:600;margin:0 0 24px;max-width:18ch}
+.lead{font-size:19px;color:var(--ink-2);max-width:52ch;margin:0 0 32px}
 .lead strong{color:var(--ink);font-weight:500}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-.trust-line{margin-top:28px;font-size:14px;color:var(--ink-2);display:flex;gap:24px;flex-wrap:wrap}
-.trust-line span{display:inline-flex;align-items:center;gap:8px}
-.trust-line svg{flex:none}
+.trust{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;row-gap:6px;font-size:14px;color:var(--ink-2)}
+.trust{column-gap:22px}.trust li{padding:0}
 
-/* Monitoring panel */
-.panel{background:var(--field);border:1px solid var(--line);border-radius:var(--r-m);padding:22px}
-.panel-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-size:14px;color:var(--ink-2)}
-.panel-head b{color:var(--ink);font-weight:600;font-size:16px}
-.site-row{background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:14px 16px;margin-top:10px}
-.site-row h3{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;justify-content:space-between}
-.site-row h3 small{font-weight:400;color:var(--ink-2);font-size:13px}
-.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.check{font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:6px;white-space:nowrap}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+
+.panel{background:var(--field);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;margin:0}
+.panel h2{font-size:17px;font-weight:600;margin:0 0 14px}
+.site-row{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:10px}
+.site-row h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.checks li{font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink-2);flex:none}
 .dot.warn{background:var(--signal)}
-.ticket{margin-top:10px;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:var(--r-s);background:#fff;border:1px dashed var(--line);font-size:14px}
-.ticket b{font-weight:600}
-.panel-foot{margin-top:14px;font-size:12px;color:var(--ink-2)}
+.ticket{margin-top:10px;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:var(--r);background:#fff;border:1px solid var(--signal);font-size:14px}
+.ticket .dot{margin-top:7px}
+.panel figcaption{margin-top:14px;font-size:13px;color:var(--ink-2)}
 
-/* Sections */
 section{padding:96px 0}
-h2{font-size:clamp(28px,2.8vw,38px);line-height:1.15;letter-spacing:-.015em;font-weight:600;margin:0 0 16px;max-width:22ch}
+h2{font-size:clamp(28px,2.6vw,36px);line-height:1.15;letter-spacing:-.012em;font-weight:600;margin:0 0 16px;max-width:24ch}
 .sec-intro{color:var(--ink-2);max-width:60ch;margin:0 0 48px;font-size:18px}
 
-/* Branchen: table-like */
 .sectors{border-top:1px solid var(--ink)}
-.sector{display:grid;grid-template-columns:260px minmax(0,1fr) 220px;gap:40px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
+.sector{display:grid;grid-template-columns:260px minmax(0,1fr) 210px;gap:40px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
 .sector h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
-.sector p{margin:0 0 12px;color:var(--ink-2)}
-.terms{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.terms li{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink)}
+.sector p{margin:0 0 10px;color:var(--ink-2)}
+.sector .terms{font-size:15px;color:var(--ink);margin:0}
 .sector a.more{font-weight:500;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 
-/* Leistungen */
-.services{background:var(--field)}
-.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
-.svc{background:#fff;padding:28px}
-.svc.wide{grid-column:span 2;background:var(--blue);color:#fff}
-.svc.wide p{color:#D7E3F5}
-.svc h3{margin:0 0 8px;font-size:19px;font-weight:600}
-.svc p{margin:0;color:var(--ink-2);font-size:16px}
+.access{background:var(--field);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.access .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px}
+.access p.big{font-family:var(--head);font-size:clamp(21px,1.9vw,26px);line-height:1.38;margin:0;font-weight:500}
+.access dl{margin:0;border-top:1px solid var(--ink)}
+.access dt{font-weight:600;padding-top:18px}
+.access dd{margin:4px 0 0;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--ink-2)}
 
-/* Nachweise */
+.svc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;border-top:1px solid var(--ink)}
+.svc{padding:26px 0;border-bottom:1px solid var(--line)}
+.svc h3{margin:0 0 6px;font-size:20px;font-weight:600}
+.svc p{margin:0;color:var(--ink-2)}
+
 .proof .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:64px}
 .proof dl{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--ink)}
 .proof dt,.proof dd{padding:18px 0;border-bottom:1px solid var(--line);margin:0}
 .proof dt{font-weight:600;padding-right:32px}
 .proof dd{color:var(--ink-2)}
-.ph{background:repeating-linear-gradient(135deg,#EEF1F5 0 10px,#E6EAF0 10px 20px);border:1px dashed #B9C2CE;color:var(--ink-2);font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border-radius:var(--r-s)}
-.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
-.logos .ph{height:64px}
-blockquote{margin:32px 0 0;padding:24px;border-left:3px solid var(--blue);background:var(--field);border-radius:0 var(--r-s) var(--r-s) 0}
-blockquote p{margin:0 0 8px;font-size:18px}
-blockquote footer{font-size:14px;color:var(--ink-2)}
+.refs{margin-top:40px;display:grid;gap:16px}
+.ref{border-left:3px solid var(--blue);padding:4px 0 4px 20px}
+.ref b{display:block;font-family:var(--head);font-weight:600;font-size:17px}
+.ref span{color:var(--ink-2)}
+.refs .hint{font-size:14px;color:var(--ink-2);margin:0}
 
-/* Einstieg */
-.entry{background:var(--ink);color:#fff}
-.entry .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;align-items:start}
-.entry h2{color:#fff}
-.entry .sec-intro{color:#C3CAD6}
-.offer{background:#fff;color:var(--ink);border-radius:var(--r-m);padding:32px}
-.offer .price{font-size:48px;font-weight:600;letter-spacing:-.02em;line-height:1}
-.offer .price small{font-size:16px;font-weight:400;color:var(--ink-2);margin-left:6px}
-.offer h3{margin:0 0 20px;font-size:20px}
-.offer ol{margin:24px 0 28px;padding-left:20px;color:var(--ink-2)}
-.offer ol li{margin-bottom:8px;padding-left:4px}
-.after{margin-top:8px;color:#C3CAD6;font-size:16px;max-width:52ch}
-.after h3{color:#fff;font-size:19px;margin:32px 0 8px}
+.talk{border-top:1px solid var(--line);background:var(--field)}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.offer{margin-top:32px;background:#fff;border:1px solid var(--ink);border-radius:var(--r-l);padding:28px}
+.offer h3{margin:0 0 4px;font-size:20px}
+.offer .price{font-family:var(--head);font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:10px 0 2px}
+.offer .price-note{font-size:13px;color:var(--ink-2);margin:0 0 16px}
+.offer ol{margin:0 0 16px;padding-left:20px;color:var(--ink-2)}
+.offer ol li{margin-bottom:6px}
+.offer p{margin:0 0 10px;font-size:15px;color:var(--ink-2)}
+.offer p strong{color:var(--ink);font-weight:500}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:28px;display:grid;gap:16px}
+form h3{margin:0;font-size:22px}
+form .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--r);background:#fff;color:var(--ink);width:100%}
+.form-note{font-size:13px;color:var(--ink-2);margin:0}
+.reach{margin:24px 0 0;padding:0;list-style:none;color:var(--ink-2)}
+.reach li{padding:12px 0;border-top:1px solid var(--line)}
+.reach b{color:var(--ink);font-weight:500}
+.person{display:flex;gap:16px;align-items:center;margin-top:28px}
+.person .face{width:72px;height:72px;border-radius:50%;background:#E3E8EE;border:1px dashed var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-2);text-align:center;flex:none}
+.person p{margin:0;font-size:15px;color:var(--ink-2)}
+.person b{color:var(--ink);font-weight:500;display:block}
 
-/* Kontakt */
-.contact .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.contact h3{font-size:16px;font-weight:600;margin:0 0 8px}
-.contact p{margin:0;color:var(--ink-2)}
-.contact .big{font-size:28px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.jobs{padding:56px 0}
+.jobs .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.jobs p{margin:0;max-width:62ch;color:var(--ink-2)}
+.jobs b{color:var(--ink);font-family:var(--head);font-size:20px;display:block;margin-bottom:4px}
 
 footer.site{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--ink-2)}
 footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer.site nav{display:flex;gap:20px}
+footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 
-@media (max-width:1100px){
-  nav.main{display:none}
-  .menu-btn{display:inline-flex}
-  .hdr-right .tel{display:none}
-}
+@media (max-width:1100px){nav.main{display:none}.menu-btn{display:inline-flex}}
 @media (max-width:900px){
-  .hero .wrap,.proof .wrap,.entry .wrap{grid-template-columns:1fr;gap:48px}
-  .sector{grid-template-columns:1fr;gap:12px}
-  .svc-grid{grid-template-columns:1fr}
-  .svc.wide{grid-column:auto}
-  .contact .wrap{grid-template-columns:1fr;gap:28px}
+  .hero .wrap,.proof .wrap,.talk .wrap,.access .wrap{grid-template-columns:1fr;gap:48px}
+  .sector{grid-template-columns:1fr;gap:10px}
+  .svc-list{grid-template-columns:1fr}
 }
 @media (max-width:600px){
   body{font-size:16px}
   .wrap{padding:0 20px}
   header.site .wrap{height:64px;gap:12px}
-  .hdr-right .btn-primary{display:none}
-  .hero{padding:48px 0 56px}
+  .hdr-right{gap:8px}
+  .hdr-right .btn-primary,.tel-text{display:none}
+  .tel-icon{display:inline-flex}
+  .hero{padding:40px 0 56px}
   .lead{font-size:17px}
   section{padding:64px 0}
   .checks{grid-template-columns:repeat(2,1fr)}
-  .logos{grid-template-columns:repeat(2,1fr)}
   .cta-row .btn{width:100%}
-  .offer{padding:24px}
+
+  form .grid2{grid-template-columns:1fr}
+  form,.offer{padding:22px}
 }
 </style>
 </head>
 <body>
-<div class="note"><div class="wrap"><span>Entwurf A „Präzise“ – Mockup, Inhalte in eckigen Klammern sind Platzhalter</span><a href="../">Alle drei Entwürfe</a></div></div>
+<div class="note"><div class="wrap"><span>Entwurf A „Präzise“ – Mockup, Inhalte in eckigen Klammern sind Platzhalter oder noch zu prüfen</span><a href="../">Alle drei Entwürfe</a></div></div>
 
 <header class="site">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Virtual World Startseite"><b>VIRTUAL</b><b>WORLD</b></a>
     <nav class="main" aria-label="Hauptnavigation">
-      <a href="#branchen">Branchen</a><a href="#leistungen">Leistungen</a><a href="#sicherheit">Sicherheit</a><a href="#einstieg">Einstieg</a><a href="#kontakt">Kontakt</a>
+      <a href="#branchen">Branchen</a><a href="#leistungen">Leistungen</a><a href="#belege">Sicherheit</a><a href="#karriere">Karriere</a><a href="#gespraech">Kontakt</a>
     </nav>
     <div class="hdr-right">
-      <a class="tel" href="tel:+4930374475070">030 37 44 75 070</a>
-      <a class="btn btn-primary" href="#einstieg">CyberRisikoCheck anfragen</a>
+      <a class="tel-text" href="tel:+4930374475070">030 37 44 75 070</a>
+      <a class="tel-icon" href="tel:+4930374475070" aria-label="Anrufen: 030 37 44 75 070"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z" fill="#0E1726"/></svg></a>
+      <a class="btn btn-primary" href="#gespraech">Gespräch vereinbaren</a>
       <button class="btn btn-quiet menu-btn" aria-label="Menü öffnen">Menü</button>
     </div>
   </div>
@@ -178,142 +181,164 @@ footer.site nav{display:flex;gap:20px}
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
     <div>
+      <p class="for">Für Reha- und Therapieketten, Praxen, Kanzleien und Notariate</p>
       <h1 id="h1">IT-Betrieb für Organisationen, deren Daten vertraulich bleiben müssen.</h1>
-      <p class="lead">Wir betreuen Netzwerk, Telefonie, Arbeitsplätze und Sicherheit an allen Ihren Standorten, mit einem festen Team und <strong>zertifiziert nach ISO/IEC 27001</strong>. Den Einstieg macht der CyberRisikoCheck für <strong>599 €</strong>. Danach wissen Sie, wo Ihre IT heute angreifbar ist.</p>
+      <p class="lead">Wir betreuen Netzwerk, Telefonie, TI-Anbindung und Arbeitsplätze an allen Ihren Standorten, mit einem festen Team und <strong>zertifiziert nach ISO/IEC 27001</strong>. Im ersten Gespräch klären wir, was Sie brauchen. Wer zuerst eine unabhängige Bestandsaufnahme möchte, startet mit dem CyberRisikoCheck für <strong>599 €</strong>.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#einstieg">CyberRisikoCheck anfragen</a>
+        <a class="btn btn-primary" href="#gespraech">Gespräch vereinbaren</a>
         <a class="btn btn-quiet" href="tel:+4930374475070">030 37 44 75 070 anrufen</a>
       </div>
-      <p class="trust-line">
-        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l6 2.5v4C14 11 11.4 14 8 15 4.6 14 2 11 2 7.5v-4z" fill="none" stroke="#0A4C9E" stroke-width="1.5"/></svg>ISO/IEC 27001:2022</span>
-        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#0A4C9E" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" stroke="#0A4C9E" stroke-width="1.5" fill="none"/></svg>Seit 1995 in Berlin</span>
-      </p>
+      <ul class="trust" aria-label="Kurz zu Virtual World">
+        <li>ISO/IEC 27001:2022</li><li>Seit 1995</li><li>Herstellerunabhängig</li><li>Vor Ort in Berlin und Brandenburg [Einsatzgebiet prüfen]</li>
+      </ul>
     </div>
 
-    <figure class="panel" aria-label="Beispielansicht der Standort-Überwachung">
-      <div class="panel-head"><b>Ihre Standorte auf einen Blick</b><span>Beispielansicht</span></div>
+    <figure class="panel" aria-labelledby="panel-h">
+      <h2 id="panel-h">So überwachen wir Ihre Standorte</h2>
       <div class="site-row">
-        <h3>[Standort 1, Berlin] <small>geprüft [hh:mm]</small></h3>
-        <div class="checks"><span class="check"><i class="dot"></i>Netzwerk</span><span class="check"><i class="dot"></i>Backup</span><span class="check"><i class="dot"></i>Telefonie</span><span class="check"><i class="dot"></i>TI-Konnektor</span></div>
+        <h3>[Standort Berlin-Mitte]</h3>
+        <ul class="checks"><li><i class="dot"></i>Internet</li><li><i class="dot"></i>Firewall</li><li><i class="dot"></i>Backup</li><li><i class="dot"></i>TI-Konnektor</li></ul>
       </div>
       <div class="site-row">
-        <h3>[Standort 2, Potsdam] <small>geprüft [hh:mm]</small></h3>
-        <div class="checks"><span class="check"><i class="dot"></i>Netzwerk</span><span class="check"><i class="dot warn"></i>Backup</span><span class="check"><i class="dot"></i>Telefonie</span><span class="check"><i class="dot"></i>TI-Konnektor</span></div>
+        <h3>[Standort Potsdam]</h3>
+        <ul class="checks"><li><i class="dot"></i>Internet</li><li><i class="dot"></i>Firewall</li><li><i class="dot warn"></i>Backup</li><li><i class="dot"></i>TI-Konnektor</li></ul>
       </div>
-      <div class="ticket"><i class="dot warn" style="margin-top:7px"></i><div><b>Backup verzögert, Techniker informiert.</b><br>[Name Techniker] meldet sich bei Ihrer Praxisleitung, bevor der Betrieb beginnt.</div></div>
-      <figcaption class="panel-foot">Illustration, keine Live-Daten. Status-Ansicht wie im Monitoring von Virtual World [mit echtem Screenshot ersetzen].</figcaption>
+      <div class="ticket"><i class="dot warn"></i><div><b>Backup verzögert, Ticket angelegt.</b><br>Wir melden uns bei Ihrer Praxisleitung, sobald wir den Fehler eingegrenzt haben.</div></div>
+      <figcaption>Schematische Darstellung. Welche Systeme wir überwachen, legen wir mit Ihnen fest.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="branchen" aria-labelledby="h-branchen">
   <div class="wrap">
-    <h2 id="h-branchen">Wir kennen die Pflichten Ihrer Branche.</h2>
-    <p class="sec-intro">Patientendaten, Mandantengeheimnis, Personalakten: Wer mit solchen Daten arbeitet, braucht mehr als einen schnellen Support. Wir richten die IT so ein, dass sie den Anforderungen Ihrer Branche standhält.</p>
+    <h2 id="h-branchen">Branchen, die wir kennen</h2>
+    <p class="sec-intro">Wer Patientenakten oder Mandantenpost verwaltet, braucht IT, die einer Prüfung standhält. Für diese Branchen kennen wir Software, Pflichten und typische Stolpersteine.</p>
     <div class="sectors">
       <article class="sector">
         <h3>Reha, Therapie und Praxen</h3>
-        <div><p>Von der Eröffnung eines neuen Standorts bis zum laufenden Betrieb: Wir binden Ihre Praxissoftware, Kartenterminals und die Telematikinfrastruktur an und halten alle Standorte auf demselben Stand.</p>
-          <ul class="terms"><li>TI-Anbindung</li><li>Praxissoftware</li><li>Standorteröffnung</li><li>Telefonie</li></ul></div>
-        <a class="more" href="#kontakt">IT für Reha und Therapie</a>
+        <div><p>Ambulante Reha, Physio- und Ergotherapie, auch mit vielen Standorten. Wir binden Ihre Praxis- und Therapiesoftware an, egal von welchem Hersteller, dazu Kartenterminals und die Telematikinfrastruktur. Neue Standorte richten wir nach demselben Muster ein.</p>
+          <p class="terms">TI-Konnektor oder TI-Gateway, SMC-B, Kartenterminals, KIM, Telefonie, Standorteröffnung, NIS-2</p></div>
+        <a class="more" href="#gespraech">Gespräch für Reha und Therapie</a>
       </article>
       <article class="sector">
         <h3>Kanzleien und Notariate</h3>
-        <div><p>Wir sorgen dafür, dass Mandantendaten nur dort liegen, wo sie hingehören, und dass beA, Kanzleisoftware und Arbeitsplätze zuverlässig laufen.</p>
-          <ul class="terms"><li>beA</li><li>Kanzleisoftware</li><li>Verschlüsselung</li><li>Datensicherung</li></ul></div>
-        <a class="more" href="#kontakt">IT für Kanzleien</a>
+        <div><p>Wir betreuen Arbeitsplätze, Ablage und Datensicherung so, dass Mandanten- und Urkundendaten nur dort liegen, wo Sie es festlegen. Fernzugriff nur nach Ihrer Freigabe, mit Protokoll [prüfen].</p>
+          <p class="terms">beA, beN und Notarnetz, Kanzlei- und Notariatssoftware [nur aufführen, was betreut wird], Signaturkarten, verschlüsselte Datensicherung</p></div>
+        <a class="more" href="#gespraech">Gespräch für Kanzleien</a>
       </article>
       <article class="sector">
-        <h3>Mittelstand mit Datenpflichten</h3>
-        <div><p>Für Unternehmen, die personenbezogene Daten verarbeiten und keine eigene IT-Abteilung aufbauen wollen. Wir übernehmen den Betrieb oder ergänzen Ihr Team.</p>
-          <ul class="terms"><li>DSGVO</li><li>NIS-2</li><li>Backup</li><li>Arbeitsplätze</li></ul></div>
-        <a class="more" href="#kontakt">IT für den Mittelstand</a>
+        <h3>Steuerberatung und Personaldienste</h3>
+        <div><p>Für Büros, die vertrauliche Personen- und Finanzdaten verarbeiten und keine eigene IT-Abteilung haben [Segment mit Kundenbasis abgleichen].</p>
+          <p class="terms">DATEV-Arbeitsplätze, Microsoft 365 oder Nextcloud, Backup, NIS-2-Vorbereitung</p></div>
+        <a class="more" href="#gespraech">Gespräch vereinbaren</a>
       </article>
     </div>
   </div>
 </section>
 
-<section id="leistungen" class="services" aria-labelledby="h-leistungen">
+<section class="access" aria-labelledby="h-access">
+  <div class="wrap">
+    <div>
+      <h2 id="h-access">Was unsere Techniker sehen und wie wir damit umgehen</h2>
+      <p class="big">Wer Ihre IT betreut, arbeitet in Systemen mit Patienten-, Mandanten- und Urkundendaten. Deshalb regeln wir den Zugriff schriftlich, bevor wir anfangen.</p>
+    </div>
+    <dl>
+      <dt>Verschwiegenheit</dt><dd>Jede Person mit Zugriff ist in Textform zur Verschwiegenheit verpflichtet und über § 203 StGB belehrt, für Kanzleien und Notariate nach § 43e BRAO und § 26a BNotO [bestätigen].</dd>
+      <dt>Auftragsverarbeitung</dt><dd>Vertrag nach Art. 28 DSGVO, vor Beginn der Zusammenarbeit.</dd>
+      <dt>Zugriff</dt><dd>Fernwartung nur nach Ihrer Freigabe, mit Protokoll [Verfahren prüfen].</dd>
+      <dt>Gruppe</dt><dd>Fachleute unserer Systemhausgruppe ziehen wir nur mit Ihrer Zustimmung hinzu, unter denselben Pflichten.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="leistungen" aria-labelledby="h-leistungen">
   <div class="wrap">
     <h2 id="h-leistungen">Was wir für Sie betreiben</h2>
-    <p class="sec-intro">Sie bekommen einen Vertrag und einen Ansprechpartner für alles, was an Ihren Standorten mit IT zu tun hat.</p>
-    <div class="svc-grid">
-      <div class="svc wide"><h3>Netzwerk und Überwachung</h3><p>Wir überwachen Netzwerk, Server und Backups rund um die Uhr und melden uns, bevor ein Ausfall Ihren Betrieb stört.</p></div>
-      <div class="svc"><h3>Standorteröffnung</h3><p>Planung, Verkabelung mit Ihren Gewerken, Inbetriebnahme. Der neue Standort startet mit fertiger IT.</p></div>
+    <p class="sec-intro">Ein Ansprechpartner für Netzwerk, Arbeitsplätze, Telefonie und TI. Mit Ihren Softwareherstellern, Providern und Gewerken sprechen wir für Sie.</p>
+    <div class="svc-list">
+      <div class="svc"><h3>Netzwerk und Überwachung</h3><p>Die Überwachung läuft automatisch rund um die Uhr, viele Störungen sehen wir, bevor Sie anrufen. Wir bearbeiten sie werktags von 8 bis 18 Uhr, kritische Ausfälle für Vertragskunden auch außerhalb. Reaktionszeiten stehen im Vertrag [Werte eintragen].</p></div>
+      <div class="svc"><h3>Standorteröffnung</h3><p>Netzwerkplanung, Abstimmung mit Elektro und Provider, Inbetriebnahme. Wenn Sie uns [x Wochen] vorher einbinden, ist die IT am ersten Tag fertig.</p></div>
       <div class="svc"><h3>Arbeitsplätze</h3><p>Geräte, Microsoft 365 oder Nextcloud, Updates und Support für Ihr Team.</p></div>
       <div class="svc"><h3>Telefonie</h3><p>Cloud- und DECT-Telefonanlagen, eingerichtet und betreut.</p></div>
-      <div class="svc"><h3>Sicherheit und Backup</h3><p>Endpunktschutz, Schwachstellenscans, getestete Datensicherung und Wiederherstellung.</p></div>
+      <div class="svc"><h3>Sicherheit und Backup</h3><p>Endpunktschutz, Schwachstellenscans, verschlüsselte Datensicherung mit getesteter Wiederherstellung.</p></div>
+      <div class="svc"><h3>Telematikinfrastruktur</h3><p>Konnektor oder TI-Gateway, Kartenterminals, KIM. Bei Störungen stimmen wir uns mit Ihrem TI-Anbieter ab.</p></div>
     </div>
   </div>
 </section>
 
-<section id="sicherheit" class="proof" aria-labelledby="h-sicherheit">
+<section id="belege" class="proof" aria-labelledby="h-belege" style="padding-top:0">
   <div class="wrap">
     <div>
-      <h2 id="h-sicherheit">Nachweise statt Versprechen</h2>
-      <p class="sec-intro" style="margin-bottom:0">Sie vertrauen uns den Zugang zu Ihren sensibelsten Daten an. Deshalb lassen wir unsere eigenen Abläufe prüfen.</p>
+      <h2 id="h-belege">Was wir belegen können</h2>
+      <p class="sec-intro" style="margin-bottom:0">Diese Unterlagen legen wir Ihnen vor Vertragsbeginn vor. Kundennamen veröffentlichen wir nicht. Referenzen nennen wir Ihnen im Gespräch, mit Zustimmung der Kunden.</p>
     </div>
     <div>
       <dl>
         <dt>ISO/IEC 27001:2022</dt><dd>Zertifiziertes Informationssicherheits-Managementsystem. Zertifizierer und Geltungsbereich: [eintragen]</dd>
-        <dt>DIN SPEC 27076</dt><dd>CyberRisikoCheck für kleine und mittlere Unternehmen nach dem Standard des BSI [Formulierung prüfen]</dd>
-        <dt>Seit 1995</dt><dd>IT-Systemhaus aus Berlin-Weißensee, mit eigenem Team vor Ort</dd>
-        <dt>Rückhalt</dt><dd>Teil einer Systemhausgruppe, die für Spezialthemen Fachleute stellt. Ihr Ansprechpartner bleibt bei uns.</dd>
+        <dt>DIN SPEC 27076</dt><dd>CyberRisikoCheck nach DIN SPEC 27076, entwickelt unter Beteiligung des BSI</dd>
+        <dt>Seit 1995</dt><dd>IT-Systemhaus aus Berlin-Weißensee mit eigenem Team</dd>
       </dl>
-      <div class="logos" aria-label="Kundenlogos">
-        <div class="ph">[Kundenlogo nach Freigabe]</div><div class="ph">[Kundenlogo]</div><div class="ph">[Kundenlogo]</div><div class="ph">[Kundenlogo]</div>
+      <div class="refs" aria-label="Anonymisierte Referenzen">
+        <div class="ref"><b>[Ambulante Reha-Kette, x Standorte, Berlin und Brandenburg]</b><span>[Was wir gemacht haben, z. B. drei Standorteröffnungen und TI-Betrieb]</span></div>
+        <div class="ref"><b>[Kanzlei, x Arbeitsplätze, Berlin]</b><span>[z. B. Umzug auf verschlüsselte Datensicherung]</span></div>
       </div>
-      <blockquote><p>[Zitat eines Kunden, z. B. Geschäftsführung einer Reha-Kette, nach Freigabe]</p><footer>[Name, Funktion, Organisation]</footer></blockquote>
     </div>
   </div>
 </section>
 
-<section id="einstieg" class="entry" aria-labelledby="h-einstieg">
+<section id="gespraech" class="talk" aria-labelledby="h-gespraech">
   <div class="wrap">
     <div>
-      <h2 id="h-einstieg">Klein anfangen, dann entscheiden</h2>
-      <p class="sec-intro">Der CyberRisikoCheck zeigt Ihnen, wo Ihre IT heute steht, auch wenn Sie später nicht mit uns weiterarbeiten. Das Ergebnis gehört Ihnen.</p>
-      <div class="after">
-        <h3>Und danach?</h3>
-        <p>Wenn Sie möchten, übernehmen wir die Maßnahmen und anschließend den laufenden Betrieb. Sie entscheiden das in Ruhe, mit dem Bericht in der Hand.</p>
+      <h2 id="h-gespraech">Sprechen wir über Ihre Standorte</h2>
+      <p class="sec-intro" style="margin-bottom:0">Im ersten Gespräch hören wir zu und sagen Ihnen offen, ob wir passen. Danach erhalten Sie ein Angebot als feste Monatspauschale pro [Standort oder Arbeitsplatz].</p>
+      <div class="person"><div class="face">[Foto]</div><p><b>[Vorname Nachname]</b>Ihr Ansprechpartner für neue Kunden</p></div>
+      <ul class="reach">
+        <li><b>Telefon:</b> <a href="tel:+4930374475070">030 37 44 75 070</a>, Mo–Fr 8 bis 18 Uhr</li>
+        <li><b>Notfall-Hotline für Vertragskunden:</b> <a href="tel:+4930374475078">030 37 44 75 078</a> [Zeiten eintragen, z. B. ab 7 Uhr]</li>
+        <li><b>Adresse:</b> Gustav-Adolf-Str. 3–4, 13086 Berlin, <a href="mailto:info@virtual-world.de">info@virtual-world.de</a></li>
+      </ul>
+      <div class="offer" id="check">
+        <h3>Einstieg: CyberRisikoCheck nach DIN SPEC 27076</h3>
+        <p class="price">599 €</p>
+        <p class="price-note">[netto, Preisangabe prüfen]</p>
+        <ol>
+          <li>Gespräch mit Ihrer Geschäftsführung anhand des standardisierten Fragenkatalogs</li>
+          <li>Auswertung Ihrer Risiken nach Dringlichkeit</li>
+          <li>Bericht mit Empfehlungen. Er gehört Ihnen, auch ohne weiteren Auftrag.</li>
+        </ol>
+        <p>Der Check ist für einzelne Praxen, Kanzleien und kleinere Organisationen gemacht. <strong>Ketten mit mehreren Standorten</strong> starten mit einem Erstgespräch, in dem wir das passende Vorgehen festlegen.</p>
       </div>
     </div>
-    <div class="offer">
-      <h3>CyberRisikoCheck nach DIN SPEC 27076</h3>
-      <div class="price">599 €<small>[netto, Preisangabe prüfen]</small></div>
-      <ol>
-        <li>Gespräch mit Ihrer Geschäftsführung anhand des standardisierten Fragenkatalogs</li>
-        <li>Auswertung Ihrer Risiken nach Dringlichkeit</li>
-        <li>Bericht mit konkreten Empfehlungen, besprochen mit Ihnen</li>
-      </ol>
-      <a class="btn btn-primary" href="#kontakt" style="width:100%">CyberRisikoCheck anfragen</a>
-    </div>
+    <form aria-labelledby="form-h" onsubmit="return false">
+      <h3 id="form-h">Gespräch vereinbaren</h3>
+      <div class="grid2">
+        <label>Name<input type="text" autocomplete="name"></label>
+        <label>Organisation<input type="text" autocomplete="organization"></label>
+      </div>
+      <div class="grid2">
+        <label>Telefon<input type="tel" autocomplete="tel"></label>
+        <label>Anzahl Standorte<select><option>1</option><option>2–5</option><option>6–20</option><option>mehr als 20</option></select></label>
+      </div>
+      <label>Branche<select><option>Reha, Therapie oder Praxis</option><option>Kanzlei oder Notariat</option><option>Steuerberatung oder Personaldienst</option><option>Anderes Unternehmen</option></select></label>
+      <label>Worum geht es?<select><option>Laufende IT-Betreuung</option><option>Neuer Standort</option><option>CyberRisikoCheck</option><option>Etwas anderes</option></select></label>
+      <button class="btn btn-primary" type="submit">Gespräch vereinbaren</button>
+      <p class="form-note">Wir verwenden Ihre Angaben nur, um Sie zurückzurufen. Mehr dazu in der <a href="#">Datenschutzerklärung</a>. Mockup: Das Formular sendet nichts.</p>
+    </form>
   </div>
 </section>
 
-<section id="kontakt" class="contact" aria-labelledby="h-kontakt">
+<section id="karriere" class="jobs" aria-label="Karriere">
   <div class="wrap">
-    <div>
-      <h2 id="h-kontakt">Kontakt</h2>
-      <a class="big" href="tel:+4930374475070">030 37 44 75 070</a>
-      <p>Mo–Fr, 8 bis 18 Uhr</p>
-    </div>
-    <div>
-      <h3>Außerhalb der Geschäftszeiten</h3>
-      <p>Partner-Hotline für Vertragskunden<br><a href="tel:+4930374475078">030 37 44 75 078</a></p>
-    </div>
-    <div>
-      <h3>Virtual World IT-Systemhaus GmbH</h3>
-      <p>Gustav-Adolf-Str. 3–4<br>13086 Berlin<br><a href="mailto:info@virtual-world.de">info@virtual-world.de</a></p>
-    </div>
+    <p><b>Wir suchen Verstärkung in Berlin-Weißensee</b>Administrator:innen und Fachinformatiker:innen für Systemintegration. [2–3 ehrliche Fakten zu Arbeitszeit, Außeneinsätzen, Weiterbildung]</p>
+    <a class="btn btn-quiet" href="#">Offene Stellen</a>
   </div>
 </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <span>© Virtual World IT-Systemhaus GmbH</span>
-    <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></nav>
+    <span>© Virtual World IT-Systemhaus GmbH, Berlin. [HRB, Geschäftsführung]</span>
+    <nav aria-label="Rechtliches"><a href="#karriere">Karriere</a><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></nav>
   </div>
 </footer>
 </body>
