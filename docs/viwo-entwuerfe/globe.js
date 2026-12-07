@@ -12,22 +12,33 @@
   function vec(lon,lat){var a=lon*D2R,b=lat*D2R;return [Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)];}
   document.querySelectorAll('[data-globe]').forEach(function(box){
     var cv=document.createElement('canvas');cv.className='globe-cv';box.insertBefore(cv,box.firstChild);
-    var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,1.75),W,H,R,cx,cy,pts=[],run=false,t0=0,arcs=[],rings=[],lastSpawn=0;
+    var ctx=cv.getContext('2d'),arcK=.9,wob=7,dpr=Math.min(window.devicePixelRatio||1,1.75),W,H,R,cx,cy,pts=[],run=false,t0=0,arcs=[],rings=[],lastSpawn=0;
     var set=box.dataset.arcs||'de',cities=CITIES[set].map(function(c){return vec(c[0],c[1]);}),hub=cities[0];
     var focusLon=set==='dach'?10.8:10.4,focusLat=(set==='dach'?49.2:51.2)-(+box.dataset.tilt||0);
     function build(){
       W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
       R=H*(+box.dataset.zoom||2.4);cx=W*(+box.dataset.cx||.6);cy=H*(+box.dataset.cy||.5);
+      var zoomMode=(R/H)>3.2;arcK=zoomMode?.32:.9;wob=zoomMode?1.2:7;
+      pts=[];
+      if(zoomMode){
+        var sp=(W<700?8:9.5)/R/D2R,rows=0;
+        for(var la=focusLat-Math.min(14,H/R/D2R*1.4);la<focusLat+Math.min(14,H/R/D2R*1.4);la+=sp*0.866){
+          var off=(rows++%2)*sp/2,cl=Math.cos(la*D2R),spl=sp/cl,span=Math.min(24,W/R/D2R/cl*1.2);
+          for(var lo=focusLon-span+off;lo<focusLon+span;lo+=spl){
+            var d=dach(lo,la);if(!d&&!isLand(lo,la))continue;var v=vec(lo,la);pts.push(v[0],v[1],v[2],d);}
+        }
+      } else {
       var spacing=W<700?10:11.5,N=Math.min(320000,Math.round(4*Math.PI*Math.pow(R/spacing,2))),ga=Math.PI*(3-Math.sqrt(5));
-      pts=[];var f=vec(focusLon,focusLat),lim=Math.cos(Math.min(1.5,(Math.hypot(W,H)/R)*1.15));
+      var f=vec(focusLon,focusLat),lim=Math.cos(Math.min(1.5,(Math.hypot(W,H)/R)*1.15));
       for(var i=0;i<N;i++){var y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=ga*i,x=Math.sin(th)*r,z=Math.cos(th)*r;
         if(x*f[0]+y*f[1]+z*f[2]<lim)continue;
         var lat=Math.asin(y)/D2R,lon=Math.atan2(x,z)/D2R;if(!isLand(lon,lat))continue;
         pts.push(x,y,z,dach(lon,lat));}
+      }
       pts=new Float32Array(pts);
     }
     var rot;
-    function rotM(t){var lo=(focusLon+(reduce?0:7*Math.sin(t/9000)))*D2R,la=(focusLat-(reduce?0:2*Math.sin(t/13000)))*D2R;
+    function rotM(t){var lo=(focusLon+(reduce?0:wob*Math.sin(t/9000)))*D2R,la=(focusLat-(reduce?0:wob*.3*Math.sin(t/13000)))*D2R;
       var cl=Math.cos(lo),sl=Math.sin(lo),ca=Math.cos(la),sa=Math.sin(la);
       // erst um y (lon), dann um x (lat)
       rot=[cl,0,-sl, -sa*sl,ca,-sa*cl, ca*sl,sa,ca*cl];}
@@ -47,7 +58,7 @@
         var x=cx+R*(rot[0]*v0+rot[1]*v1+rot[2]*v2),y=cy-R*(rot[3]*v0+rot[4]*v1+rot[5]*v2);
         if(x<-4||x>W+4||y<-4||y>H+4)continue;
         var tag=pts[i+3],a=Math.min(1,z*1.6);
-        if(tag===1||(set==='dach'&&tag>1)){ctx.fillStyle='rgba(255,255,255,'+a+')';ctx.fillRect(x-1.4,y-1.4,2.8,2.8);}
+        if(tag===1||(set==='dach'&&tag>1)){ctx.fillStyle='rgba(255,255,255,'+(.8*a)+')';ctx.fillRect(x-1.3,y-1.3,2.6,2.6);}
         else{ctx.fillStyle='rgba(165,198,245,'+(.55*a)+')';ctx.fillRect(x-1,y-1,2,2);}
       }
       // Städte
@@ -56,7 +67,7 @@
       // Bögen
       if(!reduce&&now-lastSpawn>260){spawn(now);lastSpawn=now;}
       arcs=arcs.filter(function(A){var k=(now-A.s)/A.dur;if(k>1.35)return false;
-        var h=.02+A.d*.9,head=Math.min(1,k),tail=Math.max(0,k-.38),steps=28,prev=null;
+        var h=.004+A.d*arcK,head=Math.min(1,k),tail=Math.max(0,k-.38),steps=28,prev=null;
         for(var s=0;s<=steps;s++){var u=tail+(head-tail)*s/steps;if(u<0)continue;var v=slerp(A.a,A.b,u),p=P(v,1+h*Math.sin(Math.PI*u));
           if(prev&&p[2]>0){var al=(s/steps);ctx.strokeStyle='rgba(255,255,255,'+(.85*al*al)+')';ctx.lineWidth=.6+1.6*al;ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();}prev=p;}
         if(k<=1&&prev){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(prev[0],prev[1],2.2,0,7);ctx.fill();}
