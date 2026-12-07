@@ -49,7 +49,7 @@ nav.main a:hover{color:var(--ink)}
 /* Hero */
 .hero{padding:72px 0 56px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:72px;align-items:start}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,56px);line-height:1.1;letter-spacing:-.012em;margin:0 0 26px;max-width:17ch}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,3.7vw,52px);line-height:1.1;letter-spacing:-.012em;margin:0 0 26px;max-width:22ch}
 .hero .lead{font-size:19px;color:var(--ink-2);max-width:54ch;margin:0 0 30px}
 .cta-row{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
 .tel-link{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
@@ -154,7 +154,7 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
   .tel-text,.hdr-right .btn-navy{display:none}
   .tel-icon{display:inline-flex}
   .hero{padding:34px 0 44px}
-  .hero h1{font-size:34px}
+  .hero h1{font-size:34px;max-width:none}
   .hero .lead{font-size:17px}
   .cta-row .btn{width:100%}
   .photo{height:200px}
@@ -194,17 +194,17 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
     <div>
-      <h1 id="h1">IT-Betreuung für Praxen und Kanzleien, in denen Vertraulichkeit Pflicht ist.</h1>
-      <p class="lead">Für Reha-Zentren, Therapieketten, Arztpraxen, Kanzleien und Notariate. Wir betreuen Netzwerk, Telefonie, Telematikinfrastruktur und Datensicherung, zertifiziert nach ISO/IEC 27001:2022, mit festem Ansprechpartner und Vertretung aus dem eigenen Team. Der Einstieg ist ein Gespräch oder der CyberRisikoCheck für 599 €.</p>
+      <h1 id="h1">IT-Betreuung für Reha-Zentren, Praxen und Kanzleien, in denen Vertraulichkeit Pflicht ist.</h1>
+      <p class="lead">Wir betreuen Netzwerk, Telefonie, Telematikinfrastruktur und Datensicherung für Therapieketten, Praxen, Kanzleien und Notariate, zertifiziert nach ISO/IEC 27001:2022, mit festem Ansprechpartner und Vertretung aus dem eigenen Team. Der Einstieg ist ein Gespräch oder der CyberRisikoCheck für 599 €.</p>
       <div class="cta-row"><a class="btn btn-navy" href="#kontakt">Gespräch vereinbaren</a><a class="tel-link" href="tel:+4930374475070">oder direkt: 030 37 44 75 070</a></div>
-      <ul class="facts" aria-label="Kurz zu Virtual World"><li>Seit 1995 in Berlin-Weißensee</li><li>TI-Konnektor und Kartenterminals</li><li>[x] betreute Standorte, nur wenn belegbar</li></ul>
+      <ul class="facts" aria-label="Kurz zu Virtual World"><li>ISO/IEC 27001:2022</li><li>Seit 1995 in Berlin-Weißensee</li><li>[x] betreute Standorte, nur wenn belegbar</li></ul>
     </div>
     <aside class="entry" aria-labelledby="h-entry">
       <h2 id="h-entry">Der CyberRisikoCheck</h2>
       <p>Eine strukturierte Bestandsaufnahme nach DIN SPEC 27076. Sie zeigt, wo Ihre Daten heute angreifbar sind. Der Bericht gehört Ihnen, auch ohne weiteren Auftrag.</p>
       <p class="price">599 €</p>
       <p class="price-note">[netto, Preisangabe prüfen]</p>
-      <p class="small">Für Ketten prüfen wir die Zentrale und einen typischen Standort [Vorgehen und Preis prüfen].</p>
+      <p class="small">Für Ketten gibt es eine eigene Bestandsaufnahme der Zentrale und eines typischen Standorts, Preis nach dem Erstgespräch [Vorgehen prüfen].</p>
       <a class="btn btn-line" href="#kontakt" data-anliegen="check">Check anfragen</a>
     </aside>
   </div>
@@ -217,7 +217,7 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
     <div class="text">
       <p class="first">Unsere Techniker arbeiten in Systemen mit Patientenakten, Urkunden und Mandantenpost. Deshalb verpflichten wir jede eingesetzte Person zur Verschwiegenheit und belehren über § 203 StGB [bestätigen].</p>
       <p>Interaktive Zugriffe auf Ihre Arbeitsplätze gibt es nur nach Ihrer Freigabe. Updates und Datensicherung laufen nach vereinbartem Plan, jeder Zugriff wird protokolliert [Verfahren prüfen]. Ihre Systeme dokumentieren wir vollständig, die Dokumentation erhalten Sie, sie gehört Ihnen.</p>
-      <p>Ihre Vertretung kommt aus unserem Team in Weißensee. Fachleute unserer Systemhausgruppe ziehen wir nur für Spezialthemen hinzu. Sie sind im Vertrag zur Auftragsverarbeitung benannt und unterliegen denselben Pflichten.</p>
+      <p>Ihre Vertretung kommt aus unserem Team in Weißensee. Ziehen wir für Spezialthemen Fachleute außerhalb unseres Teams hinzu, benennen wir sie vorher und holen Ihre Zustimmung ein. Sie unterliegen denselben Pflichten.</p>
       <div class="sign"><div class="face">[Foto]</div><span>[Name], Geschäftsführung Virtual World</span></div>
     </div>
   </div>
@@ -228,7 +228,7 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
     <h2 class="sec" id="h-branchen">Für wen wir arbeiten</h2>
     <p class="intro">Zwei Welten mit unterschiedlicher Software und einer gemeinsamen Pflicht: Die Daten ihrer Patienten und Mandanten müssen geschützt bleiben.</p>
     <div class="sector-row">
-      <article class="sector"><h3>Reha, Therapie und Praxen</h3><p>Ambulante Reha, Physio- und Ergotherapie, Arztpraxen, auch mit vielen Standorten. Neue Standorte richten wir nach demselben Muster ein. Standorte außerhalb von Berlin und Brandenburg betreuen wir per Fernwartung, vor Ort nach Absprache [prüfen].</p><p class="detail">Konnektor oder TI-Gateway, SMC-B, Kartenterminals, KIM. Praxis- und Therapiesoftware gängiger Hersteller [Liste prüfen], bei Fehlern gemeinsam mit deren Support.</p></article>
+      <article class="sector"><h3>Reha, Therapie und Praxen</h3><p>Ambulante Reha, Physio- und Ergotherapie und Praxen, auch mit vielen Standorten. Neue Standorte richten wir nach demselben Muster ein. Standorte außerhalb von Berlin und Brandenburg betreuen wir per Fernwartung, vor Ort nach Absprache [prüfen].</p><p class="detail">Konnektor oder TI-Gateway, SMC-B, Kartenterminals, KIM. Praxis- und Therapiesoftware gängiger Hersteller [Liste prüfen], bei Fehlern gemeinsam mit deren Support.</p></article>
       <article class="sector"><h3>Kanzleien und Notariate</h3><p>Für Berufsgeheimnisträger, die ihre IT nicht selbst betreiben wollen. Mit Ihnen schließen wir die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO in Textform [bestätigen].</p><p class="detail">beA, beN und Notarnetz, XNotar und Elektronisches Urkundenarchiv [nur aufführen, was betreut wird], Signaturkarten, verschlüsselte Ablage</p></article>
     </div>
     <p class="other">Andere Organisationen mit vertraulichen Daten: <a href="#kontakt">Sprechen Sie uns an.</a></p>
@@ -275,9 +275,9 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
       <p class="quote">„[Zitat eines Kunden nach Freigabe, ohne Namen der Organisation]“<small>[Funktion, Branche, Anzahl Standorte]</small></p>
     </div>
     <ul class="docs">
-      <li><b>Verschwiegenheit</b><span>Vereinbarung nach § 43e BRAO bzw. § 26a BNotO in Textform, Verpflichtung jeder eingesetzten Person und Belehrung über § 203 StGB [bestätigen]</span></li>
-      <li><b>Auftragsverarbeitung</b><span>Vertrag nach Art. 28 DSGVO, mit Benennung aller Unterauftragsverarbeiter</span></li>
-      <li><b>Speicherort</b><span>Datensicherungen und von uns betriebene Dienste in Rechenzentren in Deutschland, verschlüsselt [prüfen]</span></li>
+      <li><b>Verschwiegenheit</b><span>Verpflichtung jeder eingesetzten Person und Belehrung über § 203 StGB; mit Kanzleien und Notariaten zusätzlich die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO in Textform [bestätigen]</span></li>
+      <li><b>Auftragsverarbeitung</b><span>Vertrag nach Art. 28 DSGVO, vor Beginn der Zusammenarbeit</span></li>
+      <li><b>Speicherort</b><span>Datensicherungen und von uns betriebene Dienste in Rechenzentren in Deutschland, verschlüsselt. Microsoft 365 innerhalb der EU-Datengrenze [prüfen]</span></li>
       <li><b>ISO/IEC 27001:2022</b><span>Zertifiziertes Informationssicherheits-Managementsystem. Zertifizierer und Geltungsbereich: [eintragen]</span></li>
     </ul>
   </div>
@@ -323,7 +323,7 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer class="site"><div class="wrap"><span>© Virtual World IT-Systemhaus GmbH, Berlin. [HRB, Geschäftsführung]</span><nav aria-label="Weitere Seiten"><a href="#">Karriere</a><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></nav></div></footer>
+<footer class="site"><div class="wrap"><span>© Virtual World IT-Systemhaus GmbH, Berlin. Eigenständig geführt, Teil einer Systemhausgruppe. [HRB, Geschäftsführung]</span><nav aria-label="Weitere Seiten"><a href="#">Karriere</a><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></nav></div></footer>
 <script>
 document.querySelectorAll('[data-anliegen]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('f-anliegen').value=a.dataset.anliegen;});});
 </script>

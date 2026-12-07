@@ -46,7 +46,7 @@ nav.main a:hover{color:var(--ink)}
 /* Hero: Mensch zuerst */
 .hero{padding:52px 0 88px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:64px;align-items:center}
-h1{font-weight:700;font-size:clamp(40px,4.6vw,62px);line-height:1.02;letter-spacing:-.025em;margin:0 0 26px;max-width:16ch}
+h1{font-weight:700;margin-bottom:10px!important;font-size:clamp(40px,4.6vw,62px);line-height:1.02;letter-spacing:-.025em;margin:0 0 26px;max-width:17ch}
 .lead{font-size:20px;color:var(--ink-2);max-width:48ch;margin:0 0 30px}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap}
 .facts{margin:26px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--ink-2)}
@@ -60,6 +60,7 @@ section{padding:92px 0}
 h2.sec{font-weight:700;font-size:clamp(32px,3.4vw,46px);letter-spacing:-.022em;line-height:1.04;margin:0 0 20px;max-width:20ch}
 .intro{font-size:19px;color:var(--ink-2);max-width:56ch;margin:0 0 36px}
 
+.claim{font-family:var(--head);font-weight:500;font-size:clamp(24px,2.4vw,32px);color:var(--blue);margin:0 0 24px;letter-spacing:-.01em}
 /* Verlangen */
 .demand{background:var(--field)}
 .promises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:36px}
@@ -79,8 +80,12 @@ h2.sec{font-weight:700;font-size:clamp(32px,3.4vw,46px);letter-spacing:-.022em;l
 .other{margin:0;padding-top:28px;border-top:1px solid var(--line);color:var(--ink-2)}
 .other a{color:var(--blue);font-weight:600}
 
+.svc{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--ink)}
+.svc li{padding:20px 0;border-bottom:1px solid var(--line)}
+.svc b{display:block;font-family:var(--head);font-size:20px;margin-bottom:4px}
+.svc span{color:var(--ink-2);font-size:16px}
 /* Einstieg */
-.entry{padding-top:0}
+.entry{padding-top:92px}
 .entry .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
 .pricebox{border:2px solid var(--ink);border-radius:var(--r-l);padding:32px}
 .pricebox .amount{font-family:var(--head);font-weight:700;font-size:56px;letter-spacing:-.03em;line-height:1;margin:0}
@@ -137,7 +142,8 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
   .tech{max-width:420px}
   .gf{max-width:360px}
 }
-@media (max-width:700px){.promises,.proof-list,.refs{grid-template-columns:1fr}}
+@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.promises,.proof-list,.refs,.svc{grid-template-columns:1fr}}
 @media (max-width:600px){
   body{font-size:17px}
   .wrap{padding:0 20px}
@@ -156,6 +162,8 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
   .pricebox .amount{font-size:48px}
   .direct a.big{font-size:34px}
   .grid2{grid-template-columns:1fr}
+  .team .wrap{display:flex;flex-direction:column-reverse}
+  .gf{aspect-ratio:1/1;max-width:180px}
   .contact .wrap{display:flex;flex-direction:column}
   .direct{display:contents}
   .d-head{order:1}form{order:2}.d-more{order:3}
@@ -168,7 +176,7 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
 <header class="site">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Virtual World Startseite"><b>VIRTUAL</b><b>WORLD</b></a>
-    <nav class="main" aria-label="Hauptnavigation"><a href="#branchen">Branchen</a><a href="#einstieg">CyberRisikoCheck</a><a href="#nachweise">Sicherheit</a><a href="#team">Team</a><a href="#kontakt">Kontakt</a></nav>
+    <nav class="main" aria-label="Hauptnavigation"><a href="#branchen">Branchen</a><a href="#einstieg">CyberRisikoCheck</a><a href="#leistungen">Leistungen</a><a href="#team">Team</a><a href="#kontakt">Kontakt</a></nav>
     <div class="hdr-right">
       <a class="tel-text" href="tel:+4930374475070">030 37 44 75 070</a>
       <a class="tel-icon" href="tel:+4930374475070" aria-label="Anrufen: 030 37 44 75 070"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z" fill="#0A4C9E"/></svg></a>
@@ -182,10 +190,11 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
     <div>
-      <h1 id="h1">Ihr festes IT-Team für Praxen, Reha-Ketten und Kanzleien.</h1>
-      <p class="lead">Für alle Standorte, an denen Patienten- und Mandantendaten liegen. Ihr Ansprechpartner und seine Vertretung aus unserem Team kennen Ihr Netzwerk und Ihre Software. Wir sind nach ISO/IEC 27001 zertifiziert. Der Einstieg ist ein Gespräch oder der CyberRisikoCheck für 599 €.</p>
+      <h1 id="h1">Ihr festes IT-Team für Praxen, Reha&#8209;Ketten und Kanzleien.</h1>
+      <p class="claim">Vertraulich an jedem Standort.</p>
+      <p class="lead">Für Standorte, an denen Patienten-, Mandanten- und Urkundendaten liegen. Jede Person bei uns ist schriftlich zur Verschwiegenheit verpflichtet, bevor sie auf Ihre Systeme zugreift [bestätigen]. Ihr Ansprechpartner und seine Vertretung aus unserem Team kennen Ihr Netzwerk und Ihre Software. Wir sind nach ISO/IEC 27001 zertifiziert. Der Einstieg ist ein Gespräch oder der CyberRisikoCheck für 599 €.</p>
       <div class="cta-row"><a class="btn btn-blue" href="#kontakt">Gespräch vereinbaren</a><a class="btn btn-line" href="tel:+4930374475070">030 37 44 75 070 anrufen</a></div>
-      <ul class="facts" aria-label="Kurz zu Virtual World"><li>Seit 1995</li><li>Vor Ort in Berlin und Brandenburg [prüfen]</li><li>[x] betreute Standorte, nur wenn belegbar</li></ul>
+      <ul class="facts" aria-label="Kurz zu Virtual World"><li>ISO/IEC 27001:2022</li><li>Seit 1995</li><li>Vor Ort in Berlin und Brandenburg [prüfen]</li><li>[x] betreute Standorte, nur wenn belegbar</li></ul>
     </div>
     <div class="tech">
       <div class="portrait" role="img" aria-label="Platzhalter für ein Porträtfoto">[Foto: Ansprechpartner:in von Virtual World im Gespräch im eigenen Büro, natürliches Licht, ohne Technik im Bild, quadratisch]</div>
@@ -198,10 +207,11 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
   <div class="wrap">
     <h2 class="sec" id="h-demand">Was Sie von uns verlangen können</h2>
     <div class="promises">
+      <div class="promise"><h3>Verschwiegenheit, schriftlich</h3><p>Jede eingesetzte Person ist zur Verschwiegenheit verpflichtet und über § 203 StGB belehrt [bestätigen]. <a href="#nachweise">Was wir Ihnen schriftlich geben</a></p></div>
       <div class="promise"><h3>Ein Ansprechpartner, eine Vertretung</h3><p>Niemand fängt bei null an. Alles Wichtige ist dokumentiert, auch für Urlaub und Krankheit, und die Dokumentation gehört Ihnen.</p></div>
       <div class="promise"><h3>Alle Standorte auf einem Stand</h3><p>Neue Standorte richten wir nach demselben Muster ein. Überwachung rund um die Uhr, Reaktionszeiten laut Vertrag [Werte], Notfälle für Vertragskunden auch außerhalb der Geschäftszeiten.</p></div>
-      <div class="promise"><h3>Ein Ansprechpartner gegenüber allen Herstellern</h3><p>Mit Ihren Softwareherstellern, Ihrem TI-Anbieter und Ihrem Provider sprechen wir für Sie.</p></div>
-      <div class="promise"><h3>Verschwiegenheit, schriftlich</h3><p>Jede eingesetzte Person ist zur Verschwiegenheit verpflichtet und über § 203 StGB belehrt [bestätigen]. <a href="#nachweise">Was wir Ihnen schriftlich geben</a></p></div>
+      <div class="promise"><h3>Wir sprechen mit Ihren Herstellern</h3><p>Mit Ihren Softwareherstellern, Ihrem TI-Anbieter und Ihrem Provider sprechen wir für Sie.</p></div>
+      
     </div>
   </div>
 </section>
@@ -217,7 +227,21 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
       <div><h3>Kanzleien und Notariate</h3><p>Mandanten- und Urkundendaten liegen nur dort, wo Sie es festlegen, verschlüsselt und protokolliert. Interaktive Zugriffe auf Ihre Arbeitsplätze nur nach Ihrer Freigabe.</p><a class="more" href="#kontakt" data-branche="kanzlei">Gespräch vereinbaren</a></div>
       <dl><div><dt>beA, beN und Notarnetz</dt><dd>Einrichtung und laufender Betrieb</dd></div><div><dt>XNotar und Elektronisches Urkundenarchiv</dt><dd>Arbeitsplätze und Signaturkarten [nur aufführen, was betreut wird]</dd></div><div><dt>Datensicherung</dt><dd>Verschlüsselt, in Deutschland [prüfen], Wiederherstellung getestet</dd></div></dl>
     </article>
-    <p class="other">Andere Organisationen mit vertraulichen Daten: <a href="#kontakt">Sprechen Sie uns an.</a> Wir betreiben auch Arbeitsplätze, Microsoft 365 oder Nextcloud und Telefonanlagen.</p>
+    <p class="other">Andere Organisationen mit vertraulichen Daten: <a href="#kontakt">Sprechen Sie uns an.</a></p>
+  </div>
+</section>
+
+<section id="leistungen" class="svc-sec" aria-labelledby="h-leistungen" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sec" id="h-leistungen">Was wir betreiben</h2>
+    <ul class="svc">
+      <li><b>Netzwerk und Überwachung</b><span>Rund um die Uhr überwacht, Bearbeitung werktags 8 bis 18 Uhr, Reaktionszeiten laut Vertrag [Werte]</span></li>
+      <li><b>Telematikinfrastruktur</b><span>Konnektor, Kartenterminals, KIM, in Abstimmung mit Ihrem TI-Anbieter</span></li>
+      <li><b>Standorteröffnung</b><span>Planung bis Inbetriebnahme, sofern Anschluss und SMC-B rechtzeitig vorliegen</span></li>
+      <li><b>Arbeitsplätze</b><span>Geräte, Microsoft 365 oder Nextcloud, Support</span></li>
+      <li><b>Telefonie</b><span>Cloud- und DECT-Anlagen</span></li>
+      <li><b>Sicherheit und Datensicherung</b><span>Endpunktschutz, Schwachstellenscans, getestete Wiederherstellung</span></li>
+    </ul>
   </div>
 </section>
 
@@ -235,7 +259,7 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
         <tr><th scope="row">Auswertung</th><td>Ihre Risiken, sortiert nach Dringlichkeit</td></tr>
         <tr><th scope="row">Bericht</th><td>Konkrete Empfehlungen, persönlich mit Ihnen besprochen</td></tr>
       </table>
-      <p class="chain">Für Ketten prüfen wir die Zentrale und einen typischen Standort und übertragen das Ergebnis [Vorgehen und Preis prüfen].</p>
+      <p class="chain">Für Ketten gibt es eine eigene Bestandsaufnahme der Zentrale und eines typischen Standorts, Preis nach dem Erstgespräch [Vorgehen prüfen].</p>
       <a class="btn btn-blue" href="#kontakt" data-anliegen="check" style="width:100%">Check anfragen</a>
     </div>
   </div>
@@ -246,10 +270,10 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
     <h2 class="sec" id="h-nachweise">Was wir Ihnen schriftlich geben</h2>
     <p class="intro">Diese Unterlagen legen wir vor Vertragsbeginn vor. Kundennamen veröffentlichen wir nicht, Referenzen nennen wir im Gespräch.</p>
     <ul class="proof-list">
-      <li><b>Verschwiegenheitsvereinbarung</b><span>Nach § 43e BRAO bzw. § 26a BNotO in Textform, Verpflichtung jeder eingesetzten Person, Belehrung über § 203 StGB [bestätigen]</span></li>
-      <li><b>Auftragsverarbeitung</b><span>Vertrag nach Art. 28 DSGVO. Fachleute unserer Systemhausgruppe, die wir für Spezialthemen hinzuziehen, sind darin benannt und unterliegen denselben Pflichten.</span></li>
+      <li><b>Verschwiegenheitsvereinbarung</b><span>Verpflichtung jeder eingesetzten Person und Belehrung über § 203 StGB; mit Kanzleien und Notariaten zusätzlich die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO in Textform [bestätigen]</span></li>
+      <li><b>Auftragsverarbeitung</b><span>Vertrag nach Art. 28 DSGVO, vor Beginn. Ziehen wir für Spezialthemen Fachleute außerhalb unseres Teams hinzu, benennen wir sie vorher und holen Ihre Zustimmung ein. Sie unterliegen denselben Pflichten.</span></li>
       <li><b>ISO/IEC 27001:2022</b><span>Zertifiziertes Informationssicherheits-Managementsystem. Zertifizierer und Geltungsbereich: [eintragen]</span></li>
-      <li><b>Speicherort</b><span>Datensicherungen und von uns betriebene Dienste in Rechenzentren in Deutschland, verschlüsselt [prüfen]</span></li>
+      <li><b>Speicherort</b><span>Datensicherungen und von uns betriebene Dienste in Rechenzentren in Deutschland, verschlüsselt. Microsoft 365 innerhalb der EU-Datengrenze [prüfen]</span></li>
     </ul>
     <div class="refs" aria-label="Anonymisierte Referenzen">
       <div class="ref"><b>[Ambulante Reha-Kette, x Standorte]</b><span>[z. B. Standorteröffnungen und TI-Betrieb]</span></div>
@@ -280,7 +304,7 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
 <section id="kontakt" class="contact" aria-labelledby="h-kontakt">
   <div class="wrap">
     <div class="direct">
-      <div class="d-head"><h2 class="sec" id="h-kontakt">Rufen Sie uns an oder lassen Sie sich zurückrufen</h2></div>
+      <div class="d-head"><h2 class="sec" id="h-kontakt">Rufen Sie an oder vereinbaren Sie ein Gespräch</h2></div>
       <div class="d-more">
         <a class="big" href="tel:+4930374475070">030 37 44 75 070</a>
         <p>Montag bis Freitag, 8 bis 18 Uhr</p>
@@ -303,7 +327,7 @@ footer.site nav{display:flex;gap:24px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer class="site"><div class="wrap"><span>© Virtual World IT-Systemhaus GmbH, Berlin. [HRB, Geschäftsführung]</span><nav aria-label="Weitere Seiten"><a href="#">Karriere</a><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></nav></div></footer>
+<footer class="site"><div class="wrap"><span>© Virtual World IT-Systemhaus GmbH, Berlin. Eigenständig geführt, Teil einer Systemhausgruppe. [HRB, Geschäftsführung]</span><nav aria-label="Weitere Seiten"><a href="#">Karriere</a><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></nav></div></footer>
 <script>
 document.querySelectorAll('[data-anliegen],[data-branche]').forEach(function(a){a.addEventListener('click',function(){
   if(a.dataset.anliegen){document.getElementById('f-anliegen').value=a.dataset.anliegen;}
