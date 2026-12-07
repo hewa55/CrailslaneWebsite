@@ -62,7 +62,7 @@ nav.main a:hover{border-bottom-color:var(--ink)}
 .overlay nav a{font:600 22px/1.2 var(--sans);color:var(--ink);text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
 
 /* hero */
-.hero{padding:72px 0 0}
+.hero{padding:72px 0 88px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:start}
 .hero-copy{grid-column:1/7;padding-top:8px}
 h1{font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.025em}
@@ -71,32 +71,70 @@ h1{font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.025em}
 .cta .txt{font:500 16px/1.3 var(--sans);color:var(--ink)}
 .cta .txt a{color:var(--blue)}
 
-.prot{grid-column:7/13;margin:0;border:1px solid var(--rule);background:#fff;font-family:var(--sans)}
-.prot-head{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:14px}
-.prot-head b{font-weight:600}
-.prot-head span{white-space:nowrap;font-family:var(--mono);font-size:13px;color:var(--ink-2)}
-.prot table{width:100%;border-collapse:collapse;font-size:14px}
-.prot th{font-weight:500;color:var(--ink-3);text-align:left;padding:8px 14px 6px;border-bottom:1px solid var(--line);font-size:13px}
-.prot td{padding:7px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-.prot td.h{font-family:var(--mono);font-size:13px;color:var(--ink-2);white-space:nowrap}
-.prot td.t{font-family:var(--mono);font-size:13px;color:var(--ink-3);text-align:right;white-space:nowrap}
-.prot td.r{white-space:nowrap}
-.prot td.r{transition:color .5s}
-.prot tr.flash td{animation:li .9s ease-out}
-.prot td.r.warn{color:var(--warn);font-weight:600}
-.prot td.r.work{color:#8A6A00;font-weight:600}
-.prot td.r.fixed{color:#1C6B45;font-weight:600}
-.prot .loghead{padding:12px 14px 4px;font-size:13px;color:var(--ink-3)}
-.prot ol{list-style:none;margin:0;padding:0 14px 12px;font-size:14px;line-height:1.4}
-.prot ol li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:5px 0;border-top:1px dotted var(--line)}
-.prot ol li:first-child{border-top:0}
-.prot ol li time{font-family:var(--mono);font-size:13px;color:var(--ink-2);padding-top:1px}
-.js .prot ol li.wait{visibility:hidden}
-.prot ol li.in{animation:li .5s ease-out}
-@keyframes li{from{background:#FFF6D9}to{background:transparent}}
-.prot figcaption{padding:10px 14px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
-
-.team{grid-column:1/13;display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line)}
+/* Beispielansicht der Überwachung */
+.stage{grid-column:7/13;position:relative;height:540px;margin-top:4px;margin-right:calc(-1 * max(32px, (100vw - 1176px) / 2))}
+.win{position:absolute;left:0;top:0;width:780px;height:470px;background:#fff;border:1px solid #D3DCE7;border-radius:10px;overflow:hidden;font-family:var(--sans);color:var(--ink);
+  box-shadow:0 1px 2px rgba(15,42,71,.06),0 30px 60px -28px rgba(15,42,71,.35)}
+.win-bar{display:flex;align-items:center;gap:14px;height:38px;padding:0 14px;border-bottom:1px solid #E3E8EF;background:#F7F9FB;font-size:12.5px;color:var(--ink-2)}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:#D9DFE7;display:inline-block;margin-right:-8px}
+.win-bar b{font-weight:600;color:var(--ink);margin-left:10px}
+.win-bar .st{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.win-in{display:grid;grid-template-columns:150px 1fr;height:calc(100% - 38px)}
+.side{border-right:1px solid #E3E8EF;padding:14px 10px;font-size:13px;background:#FBFCFD}
+.side span{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:6px;color:var(--ink-2)}
+.side span svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+.side span.on{background:#E9F0F9;color:var(--blue);font-weight:600}
+.main{padding:16px 18px;min-width:0}
+.main-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.main-h b{font-size:16px;font-weight:600}
+.okpill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#1C6B45;background:#E8F4EE;border-radius:999px;padding:3px 9px 3px 8px;transition:color .4s,background-color .4s}
+.okpill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.okpill.warn{color:#8A5300;background:#FBF0DF}
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.site{border:1px solid #E3E8EF;border-radius:8px;padding:10px 11px 11px}
+.site-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:8px}
+.site-h b{font-weight:600}
+.site-h span{font-size:11.5px;color:var(--ink-3)}
+.up{display:flex;gap:2px;height:22px;align-items:flex-end}
+.up i{flex:1;height:100%;background:#4FA77A;border-radius:1.5px;transform-origin:bottom}
+.up i.a{background:#E2A13B}
+.up i.n{background:#CAD3DE}
+.site p{margin:8px 0 0;font-size:11.5px;line-height:1.35;color:var(--ink-2);display:flex;justify-content:space-between;gap:6px}
+.site p em{font-style:normal;color:var(--ink-3)}
+.tk{margin-top:14px;border:1px solid #E3E8EF;border-radius:8px;font-size:12.5px}
+.tk-h{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #E3E8EF;font-weight:600}
+.tk-h span{font-weight:400;color:var(--ink-3)}
+.tk-r{display:grid;grid-template-columns:52px 1fr 118px 74px;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid #EEF2F6}
+.tk-r:last-child{border-bottom:0}
+.tk-r code{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.tk-r .who{display:flex;align-items:center;gap:6px;color:var(--ink-2);white-space:nowrap}
+.tk-r .who img{width:20px;height:20px;border-radius:50%;object-fit:cover}
+.tag{justify-self:start;font-size:11px;border-radius:4px;padding:2px 7px;background:#EEF2F6;color:var(--ink-2);transition:color .4s,background-color .4s}
+.tag.done{background:#E8F4EE;color:#1C6B45}
+.tag.work{background:#FBF0DF;color:#8A5300}
+.fl{position:absolute;background:#fff;border:1px solid #D3DCE7;border-radius:10px;font-family:var(--sans);box-shadow:0 1px 2px rgba(15,42,71,.06),0 24px 48px -20px rgba(15,42,71,.38)}
+.fl-team{left:-64px;bottom:0;width:290px;padding:12px 14px 6px}
+.fl h3{font-size:12.5px;font-weight:600;color:var(--ink-3);margin:0 0 6px}
+.fl-team ul{list-style:none;margin:0;padding:0}
+.fl-team li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #EEF2F6;font-size:13px;line-height:1.3}
+.fl-team li:first-child{border-top:0}
+.fl-team img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.fl-team b{font-weight:600;display:block}
+.fl-team span{color:var(--ink-3);font-size:12px}
+.fl-msg{right:28px;top:250px;width:300px;padding:12px 14px 13px}
+.msg-h{display:flex;align-items:center;gap:9px;font-size:13px}
+.msg-h img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.msg-h b{font-weight:600}
+.msg-h time{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.msg-t{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--ink)}
+.dots{display:none;gap:4px;margin:12px 0 4px 37px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#B4BFCC;animation:dot 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.6}30%{transform:translateY(-3px);opacity:1}}
+.fl-msg.typing .dots{display:flex}
+.fl-msg.typing .msg-t{display:none}
+.stage figcaption{position:absolute;left:240px;bottom:-26px;font:12.5px/1.3 var(--sans);color:var(--ink-3)}
+.team{grid-column:1/13;display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-top:64px;padding:24px 0 40px;border-top:1px solid var(--line)}
 .team figure{display:flex;gap:14px;align-items:center;margin:0}
 .team img{width:64px;height:64px;object-fit:cover;border-radius:2px}
 .team figcaption{font:14px/1.35 var(--sans);color:var(--ink-2)}
@@ -132,6 +170,11 @@ section.s{border-top:1px solid var(--rule)}
 
 /* leistungen */
 #leistungen{padding:96px 0;background:var(--tint)}
+.val{margin-top:36px;border-top:1px solid var(--ink)}
+.val article{display:grid;grid-template-columns:5fr 7fr;gap:40px;padding:26px 0 28px;border-bottom:1px solid var(--line)}
+.val h3{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.val p{margin:0;max-width:36em}
+.val p.inc{margin-top:10px;font:15px/1.5 var(--sans);color:var(--ink-3)}
 dl.svc{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:40px 0 0}
 dl.svc div{padding:18px 0 20px;border-top:1px solid var(--line)}
 dl.svc dt{font:600 18px/1.3 var(--sans);margin-bottom:6px}
@@ -152,7 +195,7 @@ ol.steps span{display:block;font-size:16.5px;color:var(--ink-2);line-height:1.5}
 #vertraulichkeit .s-label span{color:#7E93AD}
 #branchen h2{font-size:46px;letter-spacing:-.02em}
 #einstieg h2,#blog h2{font-size:27px}
-.s h2.big{font:600 clamp(40px,5.2vw,72px)/1.02 var(--sans);letter-spacing:-.025em;color:#fff;margin:0;max-width:14ch}
+.s h2.big{font:600 clamp(36px,4.2vw,58px)/1.05 var(--sans);letter-spacing:-.02em;color:#fff;margin:0;max-width:16ch}
 .quote{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:end;margin-top:56px;border-bottom:1px solid rgba(255,255,255,.35)}
 .quote blockquote{margin:0 0 36px;font:400 28px/1.35 var(--serif);text-indent:-.42em;max-width:24em}
 .quote cite{display:block;font:500 15px/1.4 var(--sans);font-style:normal;color:#B9C7D8;margin-top:18px;text-indent:0}
@@ -243,23 +286,36 @@ br.m{display:none}
   .js h1 .ln>span{animation:lnUp .9s cubic-bezier(.2,.7,.1,1) both}
   .js h1 .ln+.ln>span{animation-delay:.09s}
   .js .lead,.js .cta{animation:fade .5s .3s ease-out both}
+  .js .win{animation:rise 1s .15s cubic-bezier(.2,.7,.1,1) both}
+  .js .fl-team{animation:rise .9s .55s cubic-bezier(.2,.7,.1,1) both}
+  .js .fl-msg{animation:rise .9s .8s cubic-bezier(.2,.7,.1,1) both}
+  .js .up i{animation:grow .6s cubic-bezier(.2,.7,.1,1) both}
+  .js .up i:nth-child(3n){animation-delay:.45s}.js .up i:nth-child(3n+1){animation-delay:.5s}.js .up i:nth-child(3n+2){animation-delay:.55s}
+  .js .msg-t{animation:fade .5s ease-out}
   .js .panel.enter{animation:fade .3s ease-out}
 }
 @keyframes lnUp{from{transform:translateY(105%)}to{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(.2)}to{transform:none}}
 
 @media (max-width:1100px){
   nav.main{gap:18px}.hdr-r .tel{display:none}
   h1{font-size:52px}
   .hero-copy{grid-column:1/13}
-  .prot{grid-column:1/13;margin-top:48px}
+  .stage{grid-column:1/13;margin:56px 0 0;height:auto}
+  .win{position:relative;width:100%}
+  .fl-msg{right:16px}
+  .fl-team{left:auto;right:auto;position:relative;bottom:auto;margin:-60px 0 0 24px}
+  .stage figcaption{position:static;margin-top:12px}
 }
 @media (max-width:900px){
   nav.main,.hdr-r .btn:not(.menu-btn){display:none}.menu-btn{display:inline-flex}.hdr-r .tel{display:inline}
   header.top .wrap{justify-content:space-between}
   .s-label{grid-column:1/13;padding:0 0 14px}
   .s-body{grid-column:1/13}
-  .panel,.talk,.refs,dl.svc{grid-template-columns:1fr}
+  .panel,.talk,.refs,dl.svc,.val article{grid-template-columns:1fr}
+  .val article{gap:10px}
   ol.steps{grid-template-columns:1fr 1fr}
   .quote{grid-template-columns:1fr 150px;gap:20px}.quote img{width:150px}
   .team .addr{margin-left:0}
@@ -279,11 +335,16 @@ br.m{display:none}
   .lead{font-size:18px}
   .s h2{font-size:28px}
   .hdr-r .tel{display:none}
-  .prot td.h,.prot th.h{display:none}
-  .prot td.t{display:table-cell}
-  .prot table{font-size:13px}
-  .prot td,.prot th{padding-left:8px!important;padding-right:8px!important}
-  .prot td,.prot th{padding-left:10px;padding-right:10px}
+  .win{height:auto}
+  .win-in{grid-template-columns:1fr}
+  .side{display:none}
+  .sites{grid-template-columns:1fr}
+  .site:nth-child(1),.site:nth-child(3){display:none}
+  .win-bar .sub,.win-bar .st{display:none}
+  .tk-r{grid-template-columns:44px 1fr 64px}
+  .tk-r .who{display:none}
+  .fl-msg{position:relative;right:auto;top:auto;width:auto;margin:-30px 12px 0 24px}
+  .fl-team{margin:14px 0 0;width:auto}
   .team{gap:18px;margin-top:40px}
   .team figure{width:100%}
   ol.steps{grid-template-columns:1fr}
@@ -336,42 +397,56 @@ br.m{display:none}
       </div>
     </div>
 
-    <figure class="prot" id="prot" aria-label="Beispiel aus unserer Überwachung">
-      <div class="prot-head"><b>Überwachung, Reha-Kette mit drei Standorten</b><span>Stand <time id="stand">02:42</time></span></div>
-      <table>
-        <thead><tr><th>Standort</th><th class="h">Gerät</th><th>Prüfung</th><th>Ergebnis</th><th class="t">geprüft</th></tr></thead>
-        <tbody>
-          <tr><td>Mitte</td><td class="h">MIT-FW01</td><td>Firewall</td><td class="r">OK</td><td class="t" data-f="09:13">02:41</td></tr>
-          <tr><td>Mitte</td><td class="h">MIT-KONN01</td><td>TI-Konnektor</td><td class="r">OK, VPN aktiv</td><td class="t" data-f="09:13">02:41</td></tr>
-          <tr><td>Potsdam</td><td class="h">POT-NAS01</td><td>Sicherung</td><td class="r warn" id="potres">abgebrochen</td><td class="t" data-f="09:10">02:41</td></tr>
-          <tr><td>Potsdam</td><td class="h">POT-KONN01</td><td>TI-Konnektor</td><td class="r">OK, VPN aktiv</td><td class="t" data-f="09:12">02:40</td></tr>
-          <tr><td>Spandau</td><td class="h">SPA-SW01</td><td>Netzwerk</td><td class="r">OK</td><td class="t" data-f="09:12">02:40</td></tr>
-          <tr><td>Spandau</td><td class="h">SPA-AP03</td><td>WLAN Therapie</td><td class="r">OK</td><td class="t" data-f="09:11">02:39</td></tr>
-        </tbody>
-      </table>
-      <p class="loghead">Verlauf zu Ticket 24117</p>
-      <ol id="log">
-        <li data-t="02:42"><time>02:41</time><span>Sicherung auf POT-NAS01 abgebrochen. Sicherung vom Vortag vorhanden, daher Priorität normal, kein Nachtalarm.</span></li>
-        <li data-t="08:04" class="wait"><time>08:04</time><span>Thomas Stephan übernimmt.</span></li>
-        <li data-t="08:31" class="wait"><time>08:31</time><span>Ursache: Sicherungsziel voll. Ältere Stände ausgelagert.</span></li>
-        <li data-t="09:10" class="wait"><time>09:10</time><span>Sicherung nachgeholt, Rücksicherung stichprobenweise geprüft.</span></li>
-        <li data-t="09:14" class="wait"><time>09:14</time><span>Standortleitung Potsdam per E-Mail informiert. Ticket geschlossen.</span></li>
-      </ol>
-      <figcaption>Beispiel. Was wir überwachen, legen wir mit Ihnen fest.</figcaption>
+    <figure class="stage" id="stage" aria-label="Beispielansicht unserer Überwachung für eine Reha-Kette mit drei Standorten">
+      <div class="win" aria-hidden="true">
+        <div class="win-bar"><i></i><i></i><i></i><b>Überwachung</b><span class="sub">Reha-Kette, 3 Standorte</span><span class="st">Stand <span id="st">09:10</span></span></div>
+        <div class="win-in">
+          <div class="side">
+            <span class="on"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Übersicht</span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s5-4.3 5-8A5 5 0 0 0 3 6c0 3.7 5 8 5 8z"/><circle cx="8" cy="6" r="1.7"/></svg>Standorte</span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12v6H2z"/><path d="M5 5v6M11 5v6"/></svg>Tickets</span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>Geräte</span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h6l3 3v9H4z"/><path d="M6 8h5M6 11h5"/></svg>Berichte</span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><path d="M1.5 14c.5-2.5 2.3-4 4.5-4s4 1.5 4.5 4"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.6c1.9.1 3.2 1.5 3.6 3.6"/></svg>Ihr Team</span>
+          </div>
+          <div class="main">
+            <div class="main-h"><b>Übersicht</b><span class="okpill warn" id="pill">1 Hinweis</span></div>
+            <div class="sites">
+              <div class="site"><div class="site-h"><b>Berlin-Mitte</b><span>31 Geräte</span></div><div class="up"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Sicherung 02:14<em>ok</em></p></div>
+              <div class="site"><div class="site-h"><b>Potsdam</b><span>18 Geräte</span></div><div class="up"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i></div><p><span>Sicherung <span id="potb">abgebrochen</span></span><em id="pote">02:41</em></p></div>
+              <div class="site"><div class="site-h"><b>Spandau</b><span>22 Geräte</span></div><div class="up"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Sicherung 02:09<em>ok</em></p></div>
+            </div>
+            <div class="tk">
+              <div class="tk-h">Tickets<span>letzte 7 Tage</span></div>
+              <div class="tk-r"><code>24117</code><span>Sicherung Potsdam abgebrochen</span><span class="who"><img src="../img/thomas-stephan.jpg" alt="">T. Stephan</span><span class="tag work" id="tk1">in Arbeit</span></div>
+              <div class="tk-r"><code>24112</code><span>Drucker Empfang Spandau</span><span class="who"><img src="../img/martin-schleer.jpg" alt="">M. Schleer</span><span class="tag done">erledigt</span></div>
+              <div class="tk-r"><code>24098</code><span>Neuer Arbeitsplatz Therapie Mitte</span><span class="who"><img src="../img/martin-schleer.jpg" alt="">M. Schleer</span><span class="tag done">erledigt</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fl fl-msg" id="msg" aria-hidden="true">
+        <div class="msg-h"><img src="../img/thomas-stephan.jpg" alt=""><b>Thomas Stephan</b><time id="mt">09:14</time></div>
+        <div class="dots"><i></i><i></i><i></i></div>
+        <p class="msg-t">Die Sicherung in Potsdam ist nachgeholt und geprüft. Das Sicherungsziel war voll, ich habe Platz geschaffen. Ihre Standortleitung weiß Bescheid.</p>
+      </div>
+      <div class="fl fl-team">
+        <h3>Ihr Team</h3>
+        <ul>
+          <li><img src="../img/martin-schleer.jpg" alt=""><div><b>Martin Schleer</b><span>Reha, Therapie und Pflege</span></div></li>
+          <li><img src="../img/thomas-stephan.jpg" alt=""><div><b>Thomas Stephan</b><span>Praxen und MVZ</span></div></li>
+          <li><img src="../img/marcus-schilling.jpg" alt=""><div><b>Marcus Schilling</b><span>Kanzleien und Datenschutz</span></div></li>
+        </ul>
+      </div>
+      <figcaption>Beispielansicht. Was wir überwachen, legen wir mit Ihnen fest.</figcaption>
     </figure>
 
-    <div class="team" aria-label="Ansprechpartner">
-      <figure><img src="../img/sebastian-brauns.jpg" alt="" width="64" height="64"><figcaption><b>Sebastian Brauns</b>Geschäftsführer, neue Kunden</figcaption></figure>
-      <figure><img src="../img/martin-schleer.jpg" alt="" width="64" height="64"><figcaption><b>Martin Schleer</b>Projektleiter Reha und Therapie</figcaption></figure>
-      <figure><img src="../img/thomas-stephan.jpg" alt="" width="64" height="64"><figcaption><b>Thomas Stephan</b>IT-Systemelektroniker, Praxen</figcaption></figure>
-      <p class="addr">Seit 1995 in Berlin, heute in der Gustav-Adolf-Straße in Weißensee.</p>
-    </div>
   </div>
 </section>
 
 <section class="s" id="branchen" aria-labelledby="h-branchen">
   <div class="wrap s-grid">
-    <p class="s-label">Branchen<span>Martin Schleer für Reha und Pflege, Thomas Stephan für Praxen, Marcus Schilling für Kanzleien</span></p>
+    <p class="s-label">Branchen<span>Für jede Branche gibt es bei uns feste Fachleute. Sie haben einen persönlichen Ansprechpartner, der Ihre Software und Ihre Abläufe kennt.</span></p>
     <div class="s-body">
       <h2 id="h-branchen">Was wir in Ihrer Branche übernehmen</h2>
       <div class="tabs" role="tablist" aria-label="Branchen">
@@ -436,20 +511,15 @@ br.m{display:none}
   <div class="wrap s-grid">
     <p class="s-label">Leistungen<span>Stand Dezember 2026</span></p>
     <div class="s-body">
-      <h2 id="h-leistungen">Alles, was an Ihren Standorten Strom braucht und im Netz hängt</h2>
-      <dl class="svc">
-        <div><dt>Überwachung und Support</dt><dd>Wir überwachen rund um die Uhr und bearbeiten werktags von 8 bis 18 Uhr. Für Vertragskunden gibt es außerhalb dieser Zeiten eine Notfall-Hotline.</dd></div>
-        <div><dt>Netzwerk und Firewall</dt><dd>Firewalls, getrennte Netzsegmente, VPN zwischen den Standorten und verwaltetes WLAN, auch für Gäste.</dd></div>
-        <div><dt>Fachsoftware und Schnittstellen</dt><dd>Krankenhaus-, Heim- und Praxisverwaltung, Therapie- und Terminsoftware. Wir verbinden die Systeme miteinander und mit der Medizintechnik.</dd></div>
-        <div><dt>Gebäudetechnik</dt><dd>Pflegeruf, Zutrittskontrolle und Videoanlagen, eingebunden in Ihr Netz und mit überwacht.</dd></div>
-        <div><dt>Server und Virtualisierung</dt><dd>Hyper-V, Proxmox und Citrix, bei Ihnen vor Ort oder in Rechenzentren in Deutschland.</dd></div>
-        <div><dt>Sicherheit</dt><dd>Endpunktschutz, Mehrfaktor-Anmeldung, Schwachstellenscans nach NIS-2 und verschlüsselte Sicherung mit getesteter Wiederherstellung.</dd></div>
-        <div><dt>Telefonie</dt><dd>Cloud-Telefonie oder DECT-Anlagen, eingerichtet und betreut von uns.</dd></div>
-        <div><dt>Telematikinfrastruktur</dt><dd>Konnektor oder TI-Gateway, Kartenterminals, eHBA, SMC-B und KIM.</dd></div>
-        <div><dt>Neue und übernommene Standorte</dt><dd>Planung von Technikraum und Verkabelung, Inbetriebnahme, Umzug übernommener Standorte in Ihr Netz.</dd></div>
-        <div><dt>IT-Planung</dt><dd>Auf Wunsch übernehmen wir die IT-Leitung auf Zeit: Budget, Erneuerungsplan, Gespräche mit Herstellern.</dd></div>
-      </dl>
-      <p class="svc-note">Mit diesen Programmen arbeiten wir regelmäßig: Vivendi, MD-Pflege, Meditec, VivoInform, Connext, MedicalOffice, Doctolib, dazu die gängigen TI-Konnektoren.</p>
+      <h2 id="h-leistungen">Was sich für Sie ändert</h2>
+      <div class="val">
+        <article><h3>Störungen sind behoben, bevor der Betrieb losgeht</h3><div><p>Wir überwachen Ihre Standorte rund um die Uhr. Was nachts ausfällt, sehen wir am Morgen als Erstes, und meist ist es erledigt, bevor Ihr Team anruft.</p><p class="inc">Dazu gehören Überwachung, Firewall und VPN, WLAN für Team und Gäste, Server mit Hyper-V, Proxmox oder Citrix sowie Telefonie.</p></div></article>
+        <article><h3>Neue Standorte öffnen pünktlich</h3><div><p>Bei Neubau, Umzug oder Zukauf planen wir die Technik von Anfang an mit, sprechen mit Elektriker und Provider und bringen übernommene Standorte auf Ihren Standard.</p><p class="inc">Dazu gehören Planung von Technikraum, Verkabelung und WLAN, Inbetriebnahme und die Übernahme nach einem Zukauf.</p></div></article>
+        <article><h3>Ihre Systeme arbeiten zusammen</h3><div><p>Sie müssen nicht zwischen Hersteller-Hotlines vermitteln. Wir verbinden Fachsoftware, Medizintechnik und Gebäudetechnik und klären Störungen direkt mit den Herstellern.</p><p class="inc">Dazu gehören Krankenhaus-, Heim- und Praxisverwaltung, Befundmonitore und Diagnostik, Pflegeruf, Zutritt, Video und die Telematikinfrastruktur.</p></div></article>
+        <article><h3>Für Prüfungen liegen die Nachweise bereit</h3><div><p>Ob Datenschutzbehörde, Versicherer oder NIS-2: Sie bekommen dokumentiert, wie Ihre Systeme geschützt sind und dass die Wiederherstellung funktioniert.</p><p class="inc">Dazu gehören Endpunktschutz, Mehrfaktor-Anmeldung, Schwachstellenscans nach NIS-2 und Sicherungen mit regelmäßig getesteter Wiederherstellung.</p></div></article>
+        <article><h3>Die Kosten sind planbar</h3><div><p>Sie zahlen eine Monatspauschale pro Arbeitsplatz und kennen den Erneuerungsbedarf der nächsten Jahre. Neue Hardware kaufen Sie oder zahlen sie in Monatsraten.</p><p class="inc">Auf Wunsch übernehmen wir die IT-Leitung auf Zeit, mit Budget, Erneuerungsplan und Gesprächen mit Herstellern.</p></div></article>
+      </div>
+      <p class="svc-note">Programme, mit denen wir regelmäßig arbeiten: Vivendi, MD-Pflege, Meditec, VivoInform, Connext, MedicalOffice, Doctolib und die gängigen TI-Konnektoren.</p>
     </div>
   </div>
 </section>
@@ -471,11 +541,11 @@ br.m{display:none}
 
 <section class="s" id="vertraulichkeit" aria-labelledby="h-vertr">
   <div class="wrap s-grid">
-    <p class="s-label">Vertraulichkeit<span>§&nbsp;203 StGB<br>Art.&nbsp;28 DSGVO<br>§&nbsp;43e BRAO<br>§&nbsp;26a BNotO<br>ISO/IEC 27001</span></p>
+    <p class="s-label">Vertraulichkeit<span>Musterverträge und Zertifikat schicken wir Ihnen gern vor dem ersten Gespräch.</span></p>
     <div class="s-body">
-      <h2 class="big" id="h-vertr">Wer Ihre IT betreut, sieht Ihre Akten.</h2>
+      <h2 class="big" id="h-vertr">Vertraulichkeit, schriftlich geregelt</h2>
       <div class="quote">
-        <blockquote>„Deshalb regeln wir schriftlich, wer worauf zugreifen darf, und zwar bevor wir den ersten Rechner anfassen.“<cite>Marcus Schilling, Gründer, IT-Sachverständiger und externer Datenschutzbeauftragter</cite></blockquote>
+        <blockquote>„Unsere Leute sehen Patientenakten, Mandantenpost und Urkunden. Darum steht im Vertrag, wer worauf zugreifen darf, bevor bei Ihnen jemand den ersten Rechner anfasst.“<cite>Marcus Schilling, Gründer, IT-Sachverständiger und externer Datenschutzbeauftragter</cite></blockquote>
         <div class="qimg"><img src="../img/marcus-schilling-cut.webp" alt="Marcus Schilling" width="549" height="604"></div>
       </div>
       <table class="spec">
@@ -626,25 +696,22 @@ br.m{display:none}
   var fa=document.getElementById('f-anliegen');
   document.querySelectorAll('[data-anliegen]').forEach(function(a){a.addEventListener('click',function(){fa.value=a.dataset.anliegen;});});
 
-  // Protokoll: läuft einmal durch, sobald es sichtbar ist. Prüfzeiten laufen mit.
-  var items=[].slice.call(document.querySelectorAll('#log li.wait')),stand=document.getElementById('stand'),
-      res=document.getElementById('potres'),ts=[].slice.call(document.querySelectorAll('.prot td.t')),off=[1,1,1,2,2,3];
-  function hm(t,d){var p=t.split(':'),m=+p[0]*60+(+p[1])-d;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
-  function at(t){stand.textContent=t;ts.forEach(function(c,k){c.textContent=hm(t,off[k]);});}
-  function fixPot(){res.textContent='nachgeholt';res.className='r fixed';}
-  at('02:42');
-  if(reduceM||!('IntersectionObserver' in window)){items.forEach(function(li){li.classList.remove('wait');});fixPot();at('09:14');return;}
-  var io=new IntersectionObserver(function(es){
-    if(!es[0].isIntersecting)return; io.disconnect();
-    items.forEach(function(li,i){
-      setTimeout(function(){
-        li.classList.remove('wait');li.classList.add('in');at(li.dataset.t);
-        if(li.dataset.t==='08:04'){res.textContent='in Arbeit';res.className='r work';}
-        if(li.dataset.t==='09:10')fixPot();
-      },2500+i*1150);
-    });
-  },{threshold:.5});
-  io.observe(document.getElementById('prot'));
+  // Beispielansicht: einmal ablaufen lassen
+  var pill=document.getElementById('pill'),st=document.getElementById('st'),msg=document.getElementById('msg'),
+      potb=document.getElementById('potb'),pote=document.getElementById('pote'),tk1=document.getElementById('tk1'),
+      lastBar=document.querySelector('.site:nth-child(2) .up i:last-child');
+  function done(){pill.className='okpill';pill.textContent='Alle Standorte in Ordnung';potb.textContent='nachgeholt';pote.textContent='09:10';
+    tk1.className='tag done';tk1.textContent='erledigt';lastBar.className='';st.textContent='09:14';msg.classList.remove('typing');}
+  if(reduceM||!('IntersectionObserver' in window)){done();}
+  else{
+    msg.classList.add('typing');
+    var io=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting)return; io.disconnect();
+      setTimeout(function(){st.textContent='09:12';},1600);
+      setTimeout(done,3400);
+    },{threshold:.4});
+    io.observe(document.getElementById('stage'));
+  }
 })();
 </script>
 </body>
