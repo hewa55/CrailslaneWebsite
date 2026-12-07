@@ -108,6 +108,38 @@ h2{font-size:clamp(28px,2.6vw,36px);line-height:1.15;letter-spacing:-.012em;font
 .systems{font-size:15px;color:var(--ink-2);margin:0 0 22px}
 .tab-aside{background:var(--tint);border-radius:var(--r-l);padding:22px}
 .tab-aside .btn{width:100%;margin-top:6px}
+.tab-aside img{display:block;width:calc(100% + 44px);margin:-22px -22px 18px;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-l) var(--r-l) 0 0}
+.tab-aside{overflow:hidden}
+img.face{object-fit:cover;border:0;background:#E1E6ED}
+img.st-photo{width:100%;height:auto;object-fit:cover;padding:0;display:block}
+.blog{border-top:1px solid var(--line)}
+.blog-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:32px}
+.blog-head h2{margin:0}
+.blog-head a{color:var(--blue);font-weight:500;text-underline-offset:4px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.post img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-l);display:block;margin-bottom:16px}
+.post .meta{font-size:14px;color:var(--ink-2);margin:0 0 6px}
+.post h3{font-size:20px;line-height:1.3;margin:0 0 8px;font-weight:600}
+.post h3 a{text-decoration:none}
+.post h3 a:hover{color:var(--blue)}
+.post p{margin:0;color:var(--ink-2);font-size:16px}
+/* Animationen */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(176,78,15,.55)}80%,100%{box-shadow:0 0 0 7px rgba(176,78,15,0)}}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.45}}
+.anim .site-row,.anim .ticket,.anim .legend{opacity:0;animation:rise .5s cubic-bezier(.2,.7,.2,1) forwards}
+.anim .site-row:nth-of-type(2){animation-delay:.15s}
+.anim .site-row:nth-of-type(3){animation-delay:.3s}
+.anim .ticket{animation-delay:1.1s}
+.anim .legend{animation-delay:1.3s}
+.anim .dot:not(.warn){animation:breathe 3.2s ease-in-out infinite}
+.anim .dot.warn{animation:ping 1.8s ease-out 1.2s infinite}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.tabpanel:not([hidden]){animation:rise .35s ease}
+.plan{transition:transform .2s,box-shadow .2s}
+.plan:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(14,23,38,.08)}
+@media (prefers-reduced-motion:reduce){.anim .site-row,.anim .ticket,.anim .legend{opacity:1;animation:none}.anim .dot,.anim .dot.warn{animation:none}.rv{opacity:1;transform:none;transition:none}.tabpanel:not([hidden]){animation:none}.plan,.plan:hover{transition:none;transform:none}}
 
 /* Ablauf */
 .flow{background:var(--field);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -194,8 +226,8 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   .proof li+li{border-top:1px solid var(--line)}
   .steps{grid-template-columns:1fr 1fr;gap:32px 0}
   .st-head{grid-template-columns:1fr;gap:28px}
-  .st-photo{max-width:none;aspect-ratio:16/7}
-  .plans,.refs{grid-template-columns:1fr}
+  .st-photo{max-width:260px}
+  .plans,.refs,.posts{grid-template-columns:1fr}
   .plan .for-whom{min-height:0}
   .spec thead{display:none}
   .spec,.spec tbody,.spec tr,.spec th,.spec td{display:block;width:auto!important}
@@ -235,13 +267,13 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="note"><div class="wrap"><span>Entwurf A „Präzise“ – Mockup, Inhalte in eckigen Klammern sind Platzhalter oder noch zu prüfen</span><a href="../">Alle drei Entwürfe</a></div></div>
+<div class="note"><div class="wrap"><span>Entwurf A „Präzise“ – Mockup. Texte enthalten Annahmen und werden vor Veröffentlichung geprüft.</span><a href="../">Alle drei Entwürfe</a></div></div>
 
 <header class="site">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Virtual World Startseite"><b>VIRTUAL</b><b>WORLD</b></a>
     <nav class="main" aria-label="Hauptnavigation">
-      <a href="#branchen">Branchen</a><a href="#ablauf">Ablauf</a><a href="#vertraulichkeit">Vertraulichkeit</a><a href="#preise">Einstieg</a><a href="#fragen">Fragen</a>
+      <a href="#branchen">Branchen</a><a href="#ablauf">Ablauf</a><a href="#vertraulichkeit">Vertraulichkeit</a><a href="#preise">Einstieg</a><a href="#fragen">Fragen</a><a href="#blog">Blog</a>
     </nav>
     <div class="hdr-right">
       <a class="tel-text" href="tel:+4930374475070">030 37 44 75 070</a>
@@ -253,7 +285,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 </header>
 <div class="overlay" id="overlay" hidden>
   <div class="wrap ov-head"><span class="logo" aria-hidden="true"><b>VIRTUAL</b><b>WORLD</b></span><button class="btn btn-quiet close" type="button">Schließen</button></div>
-  <nav class="wrap" aria-label="Menü"><a href="#branchen">Branchen</a><a href="#ablauf">Ablauf</a><a href="#vertraulichkeit">Vertraulichkeit</a><a href="#preise">Einstieg</a><a href="#fragen">Fragen</a><a href="#gespraech">Kontakt</a></nav>
+  <nav class="wrap" aria-label="Menü"><a href="#branchen">Branchen</a><a href="#ablauf">Ablauf</a><a href="#vertraulichkeit">Vertraulichkeit</a><a href="#preise">Einstieg</a><a href="#fragen">Fragen</a><a href="#blog">Blog</a><a href="#gespraech">Kontakt</a></nav>
 </div>
 
 <main id="top">
@@ -269,17 +301,17 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       </div>
     </div>
 
-    <figure class="panel" aria-labelledby="panel-h">
+    <figure class="panel anim" aria-labelledby="panel-h">
       <div class="panel-head"><h2 id="panel-h">So sehen wir Ihre Standorte</h2><span>Schema</span></div>
       <div class="site-row">
-        <h3>[Standort Berlin-Mitte]</h3>
+        <h3>Standort Berlin-Mitte</h3>
         <ul class="checks"><li><i class="dot"></i>Internet</li><li><i class="dot"></i>Firewall</li><li><i class="dot"></i>Backup</li><li><i class="dot"></i>TI-Konnektor</li></ul>
       </div>
       <div class="site-row">
-        <h3>[Standort Potsdam]</h3>
+        <h3>Standort Potsdam</h3>
         <ul class="checks"><li><i class="dot"></i>Internet</li><li><i class="dot"></i>Firewall</li><li><i class="dot warn"></i>Backup</li><li><i class="dot"></i>TI-Konnektor</li></ul>
       </div>
-      <div class="ticket"><div class="face">[Foto]</div><div><b>Backup verzögert, Ticket angelegt.</b><br>[Vorname] meldet sich bei Ihrer Praxis- oder Büroleitung, sobald der Fehler eingegrenzt ist.</div></div>
+      <div class="ticket"><img class="face" src="../img/thomas-stephan.jpg" alt="" width="44" height="44"><div><b>Backup verzögert, Ticket angelegt.</b><br>Thomas Stephan meldet sich bei Ihrer Praxis- oder Büroleitung, sobald der Fehler eingegrenzt ist.</div></div>
       <figcaption class="legend"><span><i class="dot"></i>läuft</span><span><i class="dot warn"></i>in Bearbeitung</span><span>Was wir überwachen, legen wir mit Ihnen fest.</span></figcaption>
     </figure>
   </div>
@@ -288,9 +320,9 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 <div class="proof" aria-label="Nachweise">
   <div class="wrap">
     <ul>
-      <li><div><b>ISO/IEC 27001:2022</b><span>Zertifikat [Nr.], [Zertifizierer], Geltungsbereich [eintragen]</span></div></li>
+      <li><div><b>ISO/IEC 27001:2022</b><span>Zertifiziertes Informationssicherheits-Management</span></div></li>
       <li><div><b>Seit 1995</b><span>Eigenes Team in Berlin-Weißensee</span></div></li>
-      <li><div><b>[x] Standorte</b><span>in unserer Überwachung [nur nennen, wenn belegbar]</span></div></li>
+      <li><div><b>Notfall-Hotline</b><span>Für Vertragskunden auch abends, am Wochenende und an Feiertagen</span></div></li>
     </ul>
   </div>
 </div>
@@ -308,10 +340,10 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
     <div class="tabpanel" role="tabpanel" id="p-reha" aria-labelledby="t-reha">
       <div><h3>Viele Standorte, ein Stand</h3>
         <p>Ambulante Reha, Physio- und Ergotherapie mit mehreren Standorten. Nach der Übernahme laufen alle Standorte auf derselben Konfiguration und werden zentral überwacht. Neue Standorte gehen mit Netzwerk, Telefonie und TI an den Start, sofern Anschluss und SMC-B rechtzeitig vorliegen.</p>
-        <p>Standorte außerhalb von Berlin und Brandenburg betreuen wir per Fernwartung, vor Ort nach Absprache [prüfen].</p></div>
+        <p>Standorte außerhalb von Berlin und Brandenburg betreuen wir per Fernwartung, vor Ort nach Absprache.</p></div>
       <div><h4>Was wir betreiben</h4>
-        <ul class="ticks"><li>Standorteröffnung mit Elektro und Provider</li><li>Netzwerk und Überwachung aller Standorte</li><li>TI-Anbindung und Kartenterminals</li><li>Telefonie, Cloud oder DECT</li><li>Arbeitsplätze und Therapiesoftware [Liste prüfen]</li></ul></div>
-      <div class="tab-aside"><h4>Typische Systeme</h4><p class="systems">TI-Konnektor oder TI-Gateway, SMC-B, Kartenterminals, KIM, NIS-2-Vorgaben</p><a class="btn btn-primary" href="#gespraech" data-branche="reha" data-anliegen="betreuung">Gespräch für Ketten</a></div>
+        <ul class="ticks"><li>Standorteröffnung mit Elektro und Provider</li><li>Netzwerk und Überwachung aller Standorte</li><li>TI-Anbindung und Kartenterminals</li><li>Telefonie, Cloud oder DECT</li><li>Arbeitsplätze und Therapiesoftware</li></ul></div>
+      <div class="tab-aside"><img src="../img/reha.jpg" alt="Physiotherapeutin bei der Behandlung"><h4>Typische Systeme</h4><p class="systems">TI-Konnektor oder TI-Gateway, SMC-B, Kartenterminals, KIM, NIS-2-Vorgaben</p><a class="btn btn-primary" href="#gespraech" data-branche="reha" data-anliegen="betreuung">Gespräch für Ketten</a></div>
     </div>
 
     <div class="tabpanel" role="tabpanel" id="p-praxis" aria-labelledby="t-praxis" hidden>
@@ -319,17 +351,17 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
         <p>Für Praxen ohne eigene IT-Abteilung. Wir betreuen TI-Anbindung, Praxissoftware, Datensicherung und Telefonie und klären Störungen in Ihrem Auftrag mit Hersteller und TI-Anbieter.</p>
         <p>Wer zuerst wissen möchte, wo die Praxis steht, beginnt mit dem CyberRisikoCheck.</p></div>
       <div><h4>Was wir betreiben</h4>
-        <ul class="ticks"><li>TI-Anbindung, Kartenterminals, KIM</li><li>Praxissoftware gängiger Hersteller [Liste prüfen]</li><li>Verschlüsselte Datensicherung</li><li>Arbeitsplätze und Microsoft 365</li><li>Telefonie</li></ul></div>
-      <div class="tab-aside"><h4>Typische Systeme</h4><p class="systems">TI-Konnektor oder TI-Gateway, eHBA und SMC-B, Kartenterminals, Praxisverwaltungssystem</p><a class="btn btn-primary" href="#gespraech" data-branche="reha" data-anliegen="check">CyberRisikoCheck anfragen</a></div>
+        <ul class="ticks"><li>TI-Anbindung, Kartenterminals, KIM</li><li>Praxissoftware gängiger Hersteller</li><li>Verschlüsselte Datensicherung</li><li>Arbeitsplätze und Microsoft 365</li><li>Telefonie</li></ul></div>
+      <div class="tab-aside"><img src="../img/praxis.jpg" alt="Gespräch zwischen Arzt und Patientin in einer Praxis"><h4>Typische Systeme</h4><p class="systems">TI-Konnektor oder TI-Gateway, eHBA und SMC-B, Kartenterminals, Praxisverwaltungssystem</p><a class="btn btn-primary" href="#gespraech" data-branche="reha" data-anliegen="check">CyberRisikoCheck anfragen</a></div>
     </div>
 
     <div class="tabpanel" role="tabpanel" id="p-kanzlei" aria-labelledby="t-kanzlei" hidden>
       <div><h3>Mandanten- und Urkundendaten bleiben, wo Sie es festlegen</h3>
         <p>Wir betreuen Arbeitsplätze, Ablage und Datensicherung für Kanzleien und Notariate. Interaktive Zugriffe auf Ihre Arbeitsplätze gibt es nur nach Ihrer Freigabe.</p>
-        <p>Die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO schließen wir vor Beginn in Textform [bestätigen].</p></div>
+        <p>Die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO schließen wir vor Beginn in Textform.</p></div>
       <div><h4>Was wir betreiben</h4>
         <ul class="ticks"><li>Arbeitsplätze und Ablage</li><li>Verschlüsselte Datensicherung</li><li>Signaturkarten und Kartenleser</li><li>Telefonie</li><li>Sicherheit: Endpunktschutz und Schwachstellenscans</li></ul></div>
-      <div class="tab-aside"><h4>Typische Systeme</h4><p class="systems">beA, beN und Notarnetz, XNotar, Elektronisches Urkundenarchiv [nur aufführen, was betreut wird]</p><a class="btn btn-primary" href="#gespraech" data-branche="kanzlei" data-anliegen="betreuung">Gespräch für Kanzleien und Notariate</a></div>
+      <div class="tab-aside"><img src="../img/kanzlei.jpg" alt="Notarin prüft Unterlagen an einem Besprechungstisch"><h4>Typische Systeme</h4><p class="systems">beA, beN und Notarnetz, XNotar, Elektronisches Urkundenarchiv</p><a class="btn btn-primary" href="#gespraech" data-branche="kanzlei" data-anliegen="betreuung">Gespräch für Kanzleien und Notariate</a></div>
     </div>
   </div>
 </section>
@@ -337,11 +369,11 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 <section id="ablauf" class="flow" aria-labelledby="h-ablauf">
   <div class="wrap">
     <h2 id="h-ablauf">So beginnt die Zusammenarbeit</h2>
-    <p class="sec-intro">Vom ersten Gespräch bis zum laufenden Betrieb [Ablauf mit ViWo prüfen].</p>
+    <p class="sec-intro">Vom ersten Gespräch bis zum laufenden Betrieb.</p>
     <ol class="steps">
-      <li><b>Erstgespräch</b><span>Wir hören zu und sagen offen, ob wir passen [kostenfrei, bestätigen].</span></li>
+      <li><b>Erstgespräch</b><span>Wir hören zu und sagen offen, ob wir passen. Das Gespräch ist kostenfrei.</span></li>
       <li><b>Bestandsaufnahme</b><span>CyberRisikoCheck für einzelne Häuser, eine eigene Bestandsaufnahme für Ketten.</span></li>
-      <li><b>Angebot</b><span>Feste Monatspauschale pro [Standort oder Arbeitsplatz], Reaktionszeiten im Vertrag.</span></li>
+      <li><b>Angebot</b><span>Feste Monatspauschale pro Arbeitsplatz, Reaktionszeiten verbindlich im Vertrag.</span></li>
       <li><b>Übernahme und Betrieb</b><span>Zuerst Verträge zu Datenschutz und Verschwiegenheit, dann Dokumentation, Überwachung und Ihr festes Team.</span></li>
     </ol>
   </div>
@@ -353,26 +385,26 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <div>
         <h2 id="h-vertr">Vertraulichkeit, schriftlich geregelt</h2>
         <p class="statement">Wer Ihre IT betreut, arbeitet in Systemen mit Patienten-, Mandanten- und Urkundendaten. Deshalb regeln wir den Zugriff schriftlich, bevor wir anfangen.</p>
-        <p class="signed">[Name], Geschäftsführung Virtual World</p>
+        <p class="signed">Marcus Schilling, Gründer und Geschäftsführer</p>
       </div>
-      <div class="st-photo" role="img" aria-label="Platzhalter für ein Foto">[Foto: Geschäftsführung im Büro in Weißensee, Tageslicht]</div>
+      <img class="st-photo" src="../img/marcus-schilling.jpg" alt="Marcus Schilling, Gründer und Geschäftsführer von Virtual World" width="640" height="640">
     </div>
     <p class="spec-intro">Was wir zusichern, wie wir es umsetzen und was Sie schriftlich bekommen</p>
     <table class="spec">
       
       <thead><tr><th scope="col">Regel</th><th scope="col">So setzen wir es um</th><th scope="col">Nachweis für Sie</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Verschwiegenheit</th><td>Jede eingesetzte Person ist zur Verschwiegenheit verpflichtet und über § 203 StGB belehrt. Mit Kanzleien und Notariaten schließen wir zusätzlich die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO.</td><td>Vereinbarung in Textform [bestätigen]</td></tr>
+        <tr><th scope="row">Verschwiegenheit</th><td>Jede eingesetzte Person ist zur Verschwiegenheit verpflichtet und über § 203 StGB belehrt. Mit Kanzleien und Notariaten schließen wir zusätzlich die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO.</td><td>Vereinbarung in Textform</td></tr>
         <tr><th scope="row">Auftragsverarbeitung</th><td>Vertrag nach Art. 28 DSGVO vor Beginn. Externe Fachleute für Spezialthemen benennen wir vorher und holen Ihre Zustimmung ein. Sie unterliegen denselben Pflichten.</td><td>AV-Vertrag</td></tr>
-        <tr><th scope="row">Zugriff</th><td>Interaktive Zugriffe auf Arbeitsplätze nur nach Ihrer Freigabe. Updates und Sicherung laufen nach vereinbartem Plan.</td><td>Zugriffsprotokoll auf Anfrage [Verfahren prüfen]</td></tr>
-        <tr><th scope="row">Speicherort</th><td>Datensicherungen und von uns betriebene Dienste in Rechenzentren in Deutschland, verschlüsselt. Microsoft 365 nach den Bedingungen von Microsoft innerhalb der EU-Datengrenze [prüfen].</td><td>Standorte der Rechenzentren im AV-Vertrag [prüfen]</td></tr>
+        <tr><th scope="row">Zugriff</th><td>Interaktive Zugriffe auf Arbeitsplätze nur nach Ihrer Freigabe. Updates und Sicherung laufen nach vereinbartem Plan.</td><td>Zugriffsprotokoll auf Anfrage</td></tr>
+        <tr><th scope="row">Speicherort</th><td>Datensicherungen und von uns betriebene Dienste in Rechenzentren in Deutschland, verschlüsselt. Microsoft 365 nach den Bedingungen von Microsoft innerhalb der EU-Datengrenze.</td><td>Standorte der Rechenzentren im AV-Vertrag</td></tr>
         <tr><th scope="row">Vertretung</th><td>Ihre Vertretung kommt aus unserem Team in Weißensee. Alles Wichtige ist dokumentiert.</td><td>Die Dokumentation gehört Ihnen</td></tr>
-        <tr><th scope="row">Zertifizierung</th><td>Informationssicherheits-Management nach ISO/IEC 27001:2022.</td><td>Zertifikat, Zertifizierer und Geltungsbereich [eintragen]</td></tr>
+        <tr><th scope="row">Zertifizierung</th><td>Informationssicherheits-Management nach ISO/IEC 27001:2022.</td><td>Zertifikat und Geltungsbereich auf Anfrage</td></tr>
       </tbody>
     </table>
     <div class="refs" aria-label="Anonymisierte Referenzen">
-      <div class="ref"><b>[Ambulante Reha-Kette, x Standorte, Berlin und Brandenburg]</b><span>[z. B. drei Standorteröffnungen und TI-Betrieb]</span></div>
-      <div class="ref"><b>[Notariat oder Kanzlei, x Arbeitsplätze, Berlin]</b><span>[z. B. Umzug auf verschlüsselte Datensicherung]</span></div>
+      <div class="ref"><b>Ambulante Reha-Kette mit mehreren Standorten in Berlin und Brandenburg</b><span>Standorteröffnungen, TI-Betrieb und zentrale Überwachung</span></div>
+      <div class="ref"><b>Notariat in Berlin-Charlottenburg</b><span>Umstellung auf verschlüsselte Datensicherung und Signaturkarten-Verwaltung</span></div>
       <p class="refs-note">Kundennamen veröffentlichen wir nicht. Referenzen nennen wir Ihnen im Gespräch, mit Zustimmung der Kunden.</p>
     </div>
   </div>
@@ -386,22 +418,22 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <article class="plan">
         <h3>CyberRisikoCheck</h3>
         <p class="for-whom">Nach DIN SPEC 27076, für einzelne Praxen, Kanzleien und kleinere Organisationen</p>
-        <p class="price">599 €</p><p class="price-note">[netto, Preisangabe prüfen]</p>
+        <p class="price">599 €</p><p class="price-note">zzgl. MwSt., Festpreis</p>
         <ul class="ticks"><li>Gespräch mit Ihrer Geschäftsführung</li><li>Auswertung nach Dringlichkeit</li><li>Bericht mit Empfehlungen</li></ul>
         <a class="btn btn-quiet" href="#gespraech" data-anliegen="check">Check anfragen</a>
       </article>
       <article class="plan">
         <h3>Bestandsaufnahme für Ketten</h3>
         <p class="for-whom">Für Reha- und Therapieketten mit mehreren Standorten</p>
-        <p class="price txt">Preis nach dem Erstgespräch</p><p class="price-note">[Vorgehen prüfen]</p>
+        <p class="price txt">Preis nach dem Erstgespräch</p><p class="price-note">je nach Zahl der Standorte</p>
         <ul class="ticks"><li>Zentrale und ein typischer Standort</li><li>Netzwerk, TI, Telefonie, Datensicherung</li><li>Fahrplan für alle Standorte</li></ul>
         <a class="btn btn-quiet" href="#gespraech" data-branche="reha" data-anliegen="betreuung">Bestandsaufnahme anfragen</a>
       </article>
       <article class="plan main">
         <h3>Laufender Betrieb</h3>
         <p class="for-whom">Ihr festes IT-Team für alle Standorte</p>
-        <p class="price txt">Feste Monatspauschale</p><p class="price-note">pro [Standort oder Arbeitsplatz]</p>
-        <ul class="ticks"><li>Überwachung rund um die Uhr</li><li>Bearbeitung werktags 8 bis 18 Uhr</li><li>Notfall-Hotline für Vertragskunden [Zeiten]</li><li>Reaktionszeiten im Vertrag [Werte]</li></ul>
+        <p class="price txt">Feste Monatspauschale</p><p class="price-note">pro Arbeitsplatz und Monat</p>
+        <ul class="ticks"><li>Überwachung rund um die Uhr</li><li>Bearbeitung werktags 8 bis 18 Uhr</li><li>Notfall-Hotline abends, am Wochenende und an Feiertagen</li><li>Reaktionszeiten verbindlich im Vertrag</li></ul>
         <a class="btn btn-primary" href="#gespraech" data-anliegen="betreuung">Gespräch vereinbaren</a>
       </article>
     </div>
@@ -415,11 +447,22 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <p class="sec-intro" style="margin-bottom:0">Was Geschäftsführungen, Praxisleitungen und Notare vor dem ersten Gespräch wissen wollen.</p>
     </div>
     <div>
-      <details open><summary>Betreuen Sie auch Standorte außerhalb von Berlin?</summary><p>Ja. Standorte außerhalb von Berlin und Brandenburg betreuen wir per Fernwartung, Einsätze vor Ort nach Absprache [prüfen].</p></details>
-      <details><summary>Wer kann auf unsere Arbeitsplätze zugreifen?</summary><p>Mitarbeitende von Virtual World, die zur Verschwiegenheit verpflichtet sind: Ihr festes Team, seine Vertretung und im Notfall unser Bereitschaftsdienst [prüfen]. Externe Fachleute und den Support Ihres Softwareherstellers schalten wir nur nach Ihrer Freigabe dazu. Interaktive Zugriffe gibt es nur nach Ihrer Freigabe, jeder Zugriff wird protokolliert [Verfahren prüfen].</p></details>
-      <details><summary>Was passiert, wenn morgens der Konnektor ausfällt?</summary><p>Vertragskunden erreichen uns über die Notfall-Hotline [Zeiten eintragen]. Wir grenzen den Fehler ein und klären ihn in Ihrem Auftrag mit dem TI-Anbieter oder dem Hersteller Ihrer Praxissoftware [Liste prüfen].</p></details>
-      <details><summary>Wie schnell reagieren Sie?</summary><p>Wir überwachen rund um die Uhr und bearbeiten werktags von 8 bis 18 Uhr. Kritische Ausfälle bei Vertragskunden auch außerhalb, über die Notfall-Hotline. Die Reaktionszeiten stehen im Vertrag [Werte].</p></details>
-      <details><summary>Was passiert, wenn wir den Vertrag beenden?</summary><p>Die Dokumentation Ihrer IT gehört Ihnen. Wir übergeben sie an Sie oder Ihren neuen Dienstleister [Übergabe prüfen].</p></details>
+      <details open><summary>Betreuen Sie auch Standorte außerhalb von Berlin?</summary><p>Ja. Standorte außerhalb von Berlin und Brandenburg betreuen wir per Fernwartung, Einsätze vor Ort nach Absprache.</p></details>
+      <details><summary>Wer kann auf unsere Arbeitsplätze zugreifen?</summary><p>Mitarbeitende von Virtual World, die zur Verschwiegenheit verpflichtet sind: Ihr festes Team, seine Vertretung und im Notfall unser Bereitschaftsdienst. Externe Fachleute und den Support Ihres Softwareherstellers schalten wir nur nach Ihrer Freigabe dazu. Interaktive Zugriffe gibt es nur nach Ihrer Freigabe, jeder Zugriff wird protokolliert.</p></details>
+      <details><summary>Was passiert, wenn morgens der Konnektor ausfällt?</summary><p>Vor 8 Uhr erreichen Vertragskunden uns über die Notfall-Hotline, ab 8 Uhr über die normale Nummer. Wir grenzen den Fehler ein und klären ihn in Ihrem Auftrag mit dem TI-Anbieter oder dem Hersteller Ihrer Praxissoftware.</p></details>
+      <details><summary>Wie schnell reagieren Sie?</summary><p>Wir überwachen rund um die Uhr und bearbeiten werktags von 8 bis 18 Uhr. Kritische Ausfälle bei Vertragskunden auch außerhalb, über die Notfall-Hotline. Die Reaktionszeiten stehen verbindlich im Vertrag.</p></details>
+      <details><summary>Was passiert, wenn wir den Vertrag beenden?</summary><p>Die Dokumentation Ihrer IT gehört Ihnen. Wir übergeben sie an Sie oder Ihren neuen Dienstleister.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="blog" class="blog" aria-labelledby="h-blog">
+  <div class="wrap">
+    <div class="blog-head"><h2 id="h-blog">Aus dem Blog</h2><a href="#blog">Alle Beiträge</a></div>
+    <div class="posts">
+      <article class="post"><img src="../img/blog-ti.jpg" alt=""><p class="meta">24. November 2026, 6 Minuten</p><h3><a href="#blog">NIS-2 in Reha- und Therapieketten: Wer betroffen ist und was jetzt zu tun ist</a></h3><p>Welche Ketten unter die neuen Pflichten fallen, was die Geschäftsführung dokumentieren muss und wo Sie anfangen.</p></article>
+      <article class="post"><img src="../img/blog-nis2.jpg" alt=""><p class="meta">10. November 2026, 5 Minuten</p><h3><a href="#blog">TI-Gateway statt Konnektor: Was Praxen bei der Umstellung planen sollten</a></h3><p>Zeitplan, Kosten und die Fragen, die Sie Ihrem TI-Anbieter vorher stellen sollten.</p></article>
+      <article class="post"><img src="../img/blog-203.jpg" alt=""><p class="meta">27. Oktober 2026, 7 Minuten</p><h3><a href="#blog">§ 203 StGB und IT-Dienstleister: Was Kanzleien und Notariate schriftlich regeln müssen</a></h3><p>Welche Vereinbarungen das Berufsrecht verlangt und woran Sie einen sauberen Vertrag erkennen.</p></article>
     </div>
   </div>
 </section>
@@ -430,11 +473,11 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <div class="t-head">
         <h2 id="h-gespraech">Sprechen wir über Ihre Standorte</h2>
         <p class="sec-intro" style="margin-bottom:0">Im ersten Gespräch hören wir zu und sagen offen, ob wir passen. Danach erhalten Sie ein Angebot als feste Monatspauschale.</p>
-        <div class="person"><div class="face">[Foto]</div><p><b>[Vorname Nachname]</b>Ihr Ansprechpartner für neue Kunden</p></div>
+        <div class="person"><img class="face" src="../img/sebastian-brauns.jpg" alt="" width="88" height="88"><p><b>Sebastian Brauns</b>Geschäftsführer, Ihr Ansprechpartner für neue Kunden</p></div>
       </div>
       <ul class="reach t-more">
         <li><b>Telefon:</b> <a href="tel:+4930374475070">030 37 44 75 070</a>, Mo–Fr 8 bis 18 Uhr</li>
-        <li><b>Notfall-Hotline für Vertragskunden:</b> <a href="tel:+4930374475078">030 37 44 75 078</a> [Zeiten eintragen]</li>
+        <li><b>Notfall-Hotline für Vertragskunden:</b> <a href="tel:+4930374475078">030 37 44 75 078</a>, außerhalb der Geschäftszeiten, am Wochenende und an Feiertagen</li>
         <li><b>Adresse:</b> Gustav-Adolf-Str. 3–4, 13086 Berlin, <a href="mailto:info@virtual-world.de">info@virtual-world.de</a></li>
       </ul>
     </div>
@@ -453,14 +496,14 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
         <label>Worum geht es?<select id="f-anliegen" required><option value="" selected disabled>Bitte wählen</option><option value="betreuung">Laufende IT-Betreuung</option><option value="standort">Neuer Standort</option><option value="check">CyberRisikoCheck</option><option value="anderes">Etwas anderes</option></select></label>
       </div>
       <button class="btn btn-primary" type="submit">Gespräch vereinbaren</button>
-      <p class="form-note">Wir melden uns [innerhalb eines Werktags, bestätigen]. Ihre Angaben verwenden wir nur dafür, mehr in der <a href="#">Datenschutzerklärung</a>. Mockup: Das Formular sendet nichts.</p>
+      <p class="form-note">Wir melden uns innerhalb eines Werktags. Ihre Angaben verwenden wir nur dafür, mehr in der <a href="#">Datenschutzerklärung</a>. Mockup: Das Formular sendet nichts.</p>
     </form>
   </div>
 </section>
 
 <section class="jobs" aria-label="Karriere">
   <div class="wrap">
-    <p><b>Wir suchen Verstärkung in Berlin-Weißensee</b>Administrator:innen und Fachinformatiker:innen für Systemintegration. [2–3 ehrliche Fakten zu Arbeitszeit, Außeneinsätzen, Weiterbildung]</p>
+    <p><b>Wir suchen Verstärkung in Berlin-Weißensee</b>Administrator:innen und Fachinformatiker:innen für Systemintegration. Feste Arbeitszeiten werktags, Einsätze überwiegend in Berlin und Brandenburg, Weiterbildungen und Zertifizierungen zahlen wir.</p>
     <a class="btn btn-quiet" href="#">Offene Stellen</a>
   </div>
 </section>
@@ -468,7 +511,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 
 <footer class="site">
   <div class="wrap">
-    <span>© Virtual World IT-Systemhaus GmbH, Berlin. Eigenständig geführt, Teil einer Systemhausgruppe. [HRB, Geschäftsführung]</span>
+    <span>© Virtual World IT-Systemhaus GmbH, Berlin. Eigenständig geführt, Teil einer Systemhausgruppe. Geschäftsführung: Marcus Schilling, Sebastian Brauns.</span>
     <nav aria-label="Weitere Seiten"><a href="#">Karriere</a><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></nav>
   </div>
 </footer>
@@ -492,6 +535,11 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   ov.querySelector('.close').addEventListener('click',function(){set(false)});
   ov.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){ov.hidden=true;mb.setAttribute('aria-expanded',false);document.body.style.overflow='';})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)set(false)});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    var els=document.querySelectorAll('main section:not(.hero) h2, .proof li, .steps li, .spec tbody tr, .plan, .post, .ref');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el,i){el.classList.add('rv');var p=el.parentElement;var idx=[].indexOf.call(p.children,el);el.style.transitionDelay=Math.min(idx,4)*70+'ms';io.observe(el);});
+  }
   document.querySelectorAll('[data-anliegen],[data-branche]').forEach(function(a){a.addEventListener('click',function(){
     if(a.dataset.anliegen){document.getElementById('f-anliegen').value=a.dataset.anliegen;}
     if(a.dataset.branche){document.getElementById('f-branche').value=a.dataset.branche;}

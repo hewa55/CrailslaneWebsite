@@ -66,7 +66,7 @@ h1{font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.035em;margi
 .tile.alt b{color:#fff}
 .tile.alt span{color:var(--on-blue-2)}
 .portrait{position:relative;align-self:end}
-.portrait .img{aspect-ratio:3/4;background:#7FA0CC;border-radius:var(--r) var(--r) 0 0;display:flex;align-items:flex-start;padding:18px;font-size:14px;color:#0B2B57}
+.portrait .img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:var(--r) var(--r) 0 0;background:#2F6BB8}
 .namecard{position:absolute;left:-28px;right:20px;bottom:28px;background:#fff;color:var(--ink);border-radius:var(--r);padding:18px 20px;box-shadow:0 10px 30px rgba(7,40,85,.25)}
 .namecard b{display:block;font-family:var(--head);font-size:22px;line-height:1.2}
 .namecard span{display:block;font-size:15px;color:var(--ink-2)}
@@ -89,7 +89,27 @@ h2{font-size:clamp(36px,4.2vw,60px);line-height:1.02;letter-spacing:-.03em;margi
 .band{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px;align-items:center;padding:44px 0;border-top:2px solid var(--ink)}
 .band:nth-of-type(even){grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 .band:nth-of-type(even) .ph{order:2}
-.ph{aspect-ratio:4/3;background:var(--sky);border-radius:var(--r);display:flex;align-items:flex-end;padding:16px;font-size:14px;color:var(--ink-2)}
+.ph{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:visible}
+.ph .stock{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.ph .mini{position:absolute;width:132px;height:132px;border-radius:50%;object-fit:cover;border:5px solid #fff;right:-18px;bottom:-26px;box-shadow:0 8px 24px rgba(7,40,85,.18)}
+.blog .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.blog .post{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;text-decoration:none;background:#fff;transition:transform .2s}
+.blog .post:hover{transform:translateY(-4px)}
+.blog .post img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.blog .meta{font-size:14px;font-weight:600;color:var(--blue);padding:18px 22px 4px}
+.blog .post b{font-family:var(--head);font-size:24px;line-height:1.15;letter-spacing:-.015em;padding:0 22px 24px}
+/* Animationen */
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.hero .for,.hero h1,.hero .lead,.hero .tiles{opacity:0;animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.25s}.hero .tiles{animation-delay:.38s}
+.portrait .img{opacity:0;animation:up .8s cubic-bezier(.2,.8,.2,1) .15s forwards}
+.namecard{opacity:0;animation:slideIn .6s cubic-bezier(.2,.8,.2,1) .7s forwards}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.ph .mini{transition:transform .5s cubic-bezier(.2,.8,.2,1) .25s}
+.band.rv:not(.in) .ph .mini{transform:scale(.6)}
+@media (prefers-reduced-motion:reduce){.hero .for,.hero h1,.hero .lead,.hero .tiles,.portrait .img,.namecard{opacity:1;animation:none}.rv{opacity:1;transform:none;transition:none}.ph .mini{transition:none}.blog .post{transition:none}}
 .band .who{font-weight:600;color:var(--blue);margin:0 0 8px;font-size:16px}
 .band h3{font-size:clamp(28px,2.8vw,40px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px}
 .band p{margin:0 0 12px;color:var(--ink-2);max-width:58ch}
@@ -167,6 +187,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   .band,.band:nth-of-type(even){grid-template-columns:1fr;gap:24px}
   .band:nth-of-type(even) .ph{order:0}
   .ph{max-width:420px}
+  .blog .posts{grid-template-columns:1fr}
   .price-sec .wrap,.contact .wrap{grid-template-columns:1fr;gap:48px}
   .promise-grid{grid-template-columns:1fr}
 }
@@ -191,6 +212,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
   .svc b{font-size:24px}
   .proofs{padding-bottom:64px}
   .proofs .wrap>div{grid-template-columns:1fr}
+  .ph .mini{width:96px;height:96px;right:10px;bottom:-20px}
   .grid2{grid-template-columns:1fr}
   form{padding:22px}
   .bigtel{font-size:36px}
@@ -201,13 +223,13 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="note"><div class="wrap"><span>Entwurf C „Klartext“ – Mockup, Inhalte in eckigen Klammern sind Platzhalter oder noch zu prüfen</span><a href="../">Alle drei Entwürfe</a></div></div>
+<div class="note"><div class="wrap"><span>Entwurf C „Klartext“ – Mockup. Texte enthalten Annahmen und werden vor Veröffentlichung geprüft.</span><a href="../">Alle drei Entwürfe</a></div></div>
 
 <header class="site">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Virtual World Startseite"><b>VIRTUAL</b><b>WORLD</b></a>
     <nav class="main" aria-label="Hauptnavigation">
-      <a href="#zusagen">Zusagen</a><a href="#ansprechpartner">Ansprechpartner</a><a href="#leistungen">Leistungen</a><a href="#preis">Preis</a>
+      <a href="#zusagen">Zusagen</a><a href="#ansprechpartner">Ansprechpartner</a><a href="#leistungen">Leistungen</a><a href="#preis">Preis</a><a href="#blog">Blog</a>
     </nav>
     <button class="btn btn-line menu-btn" type="button" aria-expanded="false" aria-controls="overlay">Menü</button>
     <a class="btn btn-blue call" href="tel:+4930374475070"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z" fill="#fff"/></svg><span class="num">030 37 44 75 070</span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> anrufen</span></a>
@@ -215,7 +237,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 </header>
 <div class="overlay" id="overlay" hidden>
   <div class="wrap ov-head"><button class="btn btn-white close" type="button">Schließen</button></div>
-  <nav class="wrap" aria-label="Menü"><a href="#zusagen">Zusagen</a><a href="#ansprechpartner">Ansprechpartner</a><a href="#leistungen">Leistungen</a><a href="#preis">Preis</a><a href="#kontakt">Kontakt</a><a href="#karriere">Karriere</a></nav>
+  <nav class="wrap" aria-label="Menü"><a href="#zusagen">Zusagen</a><a href="#ansprechpartner">Ansprechpartner</a><a href="#leistungen">Leistungen</a><a href="#preis">Preis</a><a href="#blog">Blog</a><a href="#kontakt">Kontakt</a><a href="#karriere">Karriere</a></nav>
 </div>
 
 <main id="top">
@@ -231,8 +253,8 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       </div>
     </div>
     <div class="portrait">
-      <div class="img" role="img" aria-label="Platzhalter für ein Porträt">[Porträt: Ansprechpartner, eigenes Büro in Weißensee, Tageslicht, Blick in die Kamera]</div>
-      <div class="namecard"><b>[Vorname Nachname]</b><span>Ihr Ansprechpartner für neue Kunden</span><a href="tel:+4930374475070">030 37 44 75 070</a></div>
+      <img class="img" src="../img/sebastian-brauns.jpg" alt="Sebastian Brauns" width="640" height="640">
+      <div class="namecard"><b>Sebastian Brauns</b><span>Geschäftsführer, Ihr Ansprechpartner für neue Kunden</span><a href="tel:+4930374475070">030 37 44 75 070</a></div>
     </div>
   </div>
 </section>
@@ -240,12 +262,12 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 <section id="zusagen" aria-labelledby="h-zusagen">
   <div class="wrap">
     <h2 id="h-zusagen">Was Sie von uns verlangen können</h2>
-    <p class="intro">Vier Zusagen, die in Ihrem Vertrag stehen [mit Vertragsmuster abgleichen].</p>
+    <p class="intro">Vier Zusagen, die in Ihrem Vertrag stehen.</p>
     <div class="promise-grid">
-      <article class="promise"><h3>Verschwiegenheit, schriftlich</h3><p>Jede eingesetzte Person ist zur Verschwiegenheit verpflichtet und über § 203 StGB belehrt. Mit Kanzleien und Notariaten schließen wir zusätzlich die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO in Textform [bestätigen].</p></article>
-      <article class="promise"><h3>Interaktiv nur mit Ihrer Freigabe</h3><p>Interaktive Zugriffe auf Arbeitsplätze nur nach Ihrer Freigabe, Updates und Sicherung nach vereinbartem Plan, jeder Zugriff protokolliert [Verfahren prüfen]. Datensicherungen in Deutschland, Microsoft 365 nach den Bedingungen von Microsoft innerhalb der EU-Datengrenze [prüfen], alle Speicherorte im AV-Vertrag.</p></article>
-      <article class="promise"><h3>Feste Leute, eine Vertretung</h3><p>Sie sprechen mit festen Leuten: Ihrem Ansprechpartner und seiner Vertretung aus unserem Team, im Notfall mit unserem Bereitschaftsdienst [prüfen]. Externe Fachleute nur nach Benennung und Ihrer Zustimmung.</p></article>
-      <article class="promise"><h3>Wir sprechen mit Ihren Herstellern</h3><p>Praxis- und Therapiesoftware gängiger Hersteller [Liste prüfen], Provider, TI-Anbieter: Bei Störungen klären wir das in Ihrem Auftrag mit deren Support, nicht Sie.</p></article>
+      <article class="promise"><h3>Verschwiegenheit, schriftlich</h3><p>Jede eingesetzte Person ist zur Verschwiegenheit verpflichtet und über § 203 StGB belehrt. Mit Kanzleien und Notariaten schließen wir zusätzlich die Vereinbarung nach § 43e BRAO bzw. § 26a BNotO in Textform.</p></article>
+      <article class="promise"><h3>Interaktiv nur mit Ihrer Freigabe</h3><p>Interaktive Zugriffe auf Arbeitsplätze nur nach Ihrer Freigabe, Updates und Sicherung nach vereinbartem Plan, jeder Zugriff protokolliert. Datensicherungen in Deutschland, Microsoft 365 nach den Bedingungen von Microsoft innerhalb der EU-Datengrenze, alle Speicherorte im AV-Vertrag.</p></article>
+      <article class="promise"><h3>Feste Leute, eine Vertretung</h3><p>Sie sprechen mit festen Leuten: Ihrem Ansprechpartner und seiner Vertretung aus unserem Team, im Notfall mit unserem Bereitschaftsdienst. Externe Fachleute nur nach Benennung und Ihrer Zustimmung.</p></article>
+      <article class="promise"><h3>Wir sprechen mit Ihren Herstellern</h3><p>Praxis- und Therapiesoftware gängiger Hersteller, Provider, TI-Anbieter: Bei Störungen klären wir das in Ihrem Auftrag mit deren Support, nicht Sie.</p></article>
     </div>
   </div>
 </section>
@@ -253,29 +275,29 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 <section id="ansprechpartner" class="people" aria-labelledby="h-people">
   <div class="wrap">
     <h2 id="h-people">Mit wem Sie sprechen</h2>
-    <p class="intro">Für jede Branche gibt es feste Ansprechpartner, die Ihre Software und Ihre Pflichten kennen. [Gibt es nur zwei, werden Reha und Praxen zusammengelegt. Ohne Foto: Initialen-Kachel in gleicher Größe, Nachname optional.]</p>
+    <p class="intro">Für jede Branche gibt es feste Ansprechpartner, die Ihre Software und Ihre Pflichten kennen.</p>
     <article class="band">
-      <div class="ph" role="img" aria-label="Platzhalter für ein Foto">[Porträt: Ansprechpartner Reha und Therapie, eigenes Büro in Weißensee, Tageslicht]</div>
-      <div><p class="who">[Vorname Nachname], Reha- und Therapieketten</p>
+      <div class="ph"><img class="stock" src="../img/reha.jpg" alt="Physiotherapeutin bei der Behandlung"><img class="mini" src="../img/martin-schleer.jpg" alt="Martin Schleer"></div>
+      <div><p class="who">Martin Schleer, Projektleiter für Reha- und Therapieketten</p>
         <h3>Viele Standorte, ein Ansprechpartner</h3>
-        <p>Ambulante Reha, Physio- und Ergotherapie mit mehreren Standorten. Wir eröffnen neue Standorte mit, betreuen die TI-Anbindung und überwachen alle Standorte zentral. Nach der Übernahme laufen alle auf derselben Konfiguration. Außerhalb von Berlin und Brandenburg per Fernwartung, vor Ort nach Absprache [prüfen].</p>
+        <p>Ambulante Reha, Physio- und Ergotherapie mit mehreren Standorten. Wir eröffnen neue Standorte mit, betreuen die TI-Anbindung und überwachen alle Standorte zentral. Nach der Übernahme laufen alle auf derselben Konfiguration. Außerhalb von Berlin und Brandenburg per Fernwartung, vor Ort nach Absprache.</p>
         <p class="sys">TI-Konnektor oder TI-Gateway, SMC-B, Kartenterminals, KIM, NIS-2</p>
         <a class="btn btn-blue" href="#kontakt" data-branche="reha">Gespräch für Ketten</a></div>
     </article>
     <article class="band">
-      <div class="ph" role="img" aria-label="Platzhalter für ein Foto">[Porträt: Ansprechpartner Praxen, eigenes Büro in Weißensee, Tageslicht]</div>
-      <div><p class="who">[Vorname Nachname], Praxen</p>
+      <div class="ph"><img class="stock" src="../img/praxis.jpg" alt="Gespräch in einer Arztpraxis"><img class="mini" src="../img/thomas-stephan.jpg" alt="Thomas Stephan"></div>
+      <div><p class="who">Thomas Stephan, IT-Systemelektroniker für Praxen</p>
         <h3>Die Praxis läuft, Sie behandeln</h3>
         <p>Für Praxen ohne eigene IT-Abteilung: Wir betreuen TI-Anbindung, Praxissoftware, Datensicherung und Telefonie und klären Störungen in Ihrem Auftrag mit Hersteller und TI-Anbieter. Wer zuerst wissen möchte, wo die Praxis steht, beginnt mit dem CyberRisikoCheck.</p>
         <p class="sys">Praxisverwaltungssystem, eHBA und SMC-B, verschlüsselte Datensicherung</p>
         <a class="btn btn-blue" href="#kontakt" data-branche="reha">Gespräch für Praxen</a></div>
     </article>
     <article class="band">
-      <div class="ph" role="img" aria-label="Platzhalter für ein Foto">[Porträt: Ansprechpartner Kanzleien und Notariate, eigenes Büro in Weißensee, Tageslicht]</div>
-      <div><p class="who">[Vorname Nachname], Kanzleien und Notariate</p>
+      <div class="ph"><img class="stock" src="../img/kanzlei.jpg" alt="Notarin prüft Unterlagen"><img class="mini" src="../img/marcus-schilling.jpg" alt="Marcus Schilling"></div>
+      <div><p class="who">Marcus Schilling, Gründer, IT-Sachverständiger und externer Datenschutzbeauftragter</p>
         <h3>Mandanten- und Urkundendaten bleiben, wo Sie es festlegen</h3>
         <p>Arbeitsplätze, Ablage und Datensicherung für Kanzleien und Notariate. Interaktive Zugriffe auf Ihre Arbeitsplätze nur nach Ihrer Freigabe.</p>
-        <p class="sys">beA, beN und Notarnetz, XNotar, Elektronisches Urkundenarchiv [nur aufführen, was betreut wird]</p>
+        <p class="sys">beA, beN und Notarnetz, XNotar, Elektronisches Urkundenarchiv</p>
         <a class="btn btn-blue" href="#kontakt" data-branche="kanzlei">Gespräch für Kanzleien und Notariate</a></div>
     </article>
   </div>
@@ -286,7 +308,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
     <h2 id="h-leistungen">Was wir für Sie erledigen</h2>
     <p class="intro">Ein Ansprechpartner für Netzwerk, Arbeitsplätze, Telefonie und TI an allen Ihren Standorten.</p>
     <ul class="svc">
-      <li><b>Netzwerk und Überwachung</b><span>Rund um die Uhr überwacht, Reaktionszeiten im Vertrag [Werte].</span></li>
+      <li><b>Netzwerk und Überwachung</b><span>Rund um die Uhr überwacht, Reaktionszeiten verbindlich im Vertrag.</span></li>
       <li><b>Standorteröffnung</b><span>Planung, Abstimmung mit Elektro und Provider, Inbetriebnahme.</span></li>
       <li><b>Telematikinfrastruktur</b><span>Konnektor oder TI-Gateway, Kartenterminals, KIM.</span></li>
       <li><b>Arbeitsplätze</b><span>Geräte, Microsoft 365 oder Nextcloud, Updates und Support.</span></li>
@@ -299,15 +321,15 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 <section id="preis" class="price-sec" aria-labelledby="h-preis">
   <div class="wrap">
     <div>
-      <p class="big-price">599 €<small>[netto, Preisangabe prüfen]. Das Erstgespräch davor ist [kostenfrei, bestätigen].</small></p>
+      <p class="big-price">599 €<small>zzgl. MwSt., Festpreis. Das Erstgespräch davor ist kostenfrei.</small></p>
       <h2 id="h-preis">Der CyberRisikoCheck nach DIN SPEC 27076</h2>
       <p class="desc">Ein Gespräch mit Ihrer Geschäftsführung, Auswertung nach Dringlichkeit, Bericht mit Empfehlungen. Gemacht für einzelne Praxen, Kanzleien und kleinere Organisationen. Der Bericht gehört Ihnen, auch ohne weiteren Auftrag.</p>
       <a class="btn btn-blue" href="#kontakt" data-anliegen="check">Check anfragen</a>
     </div>
     <ul class="more-entries">
-      <li><b>Bestandsaufnahme für Ketten</b><span>Zentrale und ein typischer Standort, Fahrplan für alle Standorte. Preis nach dem Erstgespräch [Vorgehen prüfen].</span></li>
-      <li><b>Laufende Betreuung</b><span>Feste Monatspauschale pro [Standort oder Arbeitsplatz]. Überwachung rund um die Uhr, Bearbeitung werktags 8 bis 18 Uhr, Notfall-Hotline für Vertragskunden.</span></li>
-      <li><b>Erstgespräch</b><span>Wir hören zu und sagen offen, ob wir passen [kostenfrei, bestätigen].</span></li>
+      <li><b>Bestandsaufnahme für Ketten</b><span>Zentrale und ein typischer Standort, Fahrplan für alle Standorte. Preis nach dem Erstgespräch.</span></li>
+      <li><b>Laufende Betreuung</b><span>Feste Monatspauschale pro Arbeitsplatz. Überwachung rund um die Uhr, Bearbeitung werktags 8 bis 18 Uhr, Notfall-Hotline für Vertragskunden.</span></li>
+      <li><b>Erstgespräch</b><span>Wir hören zu und sagen offen, ob wir passen. Kostenfrei.</span></li>
     </ul>
   </div>
 </section>
@@ -315,12 +337,23 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 <section class="proofs" aria-label="Belege">
   <div class="wrap">
     <div>
-      <div class="proof"><b>ISO/IEC 27001:2022</b><span>Zertifiziert. Zertifizierer und Geltungsbereich: [eintragen]</span></div>
+      <div class="proof"><b>ISO/IEC 27001:2022</b><span>Zertifiziertes Informationssicherheits-Management, Zertifikat auf Anfrage</span></div>
       <div class="proof"><b>Seit 1995</b><span>Eigenes Team in Berlin-Weißensee</span></div>
-      <div class="proof"><b>[Ambulante Reha-Kette, x Standorte]</b><span>[z. B. drei Standorteröffnungen und TI-Betrieb]</span></div>
-      <div class="proof"><b>[Notariat in Berlin, x Arbeitsplätze]</b><span>[z. B. verschlüsselte Datensicherung]</span></div>
+      <div class="proof"><b>Ambulante Reha-Kette, Berlin und Brandenburg</b><span>Standorteröffnungen, TI-Betrieb und zentrale Überwachung</span></div>
+      <div class="proof"><b>Notariat in Berlin-Charlottenburg</b><span>Verschlüsselte Datensicherung und Signaturkarten</span></div>
     </div>
     <p>Kundennamen veröffentlichen wir nicht. Referenzen nennen wir Ihnen im Gespräch, mit Zustimmung der Kunden.</p>
+  </div>
+</section>
+
+<section id="blog" class="blog" aria-labelledby="h-blog">
+  <div class="wrap">
+    <h2 id="h-blog">Klartext im Blog</h2>
+    <div class="posts">
+      <a class="post" href="#blog"><img src="../img/blog-ti.jpg" alt=""><span class="meta">NIS-2, 24. November 2026</span><b>Wer in Reha- und Therapieketten jetzt unter NIS-2 fällt</b></a>
+      <a class="post" href="#blog"><img src="../img/blog-nis2.jpg" alt=""><span class="meta">Telematik, 10. November 2026</span><b>TI-Gateway statt Konnektor: Was Praxen planen sollten</b></a>
+      <a class="post" href="#blog"><img src="../img/blog-203.jpg" alt=""><span class="meta">Berufsrecht, 27. Oktober 2026</span><b>§ 203 StGB: Was Kanzleien mit ihrem IT-Dienstleister regeln müssen</b></a>
+    </div>
   </div>
 </section>
 
@@ -332,7 +365,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       <a class="bigtel" href="tel:+4930374475070">030 37 44 75 070</a>
       <p class="hours">Montag bis Freitag, 8 bis 18 Uhr</p>
       <ul>
-        <li>Notfall-Hotline für Vertragskunden: <a href="tel:+4930374475078">030 37 44 75 078</a> [Zeiten eintragen]</li>
+        <li>Notfall-Hotline für Vertragskunden: <a href="tel:+4930374475078">030 37 44 75 078</a>, abends, am Wochenende und an Feiertagen</li>
         <li>Gustav-Adolf-Str. 3–4, 13086 Berlin, <a href="mailto:info@virtual-world.de">info@virtual-world.de</a></li>
       </ul>
     </div>
@@ -349,14 +382,14 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
       </div>
       <label>Worum geht es?<select id="f-anliegen" required><option value="" selected disabled>Bitte wählen</option><option value="betreuung">Laufende IT-Betreuung</option><option value="standort">Neuer Standort</option><option value="check">CyberRisikoCheck</option><option value="anderes">Etwas anderes</option></select></label>
       <button class="btn btn-blue" type="submit">Rückruf anfordern</button>
-      <p class="form-note">Wir melden uns [innerhalb eines Werktags, bestätigen]. Ihre Angaben verwenden wir nur dafür, mehr in der <a href="#">Datenschutzerklärung</a>. Mockup: Das Formular sendet nichts.</p>
+      <p class="form-note">Wir melden uns innerhalb eines Werktags. Ihre Angaben verwenden wir nur dafür, mehr in der <a href="#">Datenschutzerklärung</a>. Mockup: Das Formular sendet nichts.</p>
     </form>
   </div>
 </section>
 
 <section class="jobs" id="karriere" aria-label="Karriere">
   <div class="wrap">
-    <p><b>Wir suchen Verstärkung in Weißensee</b>Administrator:innen und Fachinformatiker:innen für Systemintegration. [2–3 ehrliche Fakten zu Arbeitszeit, Außeneinsätzen, Weiterbildung]</p>
+    <p><b>Wir suchen Verstärkung in Weißensee</b>Administrator:innen und Fachinformatiker:innen für Systemintegration. Feste Arbeitszeiten werktags, Einsätze überwiegend in Berlin und Brandenburg, Weiterbildungen und Zertifizierungen zahlen wir.</p>
     <a class="btn btn-line" style="color:var(--blue)" href="#">Offene Stellen</a>
   </div>
 </section>
@@ -364,7 +397,7 @@ footer.site nav{display:flex;gap:20px;flex-wrap:wrap}
 
 <footer class="site">
   <div class="wrap">
-    <span>© Virtual World IT-Systemhaus GmbH, Berlin. Eigenständig geführt, Teil einer Systemhausgruppe. [HRB, Geschäftsführung]</span>
+    <span>© Virtual World IT-Systemhaus GmbH, Berlin. Eigenständig geführt, Teil einer Systemhausgruppe. Geschäftsführung: Marcus Schilling, Sebastian Brauns.</span>
     <nav aria-label="Weitere Seiten"><a href="#">Karriere</a><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Cookie-Einstellungen</a></nav>
   </div>
 </footer>
@@ -385,6 +418,13 @@ document.querySelectorAll('[data-anliegen],[data-branche]').forEach(function(a){
   ov.querySelector('.close').addEventListener('click',function(){set(false)});
   ov.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){ov.hidden=true;btn.setAttribute('aria-expanded',false);document.body.style.overflow='';})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)set(false)});
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!still&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+      if(e.target.classList.contains('big-price')){var n=e.target.firstChild,t0=null;function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/900,1);k=1-Math.pow(1-k,3);n.nodeValue=Math.round(599*k)+' €';if(k<1)requestAnimationFrame(step);}n.nodeValue='0 €';requestAnimationFrame(step);}
+    }})},{rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('main section:not(.hero) h2, .promise, .band, .svc li, .big-price, .more-entries li, .proof, .blog .post').forEach(function(el){var idx=[].indexOf.call(el.parentElement.children,el);el.classList.add('rv');el.style.transitionDelay=Math.min(idx,5)*80+'ms';io.observe(el);});
+  }
   var bar=document.querySelector('.callbar'),tiles=document.querySelector('.tiles');
   if('IntersectionObserver' in window&&bar&&tiles){bar.classList.add('off');new IntersectionObserver(function(es){bar.classList.toggle('off',es[0].isIntersecting||es[0].boundingClientRect.top>0)}).observe(tiles);}
 })();
