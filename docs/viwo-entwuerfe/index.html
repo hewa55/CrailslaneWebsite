@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Virtual World – drei Website-Entwürfe</title>
+<title>Virtual World – zwei Website-Entwürfe</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url("fonts/instrument-sans-latin-400-normal.woff2") format("woff2")}
@@ -14,9 +14,9 @@ body{margin:0;background:#F2F3F5;color:#161B24;font-family:"Instrument Sans",sys
 .wrap{max-width:1200px;margin:0 auto;padding:48px 32px 80px}
 h1{font-size:34px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
 .sub{color:#555E6C;margin:0 0 40px;max-width:70ch}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .card{background:#fff;border:1px solid #DDE1E7;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.thumb{height:260px;overflow:hidden;border-bottom:1px solid #DDE1E7;position:relative}
+.thumb{height:auto;aspect-ratio:1440/860;overflow:hidden;border-bottom:1px solid #DDE1E7;position:relative}
 .thumb iframe{width:1440px;height:1100px;border:0;transform:scale(.26);transform-origin:0 0;pointer-events:none}
 .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .body h2{margin:0;font-size:22px}
@@ -25,23 +25,18 @@ h1{font-size:34px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #161B24;color:#161B24;text-decoration:none;font-weight:600;font-size:15px}
 .links a:first-child{background:#161B24;color:#fff}
 .foot{margin-top:40px;font-size:14px;color:#555E6C}
-@media (max-width:900px){.grid{grid-template-columns:1fr}.thumb iframe{transform:scale(.45)}.thumb{height:340px}}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Virtual World – drei Website-Entwürfe</h1>
+  <h1>Virtual World – zwei Website-Entwürfe</h1>
   <p class="sub">Startseiten-Mockups für die Gesellschafterrunde. Grundlage: Wettbewerbsanalyse und die Bewertung von 28 Referenzseiten. Alle Zahlen, Fotos, Zitate und Logos in eckigen Klammern sind Platzhalter.</p>
   <div class="grid">
     <article class="card">
       <div class="thumb"><iframe src="a/" title="Vorschau Entwurf A" loading="lazy" tabindex="-1"></iframe></div>
       <div class="body"><h2>A „Präzise“</h2><p>Aufgebaut wie eine Produktseite: Überwachungs-Schema im Hero, Branchen als Tabs, Ablauf in vier Schritten, Vertraulichkeit als Tabelle mit Nachweisen, drei Einstiege mit Preisen, FAQ. Anker: Cloudflare, N26.</p>
         <div class="links"><a href="a/">Desktop</a><a href="mobil.html?d=a">Mobil</a></div></div>
-    </article>
-    <article class="card">
-      <div class="thumb"><iframe src="b/" title="Vorschau Entwurf B" loading="lazy" tabindex="-1"></iframe></div>
-      <div class="body"><h2>B „Diskret“</h2><p>Wie ein Brief einer Privatbank: Navy-Hero mit großer Serifenschrift, eine schmale Spalte, Brief der Geschäftsführung, sechs Zusagen als Sätze, ein einziger Button. Anker: Berenberg.</p>
-        <div class="links"><a href="b/">Desktop</a><a href="mobil.html?d=b">Mobil</a></div></div>
     </article>
     <article class="card">
       <div class="thumb"><iframe src="c/" title="Vorschau Entwurf C" loading="lazy" tabindex="-1"></iframe></div>
@@ -51,5 +46,6 @@ h1{font-size:34px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
   </div>
   <p class="foot">Interner Entwurfsstand, nicht zur Veröffentlichung. Schriften selbst gehostet (SIL Open Font License).</p>
 </div>
+<script>function fit(){document.querySelectorAll(".thumb").forEach(t=>{t.querySelector("iframe").style.transform="scale("+(t.clientWidth/1440)+")"})}addEventListener("resize",fit);fit();</script>
 </body>
 </html>
