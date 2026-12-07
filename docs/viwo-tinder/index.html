@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Website-Bewertung – intern</title>
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Public Sans";font-weight:400;font-display:swap;src:url("/assets/fonts/public-sans-latin-400-normal.woff2") format("woff2")}
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1d1d1b;--muted:#5f5d58;--rule:#d9d5cc;--yes:#1f6b45;--part:#8a5a00;--no:#a3302a;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+body{margin:0;font-size:16px;line-height:1.5}
+.wrap{max-width:920px;margin:0 auto;padding:16px 16px 120px}
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:8px 0 16px;border-bottom:1px solid var(--rule)}
+header.top h1{font-size:1.25rem;font-weight:600;margin:0}
+.progress{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.95rem}
+.bar{height:4px;background:var(--rule);border-radius:2px;margin:12px 0 20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
+.intro p{margin:0 0 12px;color:var(--muted)}
+label.name{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+button{font:inherit;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:12px 18px;min-height:48px}
+button.ghost{background:transparent;color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.shot{display:block;width:100%;aspect-ratio:1366/768;object-fit:cover;object-position:top;background:#e9e6df}
+.meta{padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.meta b{font-size:1.1rem}
+.meta a{color:var(--muted);font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
+.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
+.vote button{background:#fff;color:var(--ink);border:1px solid var(--rule);font-weight:600}
+.vote button[data-v=ja][aria-pressed=true]{background:var(--yes);border-color:var(--yes);color:#fff}
+.vote button[data-v=teilweise][aria-pressed=true]{background:var(--part);border-color:var(--part);color:#fff}
+.vote button[data-v=nein][aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+.comment{padding:0 16px 16px}
+.comment label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(244,242,238,.96);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.dock .in{max-width:920px;margin:0 auto;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.hidden{display:none!important}
+.done h2{font-size:1.2rem;margin:24px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff;border:1px solid var(--rule)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+td.n{font-variant-numeric:tabular-nums;text-align:right}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.grid button{background:#fff;color:var(--ink);border:1px solid var(--rule);font-size:.85rem;padding:6px;min-height:40px;text-align:left}
+.grid button.r-ja{border-left:6px solid var(--yes)}.grid button.r-teilweise{border-left:6px solid var(--part)}.grid button.r-nein{border-left:6px solid var(--no)}
+#detail{display:block;overflow-x:auto}
+small.note{display:block;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>Website-Bewertung</h1><span class="progress" id="prog">0 / 0 bewertet</span></header>
+<div class="bar"><i id="barfill"></i></div>
+
+<section class="intro" id="intro">
+<p>Ziel: herausfinden, welche Gestaltung uns gefällt – nicht, welches Unternehmen. Bitte nur auf den ersten Eindruck der Seite achten (Schrift, Farben, Bilder, Ruhe, Tonfall).</p>
+<p>Pro Seite: <b>Ja</b> (würde ich so wollen), <b>Teilweise</b> (einzelne Elemente), <b>Nein</b>. Ein Satz Kommentar hilft sehr („Schrift ja, Foto nein“). Dauer: ca. 10 Minuten.</p>
+<label class="name" for="voter">Dein Name</label>
+<input type="text" id="voter" autocomplete="name" placeholder="Vorname">
+<div class="nav"><span></span><button id="start" disabled>Los geht’s</button></div>
+<small class="note">Deine Bewertung bleibt nur in diesem Browser gespeichert, bis du sie am Ende per E-Mail sendest oder kopierst. Keine Cookies, kein Tracking.</small>
+</section>
+
+<section id="rater" class="hidden">
+<article class="card">
+<img class="shot" id="shot" alt="">
+<div class="meta"><b id="sname"></b><a id="slink" target="_blank" rel="noopener noreferrer">Seite öffnen ↗</a></div>
+<div class="vote" role="group" aria-label="Bewertung">
+<button data-v="ja" aria-pressed="false">Ja</button>
+<button data-v="teilweise" aria-pressed="false">Teilweise</button>
+<button data-v="nein" aria-pressed="false">Nein</button>
+</div>
+<div class="comment"><label for="cmt">Kommentar (optional)</label><textarea id="cmt" placeholder="Was genau gefällt / stört?"></textarea></div>
+</article>
+<div class="nav"><button class="ghost" id="prev">← Zurück</button><button id="next">Weiter →</button></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="done" class="done hidden">
+<h2>Danke! Bitte Ergebnis senden</h2>
+<p>Erst jetzt siehst du, zu welchen Stil-Gruppen die Seiten gehörten.</p>
+<table id="summary"><thead><tr><th>Stil-Gruppe</th><th class="n">Ja</th><th class="n">Teilw.</th><th class="n">Nein</th></tr></thead><tbody></tbody></table>
+<h2>Alle Seiten</h2>
+<table id="detail"><thead><tr><th>Seite</th><th>Gruppe</th><th>Urteil</th><th>Kommentar</th></tr></thead><tbody></tbody></table>
+<div class="nav"><button class="ghost" id="back">← Bewertungen ändern</button><span></span></div>
+</section>
+</div>
+
+<div class="dock"><div class="in">
+<button class="ghost" id="copy">Ergebnis kopieren</button>
+<button id="mail">Per E-Mail senden</button>
+</div></div>
+
+<script id="data" type="application/json">[{"id": "berenberg", "name": "Berenberg", "url": "https://www.berenberg.de/", "img": "img/berenberg.jpg", "cluster": "Privatbank-Ruhe"}, {"id": "metzler", "name": "Bankhaus Metzler", "url": "https://www.metzler.com/de", "img": "img/metzler.jpg", "cluster": "Privatbank-Ruhe"}, {"id": "lgt", "name": "LGT Privatbank", "url": "https://www.lgt.com/de-de", "img": "img/lgt.jpg", "cluster": "Privatbank-Ruhe"}, {"id": "bethmann", "name": "Bethmann HAL", "url": "https://www.bethmann-hal.de/de/index.html", "img": "img/bethmann.jpg", "cluster": "Privatbank-Ruhe"}, {"id": "hengeler", "name": "Hengeler Mueller", "url": "https://www.hengeler.com/de", "img": "img/hengeler.jpg", "cluster": "Kanzlei-Diskretion"}, {"id": "gleisslutz", "name": "Gleiss Lutz", "url": "https://www.gleisslutz.com/de", "img": "img/gleisslutz.jpg", "cluster": "Kanzlei-Diskretion"}, {"id": "fgs", "name": "Flick Gocke Schaumburg", "url": "https://www.fgs.de/", "img": "img/fgs.jpg", "cluster": "Kanzlei-Diskretion"}, {"id": "threema", "name": "Threema", "url": "https://threema.com/de", "img": "img/threema.jpg", "cluster": "Swiss / Funktional"}, {"id": "infomaniak", "name": "Infomaniak", "url": "https://www.infomaniak.com/de", "img": "img/infomaniak.jpg", "cluster": "Swiss / Funktional"}, {"id": "posteo", "name": "Posteo", "url": "https://posteo.de/de", "img": "img/posteo.jpg", "cluster": "Swiss / Funktional"}, {"id": "tresorit", "name": "Tresorit", "url": "https://tresorit.com/de/", "img": "img/tresorit.jpg", "cluster": "Swiss / Funktional"}, {"id": "monocle", "name": "Monocle", "url": "https://monocle.com/", "img": "img/monocle.jpg", "cluster": "Editorial"}, {"id": "brandeins", "name": "brand eins", "url": "https://www.brandeins.de/", "img": "img/brandeins.jpg", "cluster": "Editorial"}, {"id": "kinfolk", "name": "Kinfolk", "url": "https://www.kinfolk.com/", "img": "img/kinfolk.jpg", "cluster": "Editorial"}, {"id": "stripepress", "name": "Stripe Press", "url": "https://stripe.press/", "img": "img/stripepress.jpg", "cluster": "Editorial"}, {"id": "linear", "name": "Linear", "url": "https://linear.app/", "img": "img/linear.jpg", "cluster": "Tech-Präzise"}, {"id": "onepassword", "name": "1Password", "url": "https://1password.com/de", "img": "img/onepassword.jpg", "cluster": "Tech-Präzise"}, {"id": "cloudflare", "name": "Cloudflare", "url": "https://www.cloudflare.com/de-de/", "img": "img/cloudflare.jpg", "cluster": "Tech-Präzise"}, {"id": "dataguard", "name": "DataGuard", "url": "https://www.dataguard.de/", "img": "img/dataguard.jpg", "cluster": "Tech-Präzise"}, {"id": "hagel", "name": "hagel IT", "url": "https://www.hagel-it.de/", "img": "img/hagel.jpg", "cluster": "Warm-Persönlich"}, {"id": "manufactum", "name": "Manufactum", "url": "https://www.manufactum.de/", "img": "img/manufactum.jpg", "cluster": "Warm-Persönlich"}, {"id": "secunet", "name": "secunet", "url": "https://www.secunet.com/", "img": "img/secunet.jpg", "cluster": "Bold / Mutig"}, {"id": "nothing", "name": "Nothing", "url": "https://de.nothing.tech/", "img": "img/nothing.jpg", "cluster": "Bold / Mutig"}, {"id": "pentagram", "name": "Pentagram", "url": "https://www.pentagram.com/", "img": "img/pentagram.jpg", "cluster": "Bold / Mutig"}, {"id": "n26", "name": "N26", "url": "https://n26.com/de-de", "img": "img/n26.jpg", "cluster": "Bold / Mutig"}, {"id": "oatly", "name": "Oatly", "url": "https://www.oatly.com/de-de", "img": "img/oatly.jpg", "cluster": "Bold / Mutig"}, {"id": "daphi", "name": "DaPhi", "url": "https://www.daphi.de/", "img": "img/daphi.jpg", "cluster": "IT-Systemhaus (Gruppe / heute)"}, {"id": "viwo", "name": "Virtual World (heute)", "url": "https://virtual-world.de/", "img": "img/viwo.jpg", "cluster": "IT-Systemhaus (Gruppe / heute)"}]</script>
+<script>
+(function(){
+"use strict";
+var SITES=JSON.parse(document.getElementById("data").textContent);
+var KEY="viwo-tinder-v1";
+var MAILTO="kontakt@crailslane.de";
+var st={name:"",order:null,i:0,votes:{},comments:{}};
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.order&&s.order.length===SITES.length)st=s;}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function byId(id){for(var k=0;k<SITES.length;k++)if(SITES[k].id===id)return SITES[k];}
+var $=function(id){return document.getElementById(id);};
+load();
+if(!st.order){st.order=shuffle(SITES.map(function(s){return s.id;}));}
+$("voter").value=st.name||"";
+function rated(){return Object.keys(st.votes).length;}
+function progress(){var n=rated();$("prog").textContent=n+" / "+SITES.length+" bewertet";$("barfill").style.width=(100*n/SITES.length)+"%";}
+$("voter").addEventListener("input",function(){st.name=this.value.trim();$("start").disabled=!st.name;save();});
+$("start").disabled=!st.name;
+$("start").addEventListener("click",function(){show("rater");render();});
+function show(id){["intro","rater","done"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+function render(){
+ var s=byId(st.order[st.i]);
+ $("shot").src=s.img;$("shot").alt="Startseite von "+s.name;
+ $("sname").textContent=(st.i+1)+". "+s.name;$("slink").href=s.url;
+ var v=st.votes[s.id]||"";
+ Array.prototype.forEach.call(document.querySelectorAll(".vote button"),function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v));});
+ $("cmt").value=st.comments[s.id]||"";
+ $("prev").disabled=st.i===0;
+ $("next").textContent=st.i===SITES.length-1?"Fertig →":"Weiter →";
+ var nxt=byId(st.order[Math.min(st.i+1,SITES.length-1)]);var pre=new Image();pre.src=nxt.img;
+ grid();progress();
+}
+function grid(){
+ var g=$("grid");g.textContent="";
+ st.order.forEach(function(id,k){var s=byId(id);var b=document.createElement("button");b.textContent=(k+1)+". "+s.name;if(st.votes[id])b.className="r-"+st.votes[id];if(k===st.i)b.style.outline="2px solid #1d1d1b";b.addEventListener("click",function(){st.i=k;save();render();});g.appendChild(b);});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".vote button"),function(b){b.addEventListener("click",function(){var id=st.order[st.i];st.votes[id]=b.dataset.v;save();render();setTimeout(function(){if(st.i<SITES.length-1){st.i++;save();render();}},220);});});
+$("cmt").addEventListener("input",function(){var id=st.order[st.i];var t=this.value.trim();if(t)st.comments[id]=t;else delete st.comments[id];save();});
+$("prev").addEventListener("click",function(){if(st.i>0){st.i--;save();render();}});
+$("next").addEventListener("click",function(){if(st.i<SITES.length-1){st.i++;save();render();}else finish();});
+$("back").addEventListener("click",function(){show("rater");render();});
+function finish(){
+ var miss=SITES.length-rated();
+ if(miss>0&&!confirm(miss+" Seiten sind noch unbewertet. Trotzdem abschließen?"))return;
+ show("done");var cl={},order=[];
+ SITES.forEach(function(s){if(!cl[s.cluster]){cl[s.cluster]={ja:0,teilweise:0,nein:0};order.push(s.cluster);}var v=st.votes[s.id];if(v)cl[s.cluster][v]++;});
+ var tb=$("summary").querySelector("tbody");tb.textContent="";
+ order.forEach(function(c){var tr=document.createElement("tr");[c,cl[c].ja,cl[c].teilweise,cl[c].nein].forEach(function(x,k){var td=document.createElement("td");td.textContent=x;if(k)td.className="n";tr.appendChild(td);});tb.appendChild(tr);});
+ var td2=$("detail").querySelector("tbody");td2.textContent="";
+ SITES.forEach(function(s){var tr=document.createElement("tr");[s.name,s.cluster,st.votes[s.id]||"–",st.comments[s.id]||""].forEach(function(x){var td=document.createElement("td");td.textContent=x;tr.appendChild(td);});td2.appendChild(tr);});
+}
+function resultText(){
+ var L=["VIWO-TINDER v1","Name: "+(st.name||"?"),"Datum: "+new Date().toISOString().slice(0,16).replace("T"," "),"Bewertet: "+rated()+"/"+SITES.length,"","id | Seite | Urteil | Kommentar"];
+ SITES.forEach(function(s){L.push(s.id+" | "+s.name+" | "+(st.votes[s.id]||"-")+" | "+(st.comments[s.id]||"").replace(/\s+/g," "));});
+ return L.join("\n");
+}
+function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},2200);}
+$("copy").addEventListener("click",function(){var t=resultText();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Ergebnis kopiert");},fallback);}else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Ergebnis kopiert");}catch(e){toast("Kopieren nicht möglich");}ta.remove();}});
+$("mail").addEventListener("click",function(){var subj="Website-Bewertung – "+(st.name||"");location.href="mailto:"+MAILTO+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(resultText());});
+progress();
+if(st.name&&rated()>0){show("rater");render();}
+})();
+</script>
+</body>
+</html>
