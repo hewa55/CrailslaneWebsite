@@ -315,6 +315,22 @@ footer a{color:#fff;text-decoration:none}
   .callbar[hidden]{display:none}
   .callbar .btn{min-height:48px;padding:0 10px;font-size:16px}
 }
+/* Herstellerleiste mit Logos */
+.vendors{border-bottom:1px solid var(--line);padding:26px 0;background:#fff}
+.vendors .wrap{display:flex;align-items:center;gap:28px}
+.vendors p{margin:0;font:500 15px/1.35 var(--body);color:var(--ink-3);flex:none;max-width:180px}
+.vendors .marquee{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.vendors .track{display:flex;width:max-content;animation:mq 42s linear infinite}
+.vendors .marquee:hover .track{animation-play-state:paused}
+.vendors ul{list-style:none;margin:0;padding:0;display:flex;flex:none}
+.vendors li{padding:0 30px;border-left:1px solid var(--line)}
+.vendors a{font:600 15px/1 var(--body);flex:none;color:var(--blue)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.vendors .track{animation:none}.vendors .track ul[aria-hidden]{display:none}.vendors ul{flex-wrap:wrap;row-gap:16px}}
+@media (max-width:900px){.vendors .wrap{flex-wrap:wrap;gap:14px}.vendors p{max-width:none}.vendors li{padding:0 20px}}
+.vendors .lg{display:flex;align-items:center;height:32px}
+.vendors .lg img{display:block;width:auto;max-width:180px;filter:brightness(0);opacity:.55;transition:opacity .2s}
+.vendors li:hover .lg img{opacity:.75}
 </style>
 </head>
 <body>
@@ -355,6 +371,13 @@ footer a{color:#fff;text-decoration:none}
   </div>
 </section>
 
+<div class="vendors" aria-label="Hersteller, mit deren Systemen wir täglich arbeiten">
+  <div class="wrap">
+    <p>Wir arbeiten täglich mit den Systemen von</p>
+    <div class="marquee"><div class="track"><ul><li><span class="lg"><img src="../img/logos/connext.webp" alt="Connext Vivendi" style="height:30px"></span></li><li><span class="lg"><img src="../img/logos/vivoinform.webp" alt="VivoInform" style="height:22px"></span></li><li><span class="lg"><img src="../img/logos/medifoxdan.webp" alt="MEDIFOX DAN" style="height:22px"></span></li><li><span class="lg"><img src="../img/logos/medicaloffice.webp" alt="MEDICAL OFFICE" style="height:26px"></span></li><li><span class="lg"><img src="../img/logos/doctolib.svg" alt="Doctolib" style="height:22px"></span></li><li><span class="lg"><img src="../img/logos/microsoft.webp" alt="Microsoft" style="height:21px"></span></li><li><span class="lg"><img src="../img/logos/proxmox.webp" alt="Proxmox" style="height:18px"></span></li><li><span class="lg"><img src="../img/logos/citrix.svg" alt="Citrix" style="height:22px"></span></li></ul><ul aria-hidden="true"><li><span class="lg"><img src="../img/logos/connext.webp" alt="Connext Vivendi" style="height:30px"></span></li><li><span class="lg"><img src="../img/logos/vivoinform.webp" alt="VivoInform" style="height:22px"></span></li><li><span class="lg"><img src="../img/logos/medifoxdan.webp" alt="MEDIFOX DAN" style="height:22px"></span></li><li><span class="lg"><img src="../img/logos/medicaloffice.webp" alt="MEDICAL OFFICE" style="height:26px"></span></li><li><span class="lg"><img src="../img/logos/doctolib.svg" alt="Doctolib" style="height:22px"></span></li><li><span class="lg"><img src="../img/logos/microsoft.webp" alt="Microsoft" style="height:21px"></span></li><li><span class="lg"><img src="../img/logos/proxmox.webp" alt="Proxmox" style="height:18px"></span></li><li><span class="lg"><img src="../img/logos/citrix.svg" alt="Citrix" style="height:22px"></span></li></ul></div></div>
+    <a href="technologien/">Alle Technologien</a>
+  </div>
+</div>
 <section class="sec" id="vertrag" aria-labelledby="h-vertrag">
   <div class="wrap">
     <h2 id="h-vertrag">Was in Ihrem Vertrag steht</h2>
