@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /viwo-entwuerfe/
+Disallow: /aerasec-demo/
 
 Sitemap: https://crailslane.de/sitemap.xml
