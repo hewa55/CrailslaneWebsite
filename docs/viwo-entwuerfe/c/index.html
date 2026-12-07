@@ -149,8 +149,9 @@ ul.incl li:last-child{border-bottom:1px solid var(--line)}
 .posts .lead-post a.t{font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-.01em}
 .lead-post .meta{margin-top:0}
 .lead-post p.sum{font-size:19px;max-width:30em}
-.lead-post img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}
-.lead-post .img{background:#7FA3D3}
+.lead-post .img{display:block;overflow:hidden;margin-bottom:20px;border-radius:2px}
+.lead-post img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.lead-post .img:hover img{transform:scale(1.03)}
 .meta{display:flex;gap:16px;margin:16px 0 6px;color:var(--ink-3);font-size:15px}
 .posts a.t{font:700 24px/1.25 var(--head);color:var(--ink);text-decoration:none}
 .posts a.t:hover{text-decoration:underline}
@@ -183,6 +184,70 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer nav{display:flex;gap:20px;flex-wrap:wrap}
 footer a{color:#fff;text-decoration:none}
 .callbar{display:none}
+
+
+/* Globus im Hero */
+.hero{position:relative}
+.hero .globe{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero .globe canvas{display:block}
+.hero .wrap{position:relative;z-index:1}
+/* Nutzenkarten */
+.vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.vcard{display:flex;flex-direction:column;gap:10px;padding:24px 24px 22px;border:1px solid rgba(255,255,255,.28);border-radius:4px;color:#fff;text-decoration:none;min-height:220px;transition:background-color .25s,border-color .25s}
+.vcard b{font:700 24px/1.2 var(--head);letter-spacing:-.01em}
+.vcard span{color:#DCE6F4;font-size:16px;line-height:1.5}
+.vcard em{margin-top:auto;font-style:normal;font-weight:700;font-size:15px;color:#fff}
+.vcard em::after{content:" ›";display:inline-block;transition:transform .25s}
+.vcard:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.6)}
+.vcard:hover em::after{transform:translateX(4px)}
+.services .all{margin:32px 0 0;display:flex;gap:28px;flex-wrap:wrap}
+.services .all a{color:#fff;font-weight:700}
+/* Zeitstrahl */
+.example{padding:0}
+.tl-outer{height:260vh;position:relative}
+.tl-sticky{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;align-items:center;overflow:hidden}
+.tl-sticky .wrap{width:100%;display:block}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.tl-status{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 16px;border-radius:999px;background:#E8F4EE;color:#1C6B45;font-weight:600;transition:background-color .4s,color .4s}
+.tl-status i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.tl-status.warn{background:#FBF0DF;color:#8A5300}
+.tl{position:relative;height:340px;margin-top:40px}
+.tl-axis{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#E3E9F1;border-radius:2px}
+.tl-fill{position:absolute;inset:0;background:var(--blue);border-radius:2px;transform-origin:left;transform:scaleX(0)}
+.tl-now{position:absolute;top:-13px;left:0;transform:translateX(14px);box-shadow:0 0 0 4px #fff;font:700 22px/1 var(--head);font-variant-numeric:tabular-nums;color:var(--blue);background:#fff;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.tl-ev{list-style:none;margin:0;padding:0}
+.ev{position:absolute;top:50%;width:200px;transform:translateX(-12px)}
+.ev::before{content:"";position:absolute;left:5px;top:-8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #C9D3E0;transition:border-color .3s,background-color .3s,transform .3s}
+.ev time{display:block;font:700 30px/1 var(--head);font-variant-numeric:tabular-nums;color:var(--blue)}
+.ev span{display:block;margin-top:8px;font-size:16px;line-height:1.45}
+.ev.down time{margin-top:28px}
+.ev.up time,.ev.up span{position:relative}
+.ev.up{transform:translate(-12px,-100%)}
+.ev.up span{margin-bottom:28px}
+.ev time,.ev span{opacity:.15;transform:translateY(8px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.1,1)}
+.ev.on time,.ev.on span{opacity:1;transform:none}
+.ev.on::before{border-color:var(--blue);background:var(--blue);transform:scale(1.15)}
+.ev.up::before{top:auto;bottom:-8px}
+.ev.end{width:180px;transform:translateX(calc(-100% + 26px));text-align:right}
+.ev.end::before{left:auto;right:5px}
+@media (max-width:900px){
+  .vcards{grid-template-columns:1fr 1fr}
+  .tl-outer{height:auto}
+  .tl-sticky{position:static;height:auto;padding:72px 0}
+  .tl{height:auto;margin-top:28px}
+  .tl-axis{left:7px;right:auto;top:0;bottom:0;width:3px;height:auto;margin:0}
+  .tl-fill{transform:none}
+  .tl-now{display:none}
+  .ev,.ev.up{position:relative;left:auto!important;top:auto;width:auto;transform:none;padding:0 0 24px 36px}
+  .ev::before,.ev.up::before{left:0;top:4px;bottom:auto}
+  .ev.down time{margin-top:0}.ev.up span{margin-bottom:0}
+  .ev.end{transform:none;text-align:left;width:auto}.ev.end::before{left:0;right:auto}
+  .ev time,.ev span{opacity:1;transform:none}
+}
+@media (max-width:640px){.vcards{grid-template-columns:1fr}.vcard{min-height:0}}
+@media (prefers-reduced-motion:reduce){.tl-outer{height:auto}.tl-sticky{position:static;height:auto;padding:88px 0}.ev time,.ev span{opacity:1;transform:none}.tl-fill{transform:none}.tl-now{display:none}}
+.incl.gains li{display:block}
+.incl.gains b{display:block;font:700 19px/1.3 var(--head);color:var(--ink);margin-bottom:2px}
 
 /* Bewegung: Einstieg im Hero, Zeitleiste, Porträts */
 @media (prefers-reduced-motion:no-preference){
@@ -254,7 +319,7 @@ footer a{color:#fff;text-decoration:none}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Virtual World Startseite"><b>VIRTUAL</b><b>WORLD</b></a>
     <nav class="main" aria-label="Hauptnavigation">
-      <a href="#vertrag">Vertrag</a><a href="#ansprechpartner">Ansprechpartner</a><a href="#leistungen">Leistungen</a><a href="#preis">Preise</a><a href="#blog">Blog</a>
+      <a href="services/">Leistungen</a><a href="branchen/">Branchen</a><a href="technologien/">Technologien</a><a href="#ansprechpartner">Ansprechpartner</a><a href="#preis">Preise</a><a href="#blog">Blog</a>
     </nav>
     <a class="call" href="tel:+4930374475070">030 37447507-0</a>
     <button class="btn line menu-btn" type="button" aria-expanded="false" aria-controls="overlay">Menü</button>
@@ -262,11 +327,12 @@ footer a{color:#fff;text-decoration:none}
 </header>
 <div class="overlay" id="overlay" hidden>
   <div class="wrap ov-head"><button class="btn white close" type="button">Schließen</button></div>
-  <nav class="wrap" aria-label="Menü"><a href="#vertrag">Vertrag</a><a href="#ansprechpartner">Ansprechpartner</a><a href="#leistungen">Leistungen</a><a href="#preis">Preise</a><a href="#blog">Blog</a><a href="#kontakt">Kontakt</a><a href="#karriere">Karriere</a></nav>
+  <nav class="wrap" aria-label="Menü"><a href="services/">Leistungen</a><a href="branchen/">Branchen</a><a href="technologien/">Technologien</a><a href="#ansprechpartner">Ansprechpartner</a><a href="#preis">Preise</a><a href="#blog">Blog</a><a href="#kontakt">Kontakt</a><a href="#karriere">Karriere</a></nav>
 </div>
 
 <main id="top">
 <section class="hero" aria-labelledby="h1">
+  <div class="globe" data-globe data-arcs="de" data-zoom="1.3" data-cx=".66" data-cy="1.12" data-tilt="38" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
       <h1 id="h1"><span class="ln"><span>Ein festes <span class="nw">IT-Team,</span></span></span> <span class="ln"><span>das über Ihre Daten</span></span> <span class="ln"><span>schweigt.</span></span></h1>
@@ -324,38 +390,24 @@ footer a{color:#fff;text-decoration:none}
 
 <section class="sec services" id="leistungen" aria-labelledby="h-leistungen">
   <div class="wrap">
-    <h2 id="h-leistungen">Was wir für Sie erledigen</h2>
-    <dl class="svc">
-      <div><dt>Überwachung und Support</dt><dd>Wir überwachen rund um die Uhr und bearbeiten werktags von 8 bis 18 Uhr. Vertragskunden erreichen uns außerhalb dieser Zeiten über die Notfall-Hotline.</dd></div>
-      <div><dt>Neue Standorte</dt><dd>Bei Neubau oder Umzug planen wir Technikraum, Verkabelung und WLAN mit dem Elektriker und nehmen alles in Betrieb.</dd></div>
-      <div><dt>Standorte nach einem Zukauf</dt><dd>Wir sehen uns die Technik vor dem Stichtag an und holen den Standort danach in Ihr Netz.</dd></div>
-      <div><dt>Fachsoftware und Medizintechnik</dt><dd>Krankenhaus-, Heim-&nbsp;und Praxisverwaltung, Therapie-&nbsp;und Terminsoftware. Befundmonitore und Diagnostik-Arbeitsplätze binden wir an.</dd></div>
-      <div><dt>Pflegeruf, Zutritt, Video</dt><dd>Wir binden die Anlagen ins Netz ein und überwachen sie mit.</dd></div>
-      <div><dt>Netzwerk und WLAN</dt><dd>Firewalls, getrennte Netze, VPN zwischen den Standorten, WLAN für Mitarbeitende, Bewohner und Gäste.</dd></div>
-      <div><dt>Server</dt><dd>Hyper-V, Proxmox und Citrix, bei Ihnen oder in Rechenzentren in Deutschland.</dd></div>
-      <div><dt>Sicherheit und Datensicherung</dt><dd>Endpunktschutz, Mehrfaktor-Anmeldung, Schwachstellenscans nach NIS-2 und verschlüsselte Sicherungen, deren Wiederherstellung wir testen.</dd></div>
-      <div><dt>Telefonie und TI</dt><dd>Cloud-&nbsp;oder DECT-Telefonie, Konnektor oder TI-Gateway, Kartenterminals, KIM.</dd></div>
-      <div><dt>IT-Leitung auf Zeit</dt><dd>Budget und Erneuerungsplan, Gespräche mit Herstellern. Hardware kaufen oder monatlich bezahlen.</dd></div>
-    </dl>
-    <p class="sw"><b>Software, mit der wir regelmäßig arbeiten:</b> Vivendi, MD-Pflege, Meditec, VivoInform, Connext, MedicalOffice, Doctolib und die gängigen TI-Konnektoren.</p>
+    <h2 id="h-leistungen">Was sich für Sie ändert</h2>
+    <div class="vcards"><a class="vcard" href="services/betreuung/"><b>Störungen sind behoben, bevor der Betrieb losgeht</b><span>Wir überwachen rund um die Uhr. Was nachts ausfällt, ist meist erledigt, bevor Ihr Team anruft.</span><em>Betreuung</em></a><a class="vcard" href="services/standorte/"><b>Neue Standorte öffnen pünktlich</b><span>Bei Neubau, Umzug oder Zukauf planen wir die Technik von Anfang an mit.</span><em>Neue Standorte</em></a><a class="vcard" href="services/gesundheits-it/"><b>Ihre Systeme arbeiten zusammen</b><span>Fachsoftware, Medizintechnik und TI aus einer Hand. Mit den Herstellern sprechen wir.</span><em>Gesundheits-IT</em></a><a class="vcard" href="services/netzwerk/"><b>Ein Netz für alle Standorte</b><span>Jeder Standort mit derselben Konfiguration, WLAN für Team, Patienten und Gäste.</span><em>Netzwerk und Server</em></a><a class="vcard" href="services/sicherheit/"><b>Für Prüfungen liegen die Nachweise bereit</b><span>Schwachstellenscans nach NIS-2, Endpunktschutz und getestete Sicherungen.</span><em>Sicherheit</em></a><a class="vcard" href="services/planung/"><b>Die Kosten sind planbar</b><span>Monatspauschale pro Arbeitsplatz, Erneuerungsplan, Hardware auch in Monatsraten.</span><em>IT-Planung</em></a></div>
+    <p class="all"><a href="services/">Alle Leistungen</a><a href="branchen/">Branchen</a><a href="technologien/">Technologien</a></p>
   </div>
 </section>
 
 <section class="sec example" id="beispiel" aria-labelledby="h-beispiel">
-  <div class="wrap">
-    <div>
-      <h2 id="h-beispiel">Wenn nachts die Sicherung abbricht</h2>
-      <p class="intro">Ein Beispiel aus einer Reha-Kette, Standort Potsdam. Was wir bei Ihnen überwachen, legen wir gemeinsam fest.</p>
-    </div>
-    <div>
-      <div class="run-wrap">
-      <ol class="run" id="run">
-        <li><time>02:41</time><span>Die Sicherung in Potsdam bricht ab. Die Überwachung legt ein Ticket an. Die Sicherung vom Vortag ist da, deshalb gibt es keinen Nachtalarm.</span></li>
-        <li class="wait"><time>08:04</time><span>Thomas Stephan übernimmt das Ticket.</span></li>
-        <li class="wait"><time>08:31</time><span>Die Ursache: Das Sicherungsziel ist voll. Thomas Stephan lagert ältere Stände aus.</span></li>
-        <li class="wait"><time>09:10</time><span>Die Sicherung ist nachgeholt, die Rücksicherung stichprobenweise geprüft.</span></li>
-        <li class="wait"><time>09:14</time><span>Die Standortleitung bekommt eine kurze E-Mail.</span></li>
-      </ol>
+  <div class="tl-outer" id="tl">
+    <div class="tl-sticky">
+      <div class="wrap">
+        <div class="tl-head">
+          <div><h2 id="h-beispiel">Wenn nachts die Sicherung abbricht</h2><p class="intro">Ein Beispiel aus einer Reha-Kette, Standort Potsdam.</p></div>
+          <p class="tl-status" id="tl-status" aria-live="polite"><i></i><span>Potsdam: alles in Ordnung</span></p>
+        </div>
+        <div class="tl">
+          <div class="tl-axis"><i class="tl-fill" id="tl-fill"></i><span class="tl-now" id="tl-now">02:00</span></div>
+          <ol class="tl-ev"><li class="ev down" style="left:8%" data-p="0.08"><time>02:41</time><span>Die Sicherung in Potsdam bricht ab. Die Vortagssicherung ist da, deshalb kein Nachtalarm.</span></li><li class="ev up" style="left:50%" data-p="0.5"><time>08:04</time><span>Thomas Stephan übernimmt das Ticket.</span></li><li class="ev down" style="left:63%" data-p="0.63"><time>08:31</time><span>Ursache gefunden: Das Sicherungsziel ist voll.</span></li><li class="ev up" style="left:80%" data-p="0.8"><time>09:10</time><span>Sicherung nachgeholt und geprüft.</span></li><li class="ev down end" style="left:95%" data-p="0.95"><time>09:14</time><span>Die Standortleitung bekommt eine kurze E-Mail.</span></li></ol>
+        </div>
       </div>
     </div>
   </div>
@@ -366,9 +418,9 @@ footer a{color:#fff;text-decoration:none}
     <div class="price-top">
       <p class="big-price">599&nbsp;€<small>zzgl. MwSt., Festpreis. Das Erstgespräch davor kostet nichts.</small></p>
       <div>
-        <h2 id="h-preis">Der CyberRisikoCheck nach DIN&nbsp;SPEC&nbsp;27076</h2>
-        <p class="desc">Für einzelne Praxen, Kanzleien und kleinere Einrichtungen, die wissen wollen, wo sie stehen.</p>
-        <ul class="incl"><li>Gespräch mit Ihrer Geschäftsführung</li><li>Auswertung nach Dringlichkeit</li><li>Bericht mit Empfehlungen, den Sie behalten</li></ul>
+        <h2 id="h-preis">Danach wissen Sie, wo Ihre IT steht</h2>
+        <p class="desc">Der CyberRisikoCheck nach DIN&nbsp;SPEC&nbsp;27076, für einzelne Praxen, Kanzleien und kleinere Einrichtungen.</p>
+        <ul class="incl gains"><li><b>Sie kennen Ihre größten Risiken.</b>Nach einem Gespräch mit Ihrer Geschäftsführung, ohne dass jemand Ihren Betrieb stört.</li><li><b>Sie wissen, was zuerst zu tun ist.</b>Jede Empfehlung ist nach Dringlichkeit sortiert.</li><li><b>Sie haben es schriftlich.</b>Den Bericht behalten Sie, auch für Gespräche mit Versicherern oder Prüfern und auch dann, wenn Sie danach nicht mit uns weitermachen.</li></ul>
         <a class="btn" href="#kontakt" data-anliegen="check">Check anfragen</a>
       </div>
     </div>
@@ -389,6 +441,7 @@ footer a{color:#fff;text-decoration:none}
     <h2 id="h-blog">Blog</h2>
     <div class="posts">
       <article class="lead-post">
+        <a class="img" href="#blog"><img src="../img/blog-nis2.jpg" alt="Behandlungsraum in einem Reha-Zentrum" width="1200" height="800"></a>
         <p class="meta"><time datetime="2026-11-24">24.11.2026</time><span>NIS-2</span></p>
         <a class="t" href="#blog">Wer in Reha-&nbsp;und Therapieketten jetzt unter NIS-2 fällt</a>
         <p class="sum">Ob eine Kette betroffen ist, hängt von ihrer Größe und ihren Leistungen ab. Wir zeigen, wie Sie das prüfen, was die Geschäftsführung dokumentieren muss und womit Sie anfangen.</p>
@@ -449,6 +502,8 @@ footer a{color:#fff;text-decoration:none}
   <a class="btn line" href="#kontakt">Rückruf anfordern</a>
 </div>
 
+<script src="../globe-mask.js"></script>
+<script src="../globe.js"></script>
 <script>
 (function(){
   var ov=document.getElementById('overlay'),mb=document.querySelector('.menu-btn');
@@ -465,17 +520,21 @@ footer a{color:#fff;text-decoration:none}
   var bar=document.getElementById('callbar'),hero=document.querySelector('.hero');
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){bar.hidden=es[0].isIntersecting;}).observe(hero);}else{bar.hidden=false;}
 
-  // Beispiel: Zeilen erscheinen nacheinander, einmal
-  var rows=[].slice.call(document.querySelectorAll('#run li.wait'));
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){rows.forEach(function(li){li.classList.remove('wait');});return;}
-  var io=new IntersectionObserver(function(es){
-    if(!es[0].isIntersecting)return; io.disconnect();
-    var ol=document.getElementById('run'),mk=document.createElement('span'),first=ol.querySelector('li'),cur=first;mk.className='run-mark';mk.setAttribute('aria-hidden','true');ol.parentNode.appendChild(mk);
-    function mark(li){cur=li;mk.style.height=li.offsetHeight+'px';mk.style.transform='translateY('+li.offsetTop+'px)';}
-    mark(first);window.addEventListener('resize',function(){mark(cur);});if(document.fonts)document.fonts.ready.then(function(){mark(cur);});
-    rows.forEach(function(li,i){setTimeout(function(){li.classList.remove('wait');li.classList.add('show');mark(li);},900+i*1300);});
-  },{threshold:.4});
-  io.observe(document.getElementById('run'));
+  // Zeitstrahl: wächst beim Scrollen nach rechts
+  var tl=document.getElementById('tl'),fill=document.getElementById('tl-fill'),nowEl=document.getElementById('tl-now'),st=document.getElementById('tl-status'),
+      evs=[].slice.call(document.querySelectorAll('.ev')),anchors=[[0,120],[.08,161],[.5,484],[.63,511],[.8,550],[.95,554],[1,570]];
+  function hm(m){m=Math.round(m);return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+  function tAt(p){for(var k=1;k<anchors.length;k++){if(p<=anchors[k][0]){var a=anchors[k-1],b=anchors[k];return a[1]+(b[1]-a[1])*(p-a[0])/(b[0]-a[0]);}}return 570;}
+  function status(p){var sp=st.querySelector('span');if(p>=.8){st.className='tl-status';sp.textContent='Potsdam: Sicherung nachgeholt';}else if(p>=.08){st.className='tl-status warn';sp.textContent='Potsdam: Sicherung abgebrochen';}else{st.className='tl-status';sp.textContent='Potsdam: alles in Ordnung';}}
+  var mq=window.matchMedia('(max-width:900px)'),rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function upd(){
+    if(mq.matches||rm.matches){evs.forEach(function(e){e.classList.add('on');});status(1);return;}
+    var r=tl.getBoundingClientRect(),stick=tl.firstElementChild.offsetHeight,p=Math.max(0,Math.min(1,-r.top/(r.height-stick)));
+    p=Math.min(1,p*1.08);
+    fill.style.transform='scaleX('+p+')';nowEl.style.left=(p*100)+'%';nowEl.textContent=hm(tAt(p));
+    evs.forEach(function(e){e.classList.toggle('on',p>=+e.dataset.p);});status(p);
+  }
+  window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 })();
 </script>
 </body>
